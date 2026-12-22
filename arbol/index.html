@@ -1692,8 +1692,7 @@ function bpick(d){
   const gl = $("bigl"); if (d.g) { gl.hidden = false; gl.href = d.g; gl.textContent = "Ver en Instagram ↗"; } else gl.hidden = true;
   $("badd").hidden = !(CODE && live);
   const lg = (CONTACTS.get(d.u) || {}).log || [];
-  $("bct").textContent = lg.length ? lg.map(x => "✓ " + x.tipo + " por " + x.red + " el " + new Date(x.fecha + "T12:00").toLocaleDateString("es", { day:"numeric", month:"short", year:"numeric" }) + (x.user ? " (@" + x.user + ")" : "")).join("
-") : "Todavía no la contactamos."; $("bmsg").textContent = "";
+  $("bct").textContent = lg.length ? lg.map(x => "✓ " + x.tipo + " por " + x.red + " el " + new Date(x.fecha + "T12:00").toLocaleDateString("es", { day:"numeric", month:"short", year:"numeric" }) + (x.user ? " (@" + x.user + ")" : "")).join("\n") : "Todavía no la contactamos."; $("bmsg").textContent = "";
   bgo(d, Math.max(1.4, d3.zoomTransform($("ball")).k));
 }
 $("bclose").onclick = () => { bsel = null; BN.classed("on", false); $("bcard").hidden = true; };
