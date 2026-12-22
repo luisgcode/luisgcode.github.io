@@ -80,6 +80,7 @@ header p{max-width:68ch;color:#cbd5e1;margin:12px 0 0}
 .bn.dim{opacity:.18}.bn.on circle{stroke:#fff;stroke-width:3}
 #bcard{position:absolute;left:12px;bottom:12px;width:min(320px,calc(100% - 24px));background:#fff;color:#14212a;border-radius:14px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.35);display:grid;gap:6px}
 #bcard[hidden]{display:none}#bcard b{font:700 19px/1.15 Outfit,sans-serif;padding-right:36px}#bcard span{color:#4d5f68;font-size:14px}
+#bcard a#bigl{color:#c2410c}
 #bcard a{color:#111827;font-weight:600}#bclose{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:#4d5f68}
 #bct{margin:0;font-size:14px;white-space:pre-line;color:#15803d;font-weight:600}
 .bn.ct circle{stroke:#22c55e;stroke-width:4}.bn.ct text{fill:#86efac}
@@ -104,7 +105,7 @@ input,select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;bo
 input{flex:1 1 240px}
 .list{columns:3 260px;column-gap:24px}
 .row{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
-.row b{font-weight:600}.row a.who{font-weight:600;color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.row a.who:hover{text-decoration-color:currentColor}.row small.src{margin-left:8px;font-size:12px;color:var(--mut)}.row span{display:block;color:var(--mut);font-size:14px}
+.row b{font-weight:600}.row a.who{font-weight:600;color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.row a.who:hover{text-decoration-color:currentColor}.row a.ig{margin-left:8px;font-size:12px;color:var(--acc);font-weight:600}.row small.src{margin-left:8px;font-size:12px;color:var(--mut)}.row span{display:block;color:var(--mut);font-size:14px}
 .count{color:var(--mut);font-size:14px;margin:0 0 10px}
 ol{padding-left:1.2em;max-width:72ch}li{margin:6px 0}
 .note{font-size:14px;color:var(--mut)}
@@ -125,7 +126,7 @@ a{color:inherit}
 <header>
 <div class="wrap">
 <h1>Árbol Guaiquirian</h1>
-<p>El apellido nace en la costa oriental de Venezuela. De casi 1.000 personas encontradas, la mayoría vive o vivió en Barcelona y Puerto La Cruz (Anzoátegui) y en Punta de Piedras (isla de Margarita). Lo más probable es que todos vengamos de pocas familias de esa zona.</p>
+<p>El apellido nace en la costa oriental de Venezuela. De más de 1.000 personas encontradas, la mayoría vive o vivió en Barcelona y Puerto La Cruz (Anzoátegui) y en Punta de Piedras (isla de Margarita). Lo más probable es que todos vengamos de pocas familias de esa zona.</p>
 </div>
 </header>
 <div class="treeband"><div class="wrap">
@@ -161,7 +162,7 @@ a{color:inherit}
 <div class="stage bstage">
 <svg id="ball" aria-label="Pelota de nombres Guaiquirian por conectar"></svg>
 <div class="zoom"><button id="bzin" aria-label="Acercar">+</button><button id="bzout" aria-label="Alejar">−</button><button id="bzall" aria-label="Ver toda la pelota">⤢</button></div>
-<aside id="bcard" hidden><button id="bclose" aria-label="Cerrar">×</button><b id="bnm"></b><span id="bpl"></span><a id="blink" target="_blank" rel="noopener"></a><p id="bct"></p><button class="pbtn main" id="badd" hidden>Es familia: pasar al árbol</button><p id="bmsg" role="status"></p></aside>
+<aside id="bcard" hidden><button id="bclose" aria-label="Cerrar">×</button><b id="bnm"></b><span id="bpl"></span><a id="blink" target="_blank" rel="noopener"></a><a id="bigl" target="_blank" rel="noopener" hidden></a><p id="bct"></p><button class="pbtn main" id="badd" hidden>Es familia: pasar al árbol</button><p id="bmsg" role="status"></p></aside>
 </div>
 </div></div>
 
@@ -264,972 +265,1139 @@ ntabs.addEventListener("click", e => { const b = e.target.closest("button"); if 
 drawNews();
 
 /* name | place | country | where it was found */
-const RAW = `Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.257975
-Luis Gilberto Guaiquirian Rivero|||https://www.facebook.com/luisgilberto.guaiquirianrivero
-Gabriela Guaiquirian Mejias|||https://www.facebook.com/gabriela.guaiquirianmejias
-Francis Guaiquirian|Ciudad de México|México|https://www.facebook.com/oriana.guaiquirianab
-Atris Guaiquirian|||https://www.facebook.com/profile.php?id=61555730983331
-Vanesa Guaiquirian|UDO Anzoátegui|Venezuela|https://www.facebook.com/vanesa.guaiquirian
-Jose Guaiquirian|La Guaira|Venezuela|https://www.facebook.com/jose.guaiquirian.96
-Oriana Guaiquirian Toro (OrI'h Guaikirian)|||https://www.facebook.com/oriianah.guaikirian
-Luis Guillermo Guaiquirian Fuentes|Universidad Marítima del Caribe|Venezuela|https://www.facebook.com/luisguillermo.guaiquirianfuentes
-Yecsimar A. Guaiquirian (Periodista)|Catia, Vargas|Venezuela|https://www.facebook.com/yeccsii
-Jhoan Guaiquirian|||https://www.facebook.com/jhoan.guaiquirian
-Madeline Guaiquirian|||https://www.facebook.com/madeline.guaiquirian
-Jose Guaiquirian|||https://www.facebook.com/profile.php?id=100078240375275
-Roxana Guaiquirian|Sucre|Bolivia|https://www.facebook.com/roxana.guaiquirian.9
-Yaretzi Nazaret Guaiquirian|Puerto Píritu|Venezuela|https://www.facebook.com/yaretzinazaret.guaiquirian
-Wilmarys Guaiquirian|Cumaná|Venezuela|https://www.facebook.com/wilmarys.guaiquirian
-Nazareth Guaiquirian (Mi bebe)|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/nazareth.guerra.9828
-Roxana Guaiquirian|||https://www.facebook.com/roxana.guaiquirian
-Ana Guaiquirian|||https://www.facebook.com/profile.php?id=61581134793447
-Angela Guaiquirian|||https://www.facebook.com/angela.guaiquirian.31
-Lucia Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/luciabassist
-Sofia Guaiquirian|||https://www.facebook.com/profile.php?id=61589109975865
-Wilmarys Guaiquirian|||https://www.facebook.com/profile.php?id=61584127474183
-Sarahy Guaiquirian|||https://www.facebook.com/profile.php?id=61584220920702
-Nellys Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/nellys.guaiquirian
-José Alexander Guaiquirian Gutiérrez|||https://www.facebook.com/profile.php?id=61573777103870
-Antonella Guaiquirian|||https://www.facebook.com/profile.php?id=61596979677888
-Yonnialeandro Guaiquirian|||https://www.facebook.com/profile.php?id=61597023118185
-Yorbelis Guaiquirian|Valencia, Carabobo|Venezuela|https://www.facebook.com/profile.php?id=61555351934200
-Yessika Guaiquirian|||https://www.facebook.com/yessika.guaiquirian.2025
-Miriannys Coralina Arreaza Guaiquirian|Barcelona|España|https://www.facebook.com/miriannyscoralina.arreazaguaiquirian
-Milagros Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/mily.guaiquirian
-Marisol Guaiquirian|||https://www.facebook.com/marisol.guaiquirian
-Anyelis Guaiquirian|||https://www.facebook.com/profile.php?id=61570726386107
-Michelle Guaiquirián|Santiago|Chile|https://www.facebook.com/michelle.g.alcia
-Carolina Guaiquirian|||https://www.facebook.com/profile.php?id=100076029293750
-Petra Guaiquirian|Gandía|España|https://www.facebook.com/profile.php?id=61561237476309
-Susana Guaiquirian|||https://www.facebook.com/profile.php?id=61584578314696
-Marlin Guaiquirian|Puerto Píritu|Venezuela|https://www.facebook.com/marlin.guaiquirian.1
-Aliannys Guaiquirian|||https://www.facebook.com/profile.php?id=61553631436081
-Marjuly Guaiquirian|||https://www.facebook.com/marjuly.guaiquirian
-Carlos Guaiquirian|Barbero, artista||https://www.facebook.com/carlos.guaiquirian.3
-Lucia Guaiquirian|||https://www.facebook.com/lucia.guaiquirian
-Susej Guaiquirian|Orlando, Florida|Estados Unidos|https://www.facebook.com/susej.guaiquirian.7
-Marvis Guaiquirian|||https://www.facebook.com/marvis.guaiquirian.9
-Katy Guaiquirian|Real Madrid C.F.|España|https://www.facebook.com/kevinnicole.guaiquirian
-Ysabella Guaiquirian|Cumaná|Venezuela|https://www.facebook.com/profile.php?id=61591225633063
-Katherine Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/katherine.guaiquirian
-Paola Guaiquirian|Cuiabá|Brasil|https://www.facebook.com/profile.php?id=100073518459984
-Fabiana Guaiquirian|Rio Verde, Goias|Brasil|https://www.facebook.com/fabiana.guaiquirian
-Vanesa Guaiquirian|||https://www.facebook.com/vanesa.guaiquirian.5
-Alegna Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/alegna.guaiquirian
-Isamar Guaiquirian|||https://www.facebook.com/isamar.guaiquirian.7
-Roxanna Guaiquirian|||https://www.facebook.com/roxanna.guaiquirian
-Anny Guaiquirian|||https://www.facebook.com/anny.guaiquirian.7
-Airam De Los Angeles Guaiquirian|||https://www.facebook.com/profile.php?id=61595824587143
-Isgor Rafael Castillo Guaiquirian|Guanta, Anzoátegui|Venezuela|https://www.facebook.com/valentina.hernandez.5111182950
-Kerly Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/kerly.guaiquirian
-Jesus Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jesus.guaiquirian
-Egliber Maria Guaiquirian Tavares|||https://www.facebook.com/eglibermaria.guaiquiriantavares
-Gregoria Del Valle Guaiquirian Vasquez|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/gregoriadelvalle.guaiquirianvasquez
-Emily Guaiquirian|Colegio Santa Teresita, Puerto La Cruz|Venezuela|https://www.facebook.com/emily.guaiquirian.5
-Nazareth Guaiquirian|||https://www.facebook.com/nazareth.guaiquirian
-Rosbelis Guaiquirian (La chiki)|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/rosbelis.guaiquirian
-Katiusca Guaiquirian|||https://www.facebook.com/katiusca.guaiquirian
-Yenny Coromoto Martinez Guaiquirian|||https://www.facebook.com/profile.php?id=61557826563656
-Jianngelis Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100087997789207
-Jose Daniel Guaiquirian López|||https://www.facebook.com/josedaniel.guaiquirianlopez
-Gladis Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/gladisjosefina.guaiquiriannatera.1
-Yolimar Guaiquirian|||https://www.facebook.com/yolimar.guaiquirian
-Isamar Guaiquirian|||https://www.facebook.com/profile.php?id=61575834204422
-Manuel Guaiquirian|||https://www.facebook.com/manuel.guaiquirian.9
-Ori Guaiquirian|||https://www.facebook.com/profile.php?id=61565512920298
-Yuli Guaiquirian|||https://www.facebook.com/yuli.guaiquirian
-Miglena Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/miglena.guaiquirian.7
-Katherinne Guaiquirian|Barcelona|España|https://www.facebook.com/katherinne.guaiquirian
-Javielis Guaiquirian|Boca del Río, Veracruz|México|https://www.facebook.com/profile.php?id=61581695847393
-Jvg Guaiquirian|Barcelona|España|https://www.facebook.com/profile.php?id=100090188598091
-Osmelys Guaiquirian|||https://www.facebook.com/osmelys.guaiquirian
-Daniela Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/danieladvgm9
-De Los Angeles Guaiquirian|Nueva York|Estados Unidos|https://www.facebook.com/profile.php?id=100084998973514
-Yoe'e Guaiquirian (Gorda)|||https://www.facebook.com/yoee.guaiquirian
-Miglena Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/miglena.guaiquirian
-Daniela Guaiquirian|||https://www.facebook.com/profile.php?id=61594658046236
-Elvismar Guaiquirian|||https://www.facebook.com/elvismar.guaiquirian.1
-Sofia Guaiquirian|||https://www.facebook.com/profile.php?id=61553730012995
-Anais Guaiquirian|Medellín, Antioquia|Colombia|https://www.facebook.com/anais.guaiquirian
-Jotzimar Guaiquirian|||https://www.facebook.com/profile.php?id=61566448171106
-Jose Fernando Guaiquirian|||https://www.facebook.com/josefernando.guaiquirian
-Guaiquirian Peña|Valera|Venezuela|https://www.facebook.com/profile.php?id=100009541245446
-Yorbelis Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/yorbelis.guaiquirian.7
-Zoralys Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/zoralys.guaiquirian.16
-Alondra Guaiquirian|Aragua De Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/alondra.guaiquirianboet
-Guaiquirian Jennifer|||https://www.facebook.com/profile.php?id=100081222713971
-Byuty Guaiquirian|Santa Margalida|España|https://www.facebook.com/byuty.guaiquirian
-Karielis Guaiquirian|Bogotá|Colombia|https://www.facebook.com/karielis.guaiquirian
-Victoria Guaiquirian|||https://www.facebook.com/victoria.guaiquirian.7
-Yaritza Guaiquirian|||https://www.facebook.com/yaritza.guaiquirian.14
-Yorbelis Guaiquirian|||https://www.facebook.com/yorbelis.guaiquirian
-Patricia Guaiquirian|||https://www.facebook.com/profile.php?id=100083726988998
-Ana Karina Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/anakarina.guaiquirian.5
-Milagros Guaiquirian|||https://www.facebook.com/profile.php?id=100008844104399
-Maria Eugenia Villafañe Guaiquirian|||https://www.facebook.com/maria.e.guaiquirian
-Dariannys Guaiquirian|||https://www.facebook.com/profile.php?id=61592165404431
-Ana Gabriela Ramos Guaiquirian|||https://www.facebook.com/anagabriela.ramosguaiquirian.5
-Marvilin Guaiquirian|||https://www.facebook.com/marvilin.guaiquirian
-Miglena Guaiquirian|||https://www.facebook.com/miglena.guaiquirian.5
-Guaiquirian Carlos Augusto|||https://www.facebook.com/Carlos.augusto0594
-Frangelis Antonella Guaiquirian (Gelys)|Barcelona|España|https://www.facebook.com/frangelis.antonella.guaiquirian
-Katiusca Guaiquirian|||https://www.facebook.com/profile.php?id=100075466014952
-Shirley Guaiquirian|||https://www.facebook.com/shirley.guaiquirian.9
-Carlos Guaiquirián|||https://www.facebook.com/carlos.guaiquirian.984615
-Marvin Guaiquirian|El Pilar, Anzoátegui|Venezuela|https://www.facebook.com/marvin.guaiquirian.7
-Andreina Guaiquirian|||https://www.facebook.com/profile.php?id=61592184117876
-Rossana Alejandra Guaiquirian Caigua|||https://www.facebook.com/rossanaalejandra.guaiquiriancaigua
-Ricardo Alfonzo Guaiquirian Bucan|||https://www.facebook.com/profile.php?id=61553445925541
-Yoselin Guaiquirian|||https://www.facebook.com/yoselin.guaiquirian
-Maribel Guaiquirian|Liceo Naricual, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100009143477133
-Marlin Katiusca Guaiquirian|||https://www.facebook.com/marlinkatiusca.guaiquirian
-Elvismar Guaiquirian|||https://www.facebook.com/elvismar.guaiquirian
-Juan Jose Guaiquirian Marcano|Punta de Piedras, Magdalena|Colombia|https://www.facebook.com/juanjose.guaiquirianmarcano
-Guaiquirian Peña|||https://www.facebook.com/guaiquirian.pena
-Delia Guaiquirian|||https://www.facebook.com/delia.guaiquirian.3
-Del Valle Guaiquirian (Reina)|Barcelona|España|https://www.facebook.com/profile.php?id=100076727026161
-Veruzka Guaiquirian|||https://www.facebook.com/profile.php?id=61591793069423
-Maglena Guaiquirian|||https://www.facebook.com/orleinysmiglena.guaiquirian
-Eduardo Jose Guaiquirian|||https://www.facebook.com/eduardo.gualquirian
-Johan Jose Guaiquirian Macadan|||https://www.facebook.com/johanjose.guaiquirianmacadan.5
-Juan Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/juanjose.guaiquirianmarin.3
-Carlos Guaiquirian|||https://www.facebook.com/carlos.guaiquirian.35
-Jacobino Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jacobino13
-Luis Guaiquirián|Cumaná|Venezuela|https://www.facebook.com/guaiquirianluis
-David Rafael Guaiquirian Dias|||https://www.facebook.com/profile.php?id=61552626502811
-Johan Guaiquirian|||https://www.facebook.com/johan.guaiquirian
-Carlos Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/carlos.guaiquirian.98
-Djangel Guaiquirian (Ángel Guaiquirian)|Boa Vista, Roraima|Brasil|https://www.facebook.com/Dexter2021
-Guaiquirian Gabriel|||https://www.facebook.com/profile.php?id=61583584889981
-Carlos Guaiquirian|Bogotá|Colombia|https://www.facebook.com/profile.php?id=100076295779437
-Josues Guaiquirian|Barcelona|España|https://www.facebook.com/profile.php?id=61580563933009
-Thekayker Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/thekayker.guaiquirian
-Acsamirr Guaiquirian Carvajal|San Mateo, Anzoátegui|Venezuela|https://www.facebook.com/acsamirr.guaiquiriancarvajal
-Jose Guaiquirian|||https://www.facebook.com/1210J
-Deivi Guaiquirian|||https://www.facebook.com/deivi.guaiquirian
-Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.388424
-Jesús Guaiquirian|||https://www.facebook.com/profile.php?id=61557456061826
-Augusto Luis Peña Guaiquirian|Universidad de Carabobo|Venezuela|https://www.facebook.com/profile.php?id=61578602230400
-Guaiquirian Carolina|||https://www.facebook.com/yusbelis.merecuana
-Jose Guaiquirian (Chechu)|||https://www.facebook.com/profile.php?id=100091220011775
-Jorge Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61594992196226
-Guaiquirian Pedrique Mirla|||https://www.facebook.com/guaiquirianpedrique.mirla
-Victor Guaiquirian Espinoza|Barcelona|España|https://www.facebook.com/victor.guaiquirianespinoza
-Hiraida Guaiquirian|||https://www.facebook.com/profile.php?id=61596249507279
-Rayner Guaiquirian|Puerto La Cruz|Venezuela|https://www.facebook.com/profile.php?id=100088407581349
-Nicolás José Coacuto Guaiquirian|||https://www.facebook.com/profile.php?id=61590443048173
-Alberto Guaiquirian|Ciudad de México|México|https://www.facebook.com/profile.php?id=61597624491318
-Guaiquirian Yomalys|||https://www.facebook.com/YomizW
-Freddi Guaiquirian|||https://www.facebook.com/freddi.guaiquirian.7
-Arnaldo Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/arnaldo.guaiquirian
-Katherine Guaiquirian|||https://www.facebook.com/katherine.guaiquirian.1
-Ana Guaiquirian|||https://www.facebook.com/profile.php?id=61595633871700
-Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.2024
-Gel Guaiquirian|||https://www.facebook.com/profile.php?id=61597217273008
-Eddy Guaiquirian|||https://www.facebook.com/eddy.guaiquirian.2024
-Jose Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/jose.guaiquirian.742806
-Juan Jose Guaiquirian|Punta de Piedras, Magdalena|Colombia|https://www.facebook.com/profile.php?id=61596590005498
-Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.894082
-Jorge Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jorge.caguana.37
-Orlando Guaiquirian|||https://www.facebook.com/orlandoguaiquirian
-Gerardo Jose (Gerardo Guaiquirian)|||https://www.facebook.com/GJGC.GerardoJose
-Egliber Maria Guaiquirian|||https://www.facebook.com/eglibermaria.guaiquirian
-Pedro Luis Guaiquirian|Barcelona|España|https://www.facebook.com/pedroluis.guaiquirian.7
-Felix Napoleón Pastrano Guaiquirian|||https://www.facebook.com/felix.napoleon.pastrano.guaiquirian
-Janeth Guaiquirian|||https://www.facebook.com/profile.php?id=61595808131596
-Osmelys Guaiquirian|||https://www.facebook.com/profile.php?id=61591867980218
-Omar Guaiquirian|||https://www.facebook.com/profile.php?id=61564988361031
-Luis Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/luis.jose.herrera.239643
-Victor Guaiquirian|||https://www.facebook.com/profile.php?id=61594513305552
-Guaiquirian Jss|Miranda · Lives in Puerto la Cruz|Venezuela|https://www.facebook.com/jesus.guaiquirian.05
-Alejandro Guaiquirian|||https://www.facebook.com/alejandro.guaiquirian
-David Rafael Guaiquirian Diaz|||https://www.facebook.com/profile.php?id=61581047043702
-Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=61591492607732
-Katherinne Guaiquirian|||https://www.facebook.com/katherinne.guaiquirian.7
-Luis Orlando Goacuto Guaiquirian|||https://www.facebook.com/profile.php?id=61595191618636
-Arturo José guaiquirian|||https://www.facebook.com/arturojoseguaiquirian
-Jesus Celestino Guaiquirian|||https://www.facebook.com/profile.php?id=100090151513740
-Daniel Guaiquirian|||https://www.facebook.com/profile.php?id=61597084690870
-Daniel Guaiquirian|||https://www.facebook.com/profile.php?id=61597553870480
-Freddy Guaiquirian|||https://www.facebook.com/profile.php?id=61592981879125
-Jesús Esteban Guaiquirian|||https://www.facebook.com/esteban.guaiquirian
-Susana Guaiquirian|||https://www.facebook.com/susana.guaiquirian.5
-Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=61590554318844
-Angel Guaiquirian|||https://www.facebook.com/profile.php?id=61595082930729
-Juan Guaiquirian|||https://www.facebook.com/juan.guaiquirian.1
-Johan Jose Guaiquirian Macadan|||https://www.facebook.com/johanjose.guaiquirianmacadan.9
-Alexis Guaiquirian|||https://www.facebook.com/profile.php?id=61595796886615
-Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=61594687889519
-Jesus Guaiquirian|||https://www.facebook.com/jesus.guaiquirian.96
-Alexander Guaiquirian|||https://www.facebook.com/profile.php?id=61595054751029
-Melitza Guaiquirian|Caracas|Venezuela|https://www.facebook.com/melitzabyuty.guaiquiriandequijada
-Susej Guaiquirian|Orlando, Florida|Estados Unidos|https://www.facebook.com/susej.guaiquirian.35
-Marianyely Guaiquirian (Mari)|||https://www.facebook.com/marianyely.guaiquirian
-Jose G Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61582990820811
-Noris De Valle Guaiquirian|||https://www.facebook.com/norisdevalle.guaiquirian
-Dairene Guaiquirian|||https://www.facebook.com/dairene.guaiquirian
-Valentina Guaiquirian II|Caracas|Venezuela|https://www.facebook.com/valentina.guaiquirianii
-Marii Gaby Guaiquirian (Juan Tornell)|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100008503398657
-Ana Guaiquirian|||https://www.facebook.com/profile.php?id=61557941146793
-Teresa Guaiquirian|||https://www.facebook.com/teresa.laya.1
-Yurbys M Guaiquirian (Me Amo)|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/yurbys.guaiquirian
-Alejandra Guaiquirian|||https://www.facebook.com/profile.php?id=100079394095460
-Sofia Guaiquirián|||https://www.facebook.com/profile.php?id=61573291179358
-Valeria Guaiquirian|Catia La Mar, Vargas|Venezuela|https://www.facebook.com/profile.php?id=61579641771526
-Freismar Guaiquirian|||https://www.facebook.com/profile.php?id=61553364940119
-Milagros Guaiquirian|||https://www.facebook.com/milagros.guaiquirian.56
-Mirian Guaiquirian|||https://www.facebook.com/profile.php?id=61580195902627
-Asmiria Guaiquirian|Talca|Chile|https://www.facebook.com/profile.php?id=100077280435229
-Oscarly Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/oscarlysvanesag
-Ana Guaiquirian|||https://www.facebook.com/ana.guaiquirian
-Nandys Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/nandys.guaiquirian
-Alegna Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61572901757656
-Susej Guaiquirian|||https://www.facebook.com/susej.guaiquirian
-Mary Guaiquirian|||https://www.facebook.com/maryguaiquirian
-Ederlyn Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/ederlyn.guaiquirian
-Valeria Guaiquirian|||https://www.facebook.com/valeria.guaiquirian
-Zenaida Guaiquirian|||https://www.facebook.com/zenaida.guaiquirian
-Isabella Guaiquirian|||https://www.facebook.com/isabella.guaiquirian.1
-Vilma Guaiquirian|||https://www.facebook.com/profile.php?id=61577523606431
-Amrgv Guaiquirian|||https://www.facebook.com/alegnamrgvguaiquirian
-Fabiola Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/fabiola.guaiquirian
-Andrely Guaiquirian|||https://www.facebook.com/andrely.guaiquirian
-Yessika Guaiquirian|||https://www.facebook.com/yessika.guaiquirian
-Dinora Guaiquirian|||https://www.facebook.com/dinora.guaiquirian.9
-Elisa Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/elisa.guaiquirian
-Jianngelis Guaiquirian|||https://www.facebook.com/jianngelis.guaiquirian
-Jesús Rafael Guaiquirian Salazar|Puerto la Cruz|Venezuela|https://www.facebook.com/jonathan.guaiquiriansalazar
-Agar Guaiquirian|||https://www.facebook.com/profile.php?id=61580501289170
-Zoralys Guaiquirian|||https://www.facebook.com/zoralys.guaiquirian
-Gaby Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=61553957566413
-Delia Guaiquirian|||https://www.facebook.com/delia.guaiquirian
-Oriana Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61578617026324
-Gregoria Del Valle Guaiquirian DE Lunar|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100004898628862
-Carolina Guaiquirian|||https://www.facebook.com/carolina.guaiquirian.1
-Karina Guaiquirian|||https://www.facebook.com/karina.guaiquirian
-Jhenny Guaiquirian|||https://www.facebook.com/jhenny.guaiquirian
-Angelica Guaiquirian|||https://www.facebook.com/profile.php?id=100075650266641
-Patricia Guaiquirian|||https://www.facebook.com/profile.php?id=100077643310787
-Emilet Guaiquirian (Sia)|||https://www.facebook.com/emilet.guaiquirian.7
-Erianyelly Guaiquirian|||https://www.facebook.com/erianyelly.guaiquirian
-Mariangel Guaiquirian (GS)|||https://www.facebook.com/profile.php?id=100010886741627
-Thatiana Guaiquirian|||https://www.facebook.com/thatiana.guaiquirian.3
-Rosbelis Guaquirian (Rosbelis Guaiquirian)|||https://www.facebook.com/rosbelis.guaquirian
-Victoria Guaiquirian|||https://www.facebook.com/victoria.guaiquirian.5
-Caryelin Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/caryelin.guaiquirian.7
-Mercedes Guaiquirian|||https://www.facebook.com/mercedes.guaiquirian
-Zoralys Guaiquirian|||https://www.facebook.com/zoralys.guaiquirian.7
-Caro Guaiquirian De Merecuana|Ciudad Bolívar|Venezuela|https://www.facebook.com/profile.php?id=100074508615207
-Johanna Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100007664352365
-Fabiana Guaiquirian Romero|||https://www.facebook.com/fabiana.guaiquirianromero
-Jesus Guaiquirian|||https://www.facebook.com/jesus.guaiquirian.7
-Luis Guaiquirian|||https://www.facebook.com/guaipinluis
-Carmen Guaiquirian|||https://www.facebook.com/carmen.guaiquirian.1
-Carmen Guaiquirian|||https://www.facebook.com/carmen.guaiquirian
-Yenifer Guaiquirian|||https://www.facebook.com/profile.php?id=100088964483796
-Emili Guaiquirian|Puerto La Cruz|Venezuela|https://www.facebook.com/profile.php?id=100089782457488
-Delia Guaiquirian|||https://www.facebook.com/profile.php?id=100009161625248
-Zulimar Guaiquirian (Mis hijos)|Barcelona|España|https://www.facebook.com/zulimar.guaiquirian
-Darwin guaiquirian|||https://www.facebook.com/darwin.guaiquirian.2025
-Sthefani Guaiquirian (Sthefa)|Bogotá|Colombia|https://www.facebook.com/sthefani.guaiquirian
-Luisana Guaiquirian|||https://www.facebook.com/luisana.guaiquirian.5
-Nancy Guaiquirian|||https://www.facebook.com/nancy.guaiquirian.1
-Gabriel Guaiquirian|São Paulo|Brasil|https://www.facebook.com/davier.gonzalez.537907
-Ortíz Guaiquirian|||https://www.facebook.com/profile.php?id=61587612896270
-Gabriel Guaiquirian|São Paulo|Brasil|https://www.facebook.com/gabriel.maita.102
-Johan Jose Guaiquirian|||https://www.facebook.com/johanjose.guaiquirianmacadan
-Gabriel Guaiquirian|||https://www.facebook.com/gabriel.guaiquirian
-Emily Guaiquirian|||https://www.facebook.com/memi.guaiky
-Elvis Guaiquirian|||https://www.facebook.com/elvis.guaiquirian.3
-Marlenis Del Carmen Guaiquirian|||https://www.facebook.com/marlenisdelcarmen.guaiquirian
-Familia Guaiquirian|||https://www.facebook.com/familia.guaiquirian
-Danielś Guaiquirian (Leniad)|Vagos|Portugal|https://www.facebook.com/jesus.guerraguaiquirian
-Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.92
-Miguel Angel Mejias Guaiquirian|Guanta, Anzoátegui|Venezuela|https://www.facebook.com/miguelangel.mejiasguaiquirian
-Luis Enrique Guaiquirian Hernandez|Madrid|España|https://www.facebook.com/luisenrique.guaiquirianhernandez
-Ana Guaiquirian|||https://www.facebook.com/ana.guaiquirian.2025
-Alba Guaiquirian de Ojeda|El Tigre|Venezuela|https://www.facebook.com/aguaiquiriandeojeda
-Ricardo Jose Guaiquirian Parra|||https://www.facebook.com/ricardojose.guaiquirianparra
-Raul Guaiquirian|||https://www.facebook.com/raul.guaiquirian.16
-Francisco Guaiquirian|||https://www.facebook.com/profile.php?id=61577879643910
-Luis Guaiquirian|||https://www.facebook.com/profile.php?id=100010684092290
-Richard Guaiquirian|||https://www.facebook.com/richard.guaiquirian.9
-Manuel Guaiquirian|||https://www.facebook.com/manuel.guaiquirian.79
-Omira Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/omira.guaiquirian.1
-Jesus Javier Guaiquirian Torres|||https://www.facebook.com/jesusjavier.guaiquiriantorres
-Jose Guaiquirian|||https://www.facebook.com/profile.php?id=100073009838629
-Jesus Cipriano Moreno Guaiquirian|||https://www.facebook.com/jesuscipriano.morenoguaiquirian
-Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=100073784784551
-Cesar Augusto Cedeño Guaiquirian|||https://www.facebook.com/cesaraugusto.cedenoguaiquirian.5
-Adrian Jose Rojas Guaiquirian|||https://www.facebook.com/adrianjose.rojasguaiquirian
-Lenny Guaiquirian|||https://www.facebook.com/lenny.guaiquirian.9
-José Guaiquirian|||https://www.facebook.com/profile.php?id=61560738256330
-Eduardo Guaiquirian|||https://www.facebook.com/eduardo.guaiquirian
-David Guaiquirian|||https://www.facebook.com/profile.php?id=61554878664645
-Maico Guaiquirian|||https://www.facebook.com/profile.php?id=100084178244767
-Guaiquirian Mendoza Luis|||https://www.facebook.com/luis.guaiquirianmendoza
-José Guaiquirian|||https://www.facebook.com/profile.php?id=100081774155184
-Gregorio Guaiquirian|||https://www.facebook.com/gregorio.guaiquirian.3
-Jesus Rafael Guaiquirian Ramos|||https://www.facebook.com/profile.php?id=61564820470326
-Laura Guaiquirian|||https://www.facebook.com/profile.php?id=61563056560916
-Roro Guaiquirian|||https://www.facebook.com/profile.php?id=61586543832035
-Gabriela Guaiquirian|Guanta, Anzoátegui|Venezuela|https://www.facebook.com/gabriela.guaiquirian.5
-Guaiquirian T David|||https://www.facebook.com/jrabelo1
-Emiliano Guaiquirian|Barcelona|España|https://www.facebook.com/emiliano.guaiquirian.274099
-Tody Guaiquirian|||https://www.facebook.com/profile.php?id=61576537451322
-Anderson Guaiquirian|Birigui|Brasil|https://www.facebook.com/anderson.guaiquirian
-William Guaiquirián|Napse||https://www.facebook.com/sguaiquirian
-Juan Guaiquirian|||https://www.facebook.com/juan.guaiquirian.5
-Mavelis Guaiquirian|||https://www.facebook.com/mavelis.guaiquirian
-Teresa Guaiquirian|||https://www.facebook.com/teresa.guaiquirian.2025
-Briceida Guaiquirian|||https://www.facebook.com/briceida.guaiquirian.5
-Mariangel Guaiquirian|||https://www.facebook.com/mariangel.guaiquirian
-Gilberth Guaiquirian|||https://www.facebook.com/profile.php?id=61592329840324
-Victor M Caballero Guaiquirian|San Félix, Bolivar|Venezuela|https://www.facebook.com/victorm.caballeroguaiquirian
-Eliovaldo Guaiquirian|Barcelona|España|https://www.facebook.com/eliovaldo.guaiquirian.2025
-Jesús Guaiquirian|||https://www.facebook.com/profile.php?id=100085483703454
-Marvin Guaiquirian|||https://www.facebook.com/marvin.guaiquirian
-Jorge Guaiquirian Smeja|||https://www.facebook.com/george.smeja
-Elizabeth Guaiquirian|||https://www.facebook.com/profile.php?id=100001059783762
-Fernando Guaiquirian|||https://www.facebook.com/profile.php?id=61593601355550
-Virginia Guaiquirian|||https://www.facebook.com/virginia.guaiquirian
-Beatriz Guaiquirian|||https://www.facebook.com/profile.php?id=61593825539946
-Luz M GuaiquirIan|||https://www.facebook.com/luzm.guaiquirian
-Kmlo Guaiquirian|Cumaná|Venezuela|https://www.facebook.com/kmlo.guaiquirian.1
-Omar Guaiquirian|||https://www.facebook.com/profile.php?id=61581916775489
-José Guaiquirian|Punta de Piedras, Magdalena|Colombia|https://www.facebook.com/profile.php?id=100083528937672
-Edgar Guaiquirian|||https://www.facebook.com/edgar.guaiquirian.5
-Verónica Maria Velasquez Guaiquirian|||https://www.facebook.com/profile.php?id=100014628038124
-Daniel Guaiquirian|||https://www.facebook.com/daniel.guaiquirian.79
-Katherine De Nazareth Guaiquirian Guaiquirian|||https://www.facebook.com/katherinedenazareth.guaiquirianguaiquirian
-Manuel Guaiquirian|||https://www.facebook.com/manuel.guaiquirian
-Susej Guaiquirian|||https://www.facebook.com/profile.php?id=61592741558225
-Emili Victoria Asencio Guaiquirian|||https://www.facebook.com/profile.php?id=100023234933758
-Yacnini Guaiquirian|||https://www.facebook.com/profile.php?id=61590462547857
-Jesus Guaiquirian|Cumanacoa, Sucre|Venezuela|https://www.facebook.com/profile.php?id=100008632571251
-Tatiana Guadalupe Gil Guaiquirian|||https://www.facebook.com/profile.php?id=61573215232471
-Yurbys Guaiquirian|||https://www.facebook.com/yurbys.guaiquirian.1
-Eder Guaiquirian|||https://www.facebook.com/eder.guaiquirian
-Carmen Guaiquirian|||https://www.facebook.com/profile.php?id=61578378955230
-Merdes Guaiquirian|||https://www.facebook.com/profile.php?id=1406677265
-Karen Guaiquirian|||https://www.facebook.com/karen.guaiquirian.9
-Kathiuska Guaiquirian|||https://www.facebook.com/kathiuska.guaiquirian.1
-Gabriela Guaiquirian|||https://www.facebook.com/gabriela.guaiquirian.9
-Susej Guaiquirian|||https://www.facebook.com/susej.guaiquirian.1
-Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.37
-Adriana Guaiquirian|||https://www.facebook.com/profile.php?id=100008845209504
-Marvis Guaiquirian|||https://www.facebook.com/marvis.guaiquirian
-Teresa Guaiquirian|||https://www.facebook.com/teresa.guaiquirian
-Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.714638
-Elizabeth Guaiquirian|||https://www.facebook.com/profile.php?id=61563477095091
-Gladys Guaiquirian|||https://www.facebook.com/profile.php?id=61589724149919
-Marisol Guaiquirian|||https://www.facebook.com/profile.php?id=100072427804278
-Tomas Guaiquirian|||https://www.facebook.com/tomas.guaiquirian.9
-Carolina Guaiquirian|||https://www.facebook.com/profile.php?id=61586552340746
-Andrely Guaiquirian|||https://www.facebook.com/andrely.guaiquirian.9
-Anyely Guaiquirian|||https://www.facebook.com/anyely.guaiquirian
-Rosa Angélica Guaiquirian|||https://www.facebook.com/profile.php?id=61594247690739
-Lili Guaiquirian|||https://www.facebook.com/profile.php?id=61561440040765
-Felix Pastrano Guaiquirian|||https://www.facebook.com/felix.pastranoguaiquirian
-Yorbert Guaiquirian|||https://www.facebook.com/profile.php?id=61593654530287
-Keiver Kleiverkarielis Guaiquirian|||https://www.facebook.com/profile.php?id=100079232001824
-Eudys Guaiquirian|||https://www.facebook.com/profile.php?id=61593754576115
-Alberto Guaiquirian|||https://www.facebook.com/alberto.guaiquirian.7
-Yrma Guaiquirian|||https://www.facebook.com/yrma.guaiquirian
-Omar Guaiquirian|||https://www.facebook.com/omar.guaiquirian
-Nilde Guaiquirian|||https://www.facebook.com/nilde.guaiquirian.9
-Ronald Guaiquirian|||https://www.facebook.com/ronald.guaiquirian.31
-Juan Guaiquirian|||https://www.facebook.com/profile.php?id=61585530758551
-Nievelys Andreina Ramos Guaiquirian|||https://www.facebook.com/profile.php?id=100082081647099
-Alexis Guaiquirian|||https://www.facebook.com/profile.php?id=61551872597883
-Juan Andres Guaiquirian|||https://www.facebook.com/profile.php?id=61572387880363
-Leonardo Guaiquirian|||https://www.facebook.com/profile.php?id=61586537207376
-José Alejandro Guaiquirian|||https://www.facebook.com/profile.php?id=61563990642674
-Rafael Guaiquirian|||https://www.facebook.com/profile.php?id=61590475931416
-Somer Guaiquirian|||https://www.facebook.com/profile.php?id=61566455908310
-Álvaro Guaiquirian|||https://www.facebook.com/profile.php?id=100071324167223
-Jesus Guaiquirian|||https://www.facebook.com/profile.php?id=61553942016991
-Joseph Malave Guaiquirian|||https://www.facebook.com/joseph.malaveguaiquirian
-Amdrely Guaiquirian|||https://www.facebook.com/profile.php?id=61551508711578
-Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.1
-Santiago Guaiquirian|||https://www.facebook.com/profile.php?id=61554944968985
-Nelson Guaiquirian|||https://www.facebook.com/profile.php?id=100091359920471
-Oslando Guaiquirian|||https://www.facebook.com/profile.php?id=61566026829081
-Candida Guaiquirian|||https://www.facebook.com/profile.php?id=61552546658288
-Manuel Guaiquirian|||https://www.facebook.com/profile.php?id=100091858196256
-Alexander Guaiquirian|||https://www.facebook.com/profile.php?id=100075487187265
-Jaiver Guaiquirian|||https://www.facebook.com/profile.php?id=100090875509471
-Angel Guaiquirian|Los Teques|Venezuela|https://www.facebook.com/Guaiquiriangel
-Gustabo Guaiquirian|Caracas|Venezuela|https://www.facebook.com/profile.php?id=61589260205268
-Marisol Guaiquirian|||https://www.facebook.com/profile.php?id=100004486997459
-Guaiquirian Jenyelis|||https://www.facebook.com/profile.php?id=61563837971587
-Gmgm Guaiquirian (Baby Love)|Barcelona|España|https://www.facebook.com/gabby.guaiquirian
-Gaby Guaiquirian|||https://www.facebook.com/gabriela.guaiquiriantorres
-Victoria Guaiquirian|||https://www.facebook.com/profile.php?id=100089789120221
-Yolimar Guaiquirian|||https://www.facebook.com/yolimar.guaiquirian.2025
-Clismari Guaiquirian|||https://www.facebook.com/profile.php?id=61592514785192
-Ubismar Guaiquirian|||https://www.facebook.com/ubii.guaiquirian
-Rossana Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100082000601237
-Marianita Vikii Guaiquirian Alvarez|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/marianitavikii.guaiquirianalvarez
-Fabiana Guaiquirian (Esteban y Angel espinoza)|||https://www.facebook.com/profile.php?id=61559336524633
-Lisseth Guaiquirian|||https://www.facebook.com/lisetth.guaiquirian
-Zenaida Guaiquirian|||https://www.facebook.com/profile.php?id=100094728264851
-Susana Guaiquirian|La Estrella, Antioquia|Colombia|https://www.facebook.com/susana.guaiquirian.3
-Jorgelys Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jorgelis.guaiquirian
-Wilmarys Guaiquirian (Guaiquirian)|||https://www.facebook.com/wilmarysdelcarmen.guaiquirianvelasquez
-Pedro Lius Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100077709197577
-Gladys Guaiquirian|||https://www.facebook.com/gladys.guaiquirian
-Maigualida Guaiquirian|Punta De Mata, Monagas|Venezuela|https://www.facebook.com/maigualida.guaiquirian
-Yaretzi Guaiquirian|Puerto Píritu|Venezuela|https://www.facebook.com/yaretzi.guaiquirian
-Alicia De Guaiquirian|||https://www.facebook.com/alicia.deguaiquirian
-Marlin Katiusca Guaiquirian|||https://www.facebook.com/profile.php?id=100008950778661
-Leidys Guaiquirian|||https://www.facebook.com/leidys.guaiquirian
-Solecitax Cels Canache Guaiquirian (Sol Celeste Canache)|||https://www.facebook.com/sol.celeste
-Katherinne Guaiquirian|||https://www.facebook.com/katherinne.guaiquirian.9
-Nilsa Paola Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/profile.php?id=100001735727751
-Yosmari Guaiquirian|Barcelona|España|https://www.facebook.com/profile.php?id=100078522120561
-Maritza Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100005947812334
-Andreina Guaiquirian Coa|Belo Horizonte|Brasil|https://www.facebook.com/andreina.guaiquiriancoa
-Milagro Guaiquirian|||https://www.facebook.com/profile.php?id=100009332310441
-Susy Guaiquirian|||https://www.facebook.com/susy.guaiquirian
-Leticia Guaiquirian|||https://www.facebook.com/leticia.guaiquirian.2025
-Luisa Guaiquirian (Publicidad y Ventas)|Cumaná|Venezuela|https://www.facebook.com/profile.php?id=100025362471602
-Gladimar Guaiquirian|Cumanacoa, Sucre|Venezuela|https://www.facebook.com/gladimar.guaiquirian
-Ninel Guaiquirian|||https://www.facebook.com/ninel.guaiquirian
-Arianny AG Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/arianny.guaiquirian
-Yannelis Guaiquirian|Píritu, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61580520458911
-Isamar Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/isamar.guaiquirian1
-Brigitt Guaiquirian (Gabriela Enmanuel)|Maturín|Venezuela|https://www.facebook.com/brigitt.guaiquirian
-María Guaiquirian|||https://www.facebook.com/profile.php?id=61595961977185
-Alejandro Guaiquirian (Alejandro Guaiquirian)|||https://www.facebook.com/profile.php?id=61570314992599
-Yacnini Guaiquirian|Barcelona|España|https://www.facebook.com/yacnini.guaiquirian
-Leticia Guaiquirian|||https://www.facebook.com/leticia.guaiquirian
-Leticia Del Pilar Guaiquirian|||https://www.facebook.com/leticiadelpilar.guaiquirian
-Leticia Guaiquirian|||https://www.facebook.com/leticia.guaiquirian.7
-Peligra Guaiquirian (thu bonita bella)|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/guaiquirian.ashlye
-Rosa Angelica Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/rosaangelica.guaiquirian
-Maria Guaiquirian R|||https://www.facebook.com/maria.guaiquirianr
-Paola Guaiquirian|||https://www.facebook.com/paola.guaiquirian
-Yelimar Guaiquirian Barrios|||https://www.facebook.com/yelimar.guaiquirianbarrios
-Adelys Guaiquirian|||https://www.facebook.com/adelys.guaiquirian.79
-Roselbis Josefina Ruviepero Guaiquirian|||https://www.facebook.com/roselbisjosefina.ruvieperoguaiquirian
-Celenia Guaiquirian|||https://www.facebook.com/celenia.guaiquirian
-Milagros Guaiquirian Pericana|||https://www.facebook.com/milagros.guaiquirianpericana
-Adelys Guaiquirian|Cumaná|Venezuela|https://www.facebook.com/adelys.guaiquirian
-Paola Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/paola.guaiquirian.3
-Mercedes Martinez Guaiquirian|||https://www.facebook.com/mercedes.martinezguaiquirian.16
-Marlenis Delcarmen Guaiquirian|||https://www.facebook.com/marlenisdelcarmen.guaiquirian.5
-Lachiquita Guaiquirian|||https://www.facebook.com/lachiquita.guaiquirian
-Ana Gabriela Ramos Guaiquirian|||https://www.facebook.com/anagabriela.ramosguaiquirian
-Rosmary Guaiquirian|||https://www.facebook.com/rosmary.guaiquirian
-Ana Teresa Guaiquirian Guacuto|||https://www.facebook.com/anateresa.guaiquirianguacuto
-Alejandra Guaiquirian|||https://www.facebook.com/profile.php?id=61593784919164
-Esther Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/esther.guaiquirian
-Nandys Guaiquirian|||https://www.facebook.com/nandys.guaiquirian.3
-David Jose Rangel Guaiquirian|||https://www.facebook.com/davidjose.rangelguaiquirian
-Lenny Miguel Guaiquirian Aguilera|||https://www.facebook.com/lennymiguel.guaiquirianguilera
-Jesús Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jesus.guaiquirian.56
-Dannipatryk Guaiquirian|||https://www.facebook.com/dannipatryk.guaiquirian
-Yuraima Guaiquirian|||https://www.facebook.com/profile.php?id=100083956814503
-Asmiria Guaiquirian|Talca|Chile|https://www.facebook.com/profile.php?id=100069664965115
-Sthefani Guaiquirian|||https://www.facebook.com/profile.php?id=100024190389614
-Eriannys Guaiquirian Quijada|Puerto Píritu|Venezuela|https://www.facebook.com/eriannys.guaiquirianquijada
-Eduardo Jesus Millan Guaiquirian|||https://www.facebook.com/eduardojesus.millanguaiquirian
-Samuel Guaiquirian (Nose)|||https://www.facebook.com/profile.php?id=61582314541993
-Vivian Margarita Achiquez Guaiquirian|São Paulo|Brasil|https://www.facebook.com/vivianmargarita.achiquezguaiquirian
-Rubén Guaiquirian Casanova Guaiquirian Casanova|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/rubenguaiquiriancasanova.guaiquiriancasanova
-Rod Guaiquirian|Barcelona, Sucre|Venezuela|https://www.facebook.com/RodGuaiquirian
-David Guaiquirian|||https://www.facebook.com/profile.php?id=61582510374392
-Tomas Jose Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100009094294591
-Jhorby J Guaiquirian (El Guajiro)|Margarita, Miranda|Venezuela|https://www.facebook.com/jhorbyj.guaiquirian
-Rosa Guaiquirian|||https://www.facebook.com/profile.php?id=100009195962330
-Jhonathan Guaiquirian|||https://www.facebook.com/profile.php?id=100087186897819
-Eduardo Guaiquirian|||https://www.facebook.com/profile.php?id=61578232363895
-Alvaro Guaiquirian (no more love)|Puerto la Cruz|Venezuela|https://www.facebook.com/A.2.G.2.N
-Ramon Guaiquirian|||https://www.facebook.com/ramon.guaiquirian
-Sebastian Guaiquirian|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100063823736173
-Pedro Luis Guaiquirian|||https://www.facebook.com/profile.php?id=61594329195125
-Mari Guaiquirian|||https://www.facebook.com/mari.guaiquirian
-Jesús Alberto Guaiquirian Alcántara|||https://www.facebook.com/jesusalberto.guaiquirianalcantara
-Antoni Guaiquirian|Santiago|Chile|https://www.facebook.com/antoni.guaiquirian.9
-Julia Toro de Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/julia.torodeguaiquirian
-Jose Manuel Hernandez Guaiquirian|||https://www.facebook.com/josemanuel.hernandezguaiquirian
-Jesus Guaiquirian|||https://www.facebook.com/jesus.guaiquirian.16
-Luis Jose Guaiquirian|||https://www.facebook.com/luisjose.guaiquirian.9
-Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=61565625493989
-Raul Antonio Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/raulantonio.guaiquirian.7
-Angel David Guaiquirian|||https://www.facebook.com/profile.php?id=61594029659942
-Carlos Eduardo Hernández Guaiquirian|||https://www.facebook.com/carloseduardo.hernandezguaiquirian
-Marlin Katiuska Guaiquirian|||https://www.facebook.com/marlin.katiuska.guaiquirian
-Jesus Rafael Guaiquirian Macuare|Barcelona|España|https://www.facebook.com/jesusrafael.guaiquirianmacuare.9
-Elvismar Guaiquirian|||https://www.facebook.com/profile.php?id=61587093175728
-Maribel Guaiquirian|||https://www.facebook.com/maribel.guaiquirian.2025
-Roberto Guaiquirian|Puerto La Cruz|Venezuela|https://www.facebook.com/roberto.guaiquirian.7
-Daniel Guaiquirian|||https://www.facebook.com/daniel.guaiquirian.18
-Jesus Enrique Villafañe Guaiquirian|||https://www.facebook.com/jesusenrique.villafaneguaiquirian.7
-Frangel Guaiquirian|||https://www.facebook.com/frangel.guaiquirian
-Rafael Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/rafael.guaiquirian
-Raul Antonio Guaiquirian|||https://www.facebook.com/raulantonio.guaiquirian
-Valentina Guaiquirian|Caracas|Venezuela|https://www.facebook.com/profile.php?id=61594475857543
-Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.752
-Maria Guaiquirian|||https://www.facebook.com/profile.php?id=61595261918293
-Yannelis Guaiquirian|||https://www.facebook.com/profile.php?id=61596248586934
-Jose Ramon Guaiquirian|||https://www.facebook.com/joseramon.guaiquirian
-Hector Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100006626498392
-Alexander Guaiquirian|||https://www.facebook.com/alexander.guaiquirian.56
-Pedro Guaiquirian|||https://www.facebook.com/pedro.guaiquirian.16
-William Guaiquirian|||https://www.facebook.com/william.guaiquirian.1
-Chelo Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/chelo.guaiquirian
-Ramon Vargas Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/ramon.vargasguaiquirian
-Ibrain Guaiquirian|||https://www.facebook.com/ibrain.guaiquirian
-Jose Guaiquirian|||https://www.facebook.com/profile.php?id=100085849403649
-Alvaro Guaiquirian|Nueva York, Magdalena|Colombia|https://www.facebook.com/alvaro.guaiquirian.54
-Ines Maria Castillo Guaiquirian|||https://www.facebook.com/profile.php?id=100023929894247
-Susan Guaiquirian|||https://www.facebook.com/susan.guaiquirian
-Luis Carlos Guaiquirian Vasquez|||https://www.facebook.com/luiscarlos.guaiquirianvasquez
-Daniel Guaiquirian|||https://www.facebook.com/daniel.guaiquirian.2025
-Alvaro Guaiquirian|||https://www.facebook.com/alvaro.guaiquirian
-Deivis Rafael Guaiquirian Cacharuco|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/deivis.rafael.guaiquirian.cacharuco
-Alejandro Guaiquirian|||https://www.facebook.com/alejandro.guaiquirian.33
-Angel Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/angeldavid.guaiquiriansanchez
-William Guaiquirian|||https://www.facebook.com/william.guaiquirian.7
-Alberto Guaiquirian|||https://www.facebook.com/alberto.guaiquirian
-Jennifer Virginia Guaiquirian|||https://www.facebook.com/jennifervirginia.guaiquirian
-Joaquin Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/joaquin.guaiquirian
-Carlos Guaiquirian|El Tejero, Monagas|Venezuela|https://www.facebook.com/CarlosJ.Guaiquirian.t
-Lorena Estela Perez Guaiquirian|Quito|Ecuador|https://www.facebook.com/lorenaestela.perezguaiquirian
-Ali Manuel Guaiquirian Garcia|||https://www.facebook.com/profile.php?id=100009351454408
-Jackson Guaiquirian|Ciudad Guayana|Venezuela|https://www.facebook.com/jackson.guaiquirian
-Yetzire Guaiquirian|||https://www.facebook.com/yetzire.guaiquirian.9
-Pedro Luis Guaiquirian|||https://www.facebook.com/profile.php?id=100010115328420
-Isabel Guaiquirian|||https://www.facebook.com/isabel.guaiquirian
-Alejandro Guaiquirian|Quito|Ecuador|https://www.facebook.com/alejandro.guaiquirian.3
-Arnelys Guaiquirian|||https://www.facebook.com/profile.php?id=61593974565069
-Eduardo Guaiquirian|||https://www.facebook.com/eduardo.guaiquirian.9
-Yulimar Guaiquirian|Puerto La Cruz|Venezuela|https://www.facebook.com/yulimar.guaiquirian
-Jesus Guaiquirian|||https://www.facebook.com/jesus.guaiquirian.5
-Brigitt Eudimar Guaiquirian Silva|||https://www.facebook.com/brigitteudimar.guaiquiriansilva
-Cesar Guaiquirian|Barcelona|España|https://www.facebook.com/profile.php?id=61596593798677
-Daniel Guaiquirian|||https://www.facebook.com/daniel.guaiquirian
-Milagros Guaiquirian|||https://www.facebook.com/milagros.guaiquirian.9
-Alvaro Guaiquirian|||https://www.facebook.com/alvaro.guaiquirian.2025
-Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=100009762078827
-Yesenia Guaiquirian|||https://www.facebook.com/profile.php?id=100009411603681
-Anderson Guaiquirian|||https://www.facebook.com/anderson.guaiquirian.12
-Gabriela Guaiquirian|||https://www.facebook.com/gabriela.guaiquirian.921
-Maria Canas Guaiquirian|||https://www.facebook.com/maria.canasguaiquirian
-Maria Lourdes Guaiquirian Rodriguez|||https://www.facebook.com/marialourdes.guaiquirianrodriguez
-Kimberlin Guaiquirian|||https://www.facebook.com/kimberlin.guaiquirian
-Danny Josefina Guaiquirian Diaz|||https://www.facebook.com/profile.php?id=100008412660075
-Eddy Guaiquirian|||https://www.facebook.com/profile.php?id=100071867600105
-Sorianny Guaiquirian|||https://www.facebook.com/sorianny.guaiquirian
-Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.180
-Yuleisy Guaiquirian|||https://www.facebook.com/yuleisy.guaiquirian.3
-Omira Guaiquirian|||https://www.facebook.com/omira.guaiquirian
-Zoila Guaiquirian|||https://www.facebook.com/zoila.guaiquirian
-Jesus Rafael Guaiquirian Macuare|||https://www.facebook.com/jesusrafael.guaiquirianmacuare
-Milagros Guaiquirian|||https://www.facebook.com/milagros.guaiquirian
-Nicolas José Coacuto Guaiquirian|||https://www.facebook.com/profile.php?id=100092525575317
-Yeiso Guaiquirian|||https://www.facebook.com/yeiso.guaiquirian
-Fanyevelyn Jose Yaguaracuto Guaiquirian|||https://www.facebook.com/fanyevelynjose.yaguaracutoguaiquirian
-Alberto Andres Guaiquirian Mujica|||https://www.facebook.com/albertoandres.guaiquirianmujica
-Yuleisy Guaiquirian|||https://www.facebook.com/yuleisy.guaiquirian
-Milagros Guaiquirian|||https://www.facebook.com/milagros.guaiquirian.90
-Yuleisy Guaiquirian|||https://www.facebook.com/profile.php?id=100009105988685
-Richard Guaiquirian|||https://www.facebook.com/profile.php?id=61554510107600
-Pedro Jose Guaiquirian|||https://www.facebook.com/pedrojose.guaiquirian
-Tailorjose Guaiquirian|||https://www.facebook.com/tailorjose.guaiquirian
-Luis Sebastián Guaiquirian Coa|||https://www.facebook.com/luissebastian.guaiquiriancoa
-Mercedes Guaiquirian|||https://www.facebook.com/profile.php?id=61554275000160
-Yorman Guaiquirian|||https://www.facebook.com/yorman.guaiquirian.1
-Luis Jose Coacuto Guaiquirian|||https://www.facebook.com/profile.php?id=61568214163961
-Luis Guaiquirian|||https://www.facebook.com/profile.php?id=100070009170014
-Sebastián Guaiquirian|||https://www.facebook.com/profile.php?id=100071692584135
-Rodolfo Guaiquirian|||https://www.facebook.com/rodolfo.guaiquirian.1
-Alejandro Guaiquirian|||https://www.facebook.com/alejandro.guaiquirian.336
-Isnaldi Guaiquirian|||https://www.facebook.com/isnaldi.guaiquirian.52
-Cruz Guaiquirian|||https://www.facebook.com/cruz.guaiquirian.7
-Jesus Antonio Ramos Guaiquirian|||https://www.facebook.com/jesusantonio.ramosguaiquirian
-Javier Guaiquirian|||https://www.facebook.com/javier.guaiquirian.77
-Rafael Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/rafael.guaiquirian.1
-Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.9
-Ronald Guaiquirian|||https://www.facebook.com/ronald.guaiquirian.75
-Joseph Daniel Guaiquirian Macadan|||https://www.facebook.com/josephdaniel.guaiquirianmacadan
-José Manuel Guaiquirian|||https://www.facebook.com/profile.php?id=100073175358357
-Raúl Guaiquirian|||https://www.facebook.com/profile.php?id=100004374870214
-Omar Guaiquirian (Dios es Amor)|||https://www.facebook.com/omar.keydis
-Jesús Guaiquirian|||https://www.facebook.com/jesus.guaiquirian.2025
-Samantha Guaiquirian|||https://www.facebook.com/profile.php?id=61597689363566
-Luisa Guaiquirian Arenas|Lima|Perú|https://www.facebook.com/luisa.guaiquirian.arenas.2025
-Valeria Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100076179861782
-Angela Guaiquirian|||https://www.facebook.com/profile.php?id=61581720970605
-Yoselin Delvalle Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100021206328901
-Rosi Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100069626677895
-Beba Guaiquirian|||https://www.facebook.com/profile.php?id=61583178841390
-Luisana Guaiquirian|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100075736196164
-Kimberly Guaiquirian|Santa Teresa del Tuy|Venezuela|https://www.facebook.com/kimberly.guaiquirian
-Gladys Guaiquirian|||https://www.facebook.com/gladys.guaiquirian.2025
-Glenis Guaiquirian Costul|La Guaira|Venezuela|https://www.facebook.com/glenis.costul
-Isabella Patricia Guaiquirian (Patricia)|||https://www.facebook.com/isabella.guaiquirian.5
-Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.1
-Yelitza Paruta Guaiquirian|||https://www.facebook.com/yelitza.parutaguaiquirian
-Elena Guaiquirian|Cumaná|Venezuela|https://www.facebook.com/elena.guaiquirian
-Camila Guaiquirian|||https://www.facebook.com/camila.guaiquirian
-Pabla Guaiquirian|Caracas|Venezuela|https://www.facebook.com/pabla.guaiquirian
-Asmiria Guaiquirian|||https://www.facebook.com/asmiria.guaiquirian.1
-Maria Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/maria.guaiquirian.90
-Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.14
-Norianny Guaiquirian|||https://www.facebook.com/norianny.guaiquirian
-Anyelis Guaiquirian|Lima|Perú|https://www.facebook.com/anyelis.guaiquirian.3
-Susi Meya Guaiquirian|||https://www.facebook.com/susimeya.guaiquirian
-Luisana Guaiquirian|||https://www.facebook.com/luisana.guaiquirian
-Morelba Guaiquirian|||https://www.facebook.com/morelba.guaiquirian
-Caty Guaiquirian|||https://www.facebook.com/caty.guaiquirian
-Luisa Carolina Guaiquirian Vásquez|Boa Vista, Roraima|Brasil|https://www.facebook.com/profile.php?id=61595014990321
-Yuleima Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/yuleina.guaiquirian
-Claudia Guaiquirian|||https://www.facebook.com/claudia.guaiquirian
-Danny Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/danny.guaiquirian
-Victoria Guaiquirian|||https://www.facebook.com/victoria.guaiquirian.71
-Tatiana Guaiquirian|Temblador, Monagas|Venezuela|https://www.facebook.com/tatiana.guaiquirian
-Ana Maria Guaiquirian|||https://www.facebook.com/anamaria.guaiquirian
-Airam Guaiquirian|||https://www.facebook.com/airam.guaiquirian
-Beba Guaiquirian|||https://www.facebook.com/beba.guaiquirian
-Asmiria Guaiquirian|||https://www.facebook.com/asmiria.guaiquirian
-Yurisela Guaiquirian|Caracas|Venezuela|https://www.facebook.com/yurisela.guaiquirian
-Andrely Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/andrely.guaiquirian.3
-Andrea Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/andrea.guaiquirian.9
-Isabel Guaiquirian|Cantaura, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100004825546049
-Carolay Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/carolay.guaiquirian
-Marbelis Guaiquirian|Caracas|Venezuela|https://www.facebook.com/marbelis.guaiquirian.7
-Del Valle Guaiquirian|||https://www.facebook.com/profile.php?id=61567687233100
-Nycol Guaiquirian|||https://www.facebook.com/profile.php?id=61584046042179
-Julialvis Mendoza Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/julialvism
-Luisa Guaiquirian|||https://www.facebook.com/profile.php?id=100004629161167
-Yosmari Guaiquirian|||https://www.facebook.com/yosmarig
-Yhudanny Guaiquirian|Barcelona|España|https://www.facebook.com/yhudanny.guaiquirian
-Yuceth Alejandra Guaiquirian Herrera|Puerto la Cruz|Venezuela|https://www.facebook.com/yucethalejandra.guaiquirianherrera
-Geraldine Guaiquirian|||https://www.facebook.com/enidlareg.g
-Ana Karina Guaiquirian Macayo|||https://www.facebook.com/ana.karina.guaiquirian.macayo
-Bellanida Guaiquirian|||https://www.facebook.com/bellanida.guaiquirian
-Darwin Guaiquirian|||https://www.facebook.com/profile.php?id=61583413289974
-Nilsa Guaiquirian|Punta de Piedras, Magdalena|Colombia|https://www.facebook.com/nilsa.guaiquirian
-Pedro Luis Guaiquirian|||https://www.facebook.com/profile.php?id=100090980973535
-JJ Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/jj.guaiquirian
-Clemente Jose Garcia Guaiquirian|Caracas|Venezuela|https://www.facebook.com/clementejose.garciaguaiquirian
-Manuel Junior Guaiquirian|||https://www.facebook.com/manuel.guaiquirian.14
-Javier Jose Guaiquirian Fermandes|||https://www.facebook.com/javierjose.guaiquirianfermandes
-Daniel Alexander Villafañe Guaiquirian|||https://www.facebook.com/daniel.a.guaiquirian
-Thatiana Guaiquirian|||https://www.facebook.com/thatiana.guaiquirian
-Mariano Jose Guaiquirian|||https://www.facebook.com/mariano.joseguaiquirian
-Elis Carrion Guaiquirian|Porlamar|Venezuela|https://www.facebook.com/carribrazil.guaiki
-Javier Guaiquirian (Javier)|||https://www.facebook.com/javier.guaiquirian.3
-Richard Guaiquirian|Caracas|Venezuela|https://www.facebook.com/profile.php?id=61583425551955
-Luis Carlos Guaiquirian|Miranda · Lives in Puerto la Cruz|Venezuela|https://www.facebook.com/luiscarguaiqui
-Richartd Guaiquirian|||https://www.facebook.com/richartd.guaiquirian
-Jose Guaiquirian|||https://www.facebook.com/profile.php?id=100073703894294
-Jorge Andres Guaiquirian|||https://www.facebook.com/jorgeandres.guaiquirian
-Luis José Guaiquirián|||https://www.facebook.com/luisjose.guaiquirian.31
-Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.3
-Carmen Guaiquirian|||https://www.facebook.com/profile.php?id=61584224255302
-Guillermo Guaiquirian Rivero|Puerto Píritu|Venezuela|https://www.facebook.com/guillermo.guaiquirianrivero
-Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.90
-Veruzka Guaiquirian|||https://www.facebook.com/veruzka.guaiquirian
-Zulimar Guaiquirian (Hermosa😍)|||https://www.facebook.com/zulimar.guaiquirian.5
-Richard Jesus Suarez Guaiquirian|||https://www.facebook.com/richard.j.guaiquirian
-Renny Guaiquirian|||https://www.facebook.com/profile.php?id=100080784766192
-Pedro José Guaiquirian|||https://www.facebook.com/profile.php?id=100069432219165
-Francisco Javier Fernandez Guaiquirian|||https://www.facebook.com/franciscojavier.fernandezguaiquirian.37
-Renny Guaiquirian|||https://www.facebook.com/profile.php?id=100077171588291
-Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.9
-Luis Guaiquirian|Caracas|Venezuela|https://www.facebook.com/luis.guaiquirian.7
-Anderson Guaiquirian|Birigui|Brasil|https://www.facebook.com/anderson.santos.1555
-Richard Guaiquirian|||https://www.facebook.com/richard.guaiquirian.7
-Yoleth Del Jesus Guaiquirian|||https://www.facebook.com/yoleth.guaiquirian
-Luis Alberto Caguana Guaiquirian|||https://www.facebook.com/profile.php?id=100011947063169
-Jhoan Guaiquirian|||https://www.facebook.com/profile.php?id=100009282605193
-Williangel Jose Guaiquirian|Porlamar|Venezuela|https://www.facebook.com/williangeljose.guaiquirian
-Raúl Guaiquirian|||https://www.facebook.com/raul.guaiquirian.9
-Gilberto Jose Martinez Guaiquirian|||https://www.facebook.com/gilbertojose.martinezguaiquirian
-Maria Lourdes Guaiquirian|||https://www.facebook.com/marialourdes.guaiquirian
-Rosa Guaiquirian|||https://www.facebook.com/profile.php?id=61578270028149
-Juan Jose Guaiquirian Marin|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/juanjose.guaiquirianmarin.7
-Pedro Guaiquirian|||https://www.facebook.com/profile.php?id=100082977312300
-Jose Gregorio Guaiquirian Salazar|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/josegregorio.guaiquiriansalazar
-Raul Antonio Guaiquirian|||https://www.facebook.com/raulantonio.guaiquirian.5
-Estefania Guaiquirian|||https://www.facebook.com/estefania.guaiquirian
-Guaiquirian Pedrique|||https://www.facebook.com/guaiquirian.pedrique
-Javier Guaiquirian|||https://www.facebook.com/javier.guaiquirian.7
-Jhoan Antonio Guaiquirian Gil|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100008422064282
-Alejandro Guaiquirian|||https://www.facebook.com/profile.php?id=100074037796025
-Gerardo Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/gerardo.guaiquirian
-Luis Miguel Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/luismiguel.guaiquirian
-Juan Francisco Guaiquirian Espinoza|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/juanfrancisco.guaiquirianespinoza
-TuBeba Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/tubeba.guaiquirian
-Wisthon Guaiquirian|||https://www.facebook.com/wisthon.guaiquirian
-Maria Guaiquirian|||https://www.facebook.com/profile.php?id=100075632351815
-Isnaldi Guaiquirian|||https://www.facebook.com/isnaldi.guaiquirian.3
-Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.758
-Harvyn Jose Cedeño Guaiquirian|El Tejero, Monagas|Venezuela|https://www.facebook.com/harvynjose.cedenoguaiquirian
-Jose Guaiquirian Guaramaco|||https://www.facebook.com/jose.guaiquirianguaramaco
-Beatriz Carolina Guaiquirian Rodulfo|||https://www.facebook.com/profile.php?id=100004410796529
-Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.2025
-Carlos Guaiquirian|||https://www.facebook.com/CARLOSGUAIQUIRIAN
-Daniel J Coacuto Guaiquirian|||https://www.facebook.com/danielj.coacutoguaiquirian
-Juan Pablo Aray Guaiquirian|Maturín|Venezuela|https://www.facebook.com/profile.php?id=100078786936806
-Isabel Maria Canas Guaiquirian|||https://www.facebook.com/isabelmaria.canasguaiquirian
-Teresa Josefina Cueche Guaiquirian|||https://www.facebook.com/teresajosefina.cuecheguaiquirian
-Cristian Guaiquirian|Barcelona|España|https://www.facebook.com/cristianjosue.guaiquirian
-Yaritza Guaiquirian|||https://www.facebook.com/yaritza.guaiquirian.3
-Susej Guaiquirian|||https://www.facebook.com/profile.php?id=100044399690953
-Jonathan Guaiquirian|||https://www.facebook.com/jonathan.guaiquirian
-Karvelis Guaiquirian|||https://www.facebook.com/karvelis.guaiquirian.5
-Luis Sebastián Silva Guaiquirián|||https://www.facebook.com/profile.php?id=61590388533496
-Angel JP Guaiquirian TK|||https://www.facebook.com/angel.guaiquirian.9
-Leticia Guaiquirian|||https://www.facebook.com/profile.php?id=100077773150642
-Luisa Beatriz Carrion Guaiquirian|||https://www.facebook.com/luisabeatriz.carrionguaiquirian
-Maria Guaiquirian|Caracas|Venezuela|https://www.facebook.com/profile.php?id=100087532402909
-Ysnaldi Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/ysnaldi.guaiquirian.2025
-America Guaiquirian|||https://www.facebook.com/america.guaiquirian
-Willmen Guaiquirian|||https://www.facebook.com/profile.php?id=61579161910747
-Alexander Ed Guaiquirian|||https://www.facebook.com/alexandr.guaiquirian
-Jhose Guaiquirian|||https://www.facebook.com/guaiquirian
-Anyelis Guaiquirian|||https://www.facebook.com/profile.php?id=61571731049905
-Erianny Guaiquirian Quijada|Puerto Píritu|Venezuela|https://www.facebook.com/profile.php?id=100009225313221
-Moises Gabriel Guaiquirian|||https://www.facebook.com/profile.php?id=61550895543061
-Daniel Jose Guaiquirian|||https://www.facebook.com/profile.php?id=61594426915412
-Edith Guaiquirian|||https://www.facebook.com/profile.php?id=61565998483861
-Pedro Guaiquirian|||https://www.facebook.com/profile.php?id=100083198497270
-Alejandro Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61578199350461
-Alejandro Guaiquirian|||https://www.facebook.com/profile.php?id=61582839221187
-Luis Salazar Guaiquirian|||https://www.facebook.com/profile.php?id=61560689566665
-Pedro Guaiquirian|Barcelona|España|https://www.facebook.com/profile.php?id=100080621643933
-Martin Guaiquirian|||https://www.facebook.com/profile.php?id=61590171728921
-Andrés Guaiquirian|||https://www.facebook.com/profile.php?id=61590423299033
-Pedro Guaiquirian|||https://www.facebook.com/profile.php?id=61578422708036
-Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.12
-Jose Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/rodriguez.david.914742
-Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.9
-José Guaiquirian|||https://www.facebook.com/jose.guaiquirian.545
-Yeneiris Guaiquirian|||https://www.facebook.com/yeneiris.guaiquirian
-Javier Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/javier.guaiquirian.507
-Esteban Guaiquirian|||https://www.facebook.com/esteban.guaiquirian.1
-Rosa Guaiquirian|||https://www.facebook.com/rosa.guaiquirian
-Javier Jose Guaiquirian|||https://www.facebook.com/profile.php?id=100011625076752
-Luis Alberto Guaiquirian|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/luisalberto.guaiquirian.3
-Edixon Jose Lezama Guaiquirian|||https://www.facebook.com/edixonjose.lezamaguaiquirian
-Pedro Guaiquirian|||https://www.facebook.com/pedro.guaiquirian.98
-Alexander Guaiquirian|||https://www.facebook.com/profile.php?id=100071185402225
-Tita Marangelli Guaiquirian|||https://www.facebook.com/profile.php?id=100004435429405
-Luis Jose Guaiquirian|||https://www.facebook.com/luisjose.guaiquirian.50
-Luis Pacorta Guaiquirian|||https://www.facebook.com/profile.php?id=61555198271416
-Ashlye Guaiquirian|||https://www.facebook.com/profile.php?id=100095191581262
-Anderson Guaiquirian|||https://www.facebook.com/anderson.guaiquirian.18
-Yorman Guaiquirian|||https://www.facebook.com/profile.php?id=61567864081880
-Gerardo J Guaiquirian Ch|||https://www.facebook.com/gerardoj.guaiquirianch
-Renny Guaiquirian|Barcelona|España|https://www.facebook.com/renny.guaiquirian
-Karielis Guaiquirian|||https://www.facebook.com/profile.php?id=100084597583904
-Jesus Guaiquirian|||https://www.facebook.com/profile.php?id=100010412561603
-Alexander Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/alexander.guaiquirian.16
-Jackson Guaiquirian|||https://www.facebook.com/profile.php?id=61569667929597
-Ronald Guaiquirian|||https://www.facebook.com/ronald.guaiquirian.3
-Rosana Guaiquirian|||https://www.facebook.com/profile.php?id=61575540532640
-Esther Janeth Guaiquirian Noriega|||https://www.facebook.com/estherjaneth.guaiquiriannoriega.3
-Maigualida Guaiquirian|||https://www.facebook.com/profile.php?id=100076844395179
-Francisco Javier Fernandez Guaiquirian|||https://www.facebook.com/franciscojavier.fernandezguaiquirian
-Yarselli Jose Guaiquirian|||https://www.facebook.com/yarsellijose.guaiquirian
-Cruz Alberto Guaiquirian Bermudez|||https://www.facebook.com/cruzalberto.guaiquirianbermudez
-Lolimar Guaiquirian|||https://www.facebook.com/profile.php?id=100091405255345
-Lenny Guaiquirian|||https://www.facebook.com/lenny.guaiquirian.946
-Jorge Guaiquirian|||https://www.facebook.com/profile.php?id=100089623214082
-Jorge Luis Guaiquirian Rondón|||https://www.facebook.com/jorgeluis.guaiquirianrondon.3
-Jesus Adrian Guaiquirian Coa|||https://www.facebook.com/jesusadrian.guaiquiriancoa
-Erik Ramos Guaiquirian|||https://www.facebook.com/erik.ramosguaiquirian
-Roberto Guaiquirian|||https://www.facebook.com/roberto.guaiquirian1
-Oslando Guaiquirian|||https://www.facebook.com/profile.php?id=100074596433981
-Pedro Guaiquirian|||https://www.facebook.com/profile.php?id=100007367868021
-Brian Alex Guaiquirian|||https://www.facebook.com/brianalex.guaiquirian
-Carlos Guaiquirian|||https://www.facebook.com/carlos.guaiquirian.71
-Alejandro Guaiquirian|||https://www.facebook.com/alejandro.guaiquirian.12
-Goak Guaiquirian|||https://www.facebook.com/goak.guaiquirian.1
-Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.9
-Jose Ramon Guaiquirian|||https://www.facebook.com/joseramon.guaiquirian.12
-Harol Guaiquirian|||https://www.facebook.com/harol.guaiquirian.3
-Tito Guaiquirian|||https://www.facebook.com/profile.php?id=100074791206199
-Joode Guaiquirian|||https://www.facebook.com/joode.guaiquirian.9
-Alexander Guaiquirian|||https://www.facebook.com/alexander.guaiquirian.52
-Roberto Guaiquirian|||https://www.facebook.com/roberto.guaiquirian.3
-Yoselly Guaiquirian|||https://www.facebook.com/profile.php?id=61591723485722
-Millan Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/daniela.guaiquirian.5
-Orly Guaiquirian (Josiel)|||https://www.facebook.com/ojgmlapoka.guaiquirian
-Omar Guaiquirian|||https://www.facebook.com/profile.php?id=100082785307937
-Egliber Maria Guaiquirian (EGli)|||https://www.facebook.com/eglibermaria.guaiquirian.3
-Mercedes Guaiquirian Campos|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/mercedes.guaiquiriancampos
-Karina Guaiquirian|||https://www.facebook.com/karina.guaiquirian.3
-Rosa Del Valle Solorzano De Chacon (Rosa Guaiquirian)|||https://www.facebook.com/rosadelvalle.solorzanoguaiquirian
-Omar Guaiquirian|||https://www.facebook.com/profile.php?id=61588096603943
-Anais Guaiquirian|||https://www.facebook.com/profile.php?id=61551678517784
-Yoxibel Guaiquirian|||https://www.facebook.com/profile.php?id=100088241945989
-Arelis Guaiquirian|||https://www.facebook.com/arelis.guaiquirian
-Clismari Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/clismari.guaiquirian
-Jose Guaiquirian (Oriente)|||https://www.facebook.com/profile.php?id=61565776587173
-Valentina Millan Guaiquirian|||https://www.facebook.com/profile.php?id=61560457390559
-Johana Guaiquirian|Maturín|Venezuela|https://www.facebook.com/Johana.guaiquirian
-Roxanyelis Guaiquirian|||https://www.facebook.com/profile.php?id=61577747249651
-Barbara Guaiquirian|||https://www.facebook.com/barbara.guaiquirian
-Oliurka Guaiquirian|Porlamar|Venezuela|https://www.facebook.com/profile.php?id=61555729815203
-María Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100085719966881
-Ramona Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/ramona.guaiquirian
-Maria Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/maria.guaiquirian.31
-TÆïlœr Guaiquirian|Cantaura, Anzoátegui|Venezuela|https://www.facebook.com/tailor.guaiquirian.52
-Niliannys Guaiquirian Romero|||https://www.facebook.com/profile.php?id=61580487174533
-Normelis De Guaiquirian Narvaez|||https://www.facebook.com/normelisnarvaez
-Reilismal Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/ashlye.chique.1
-Keiver Kleiver Karielis Guaiquirian|Bogotá|Colombia|https://www.facebook.com/profile.php?id=100006148665041
-Maria Josefina Guaiquirian Millan|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/mariade.garcia.927
-Rodmelys Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/rodmelys.guaiquirian
-Willialbys Mercedes Guaiquirian|||https://www.facebook.com/willialbysmercedes.guaiquirian
-Candida Guaiquirian (Candy G)|Puerto la Cruz|Venezuela|https://www.facebook.com/candyguaiquirian
-Isrraelys D Guaiquirian (chubee)|Puerto la Cruz|Venezuela|https://www.facebook.com/isrraelys.rondon
-María Luisa Guaiquirián|||https://www.facebook.com/profile.php?id=61581291206709
-Katerin Guaiquirian|||https://www.facebook.com/katy.nazareth.1
-Victoria Isabel Guaiquirian Vásquez|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/victoriaisabel.guaiquirianvasquez.7
-Leticia Guaiquirian|Barcelona|España|https://www.facebook.com/leticiadelpilar.guaiquirian.7
-Luis Gustavo Guaiquirian Rebolledo|||https://www.facebook.com/profile.php?id=100074382136787
-Maria Bonita Camacaro Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100008093687647
-Lili Guaiquirian|||https://www.facebook.com/profile.php?id=61577411357684
-Nina Guaiquirian|||https://www.facebook.com/profile.php?id=100009549903527
-Omar Jose Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/omarjose.guaiquirian
-Ninoska Guaiquirian|||https://www.facebook.com/profile.php?id=100077245248639
-Yolimar Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/yolimar.guaiquirian.1
-Nilde Guaiquirian|||https://www.facebook.com/nilde.guaiquirian.37
-Roxanyelis Guaiquirian|||https://www.facebook.com/roxanyelis.guaiquirian
-Maribel Guaiquirian|A Coruña|España|https://www.facebook.com/maribel.guaiquirian
-Yaritza Coromoto Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/yaritza.coromoto.guaiquirian
-Elvismar Guaiquirian|Bogotá|Colombia|https://www.facebook.com/profile.php?id=100087162567526
-Marisol Guaiquirian|||https://www.facebook.com/marisol.guaiquirian.9
-Emilia Guaiquirian|||https://www.facebook.com/emilia.guaiquirian
-Mariangel Guaiquirian|||https://www.facebook.com/mariangel.guaiquirian.7
-Edgar Enrique Rodriguez Guaiquirian|Barcelona, Apure|Venezuela|https://www.facebook.com/edgarenrique.rodriguezguaiquirian
-Deivi Josue Guaiquirian Sanchez|||https://www.facebook.com/deivijosue.guaiquirian
-Johan Guaiquirian Carreño|||https://www.facebook.com/fatspeedyangels
-Yaritza Guaiquirian|Barcelona|España|https://www.facebook.com/yaritza.guaiquirian.1
-Petrica Guaiquirian|Caracas|Venezuela|https://www.facebook.com/petrica.guaiquirian
-Del Valle Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100081137229491
-Alberto Andrés Guaiquirian Mujica|||https://www.facebook.com/aaguaiquirian
-Emilia Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100065067693588
-Edmanuel Guaiquirian|||https://www.facebook.com/edmanuel28
-Matias Guaiquirian|||https://www.facebook.com/profile.php?id=1642566457
-Julio Cesar Palis Guaiquirian|Santiago|Chile|https://www.facebook.com/juliocesar.palisguaiquirian
-Zoidelys Guaiquirian|||https://www.facebook.com/profile.php?id=61554768564922
-Lisbeth Guaiquirian|||https://www.facebook.com/lisbeth.guaiquirian
-Leiner Starlin Medina Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/wuilfredojose.fuentesguaiquirian
-Angel Guaiquirian|||https://www.facebook.com/profile.php?id=100087978340635
-José Miguel Guaiquirian Aguilera|||https://www.facebook.com/josemiguel.guaiquirianaguilera.9
-Alejandro Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100012069372315
-Denis Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61574396875260
-Luisito Guaiquirian|Caracas|Venezuela|https://www.facebook.com/joseluis.guaiquirianguaramaco
-Julio Guaiquirian|||https://www.facebook.com/julio.guaiquirian
-Roberto Guaiquirian Rodriguz|||https://www.facebook.com/roberto.guaiquirianrodriguz
-Alendro Guaiquirian|||https://www.facebook.com/profile.php?id=100073005891263
-Luis R. Guaiquirián|Porto|Portugal|https://www.facebook.com/luisguaiquirian
-Jose Guaiquirian|||https://www.facebook.com/profile.php?id=61592113310027
-Jose Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jose.guaiquirian.7
-Carlos Guaiquirian|Puerto La Cruz|Venezuela|https://www.facebook.com/carlos.guaiquirian.716
-Luis Alberto Guaiquirian|||https://www.facebook.com/luisalberto.guaiquirian
-Carlos Alberto Guaiquirian|||https://www.facebook.com/carlosalberto.guaiquirian
-Jesus Guaiquirian|||https://www.facebook.com/profile.php?id=61561382393153
-Waikintec Guaiquirian Prato|||https://www.facebook.com/luiscarlos.guaiquirianprato.3
-Ricardo Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/ricardo.guaiquirian.2025
-Diego Alejandro Guaiquirian|||https://www.facebook.com/diegoalejandro.guaiquirian
-Maria Valentina Guaiquirian Magallanes|||https://www.facebook.com/mariavalentina.guaiquirianmagallanes
-Elvis Guaiquirian (Endri)|Catia La Mar, Vargas|Venezuela|https://www.facebook.com/elvis.guaiquirian.7
-Yorbert Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/yorbert.guaiquirian
-Nelson Jose Martínez Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/nelsonjose.martinezguaiquirian.5
-Jesus Guaiquirian|Lima|Perú|https://www.facebook.com/profile.php?id=100058843466325
-Armando Guaiquirian|||https://www.facebook.com/armando.guaiquirian
-Deivis Guaiquirian|||https://www.facebook.com/profile.php?id=61584074065779
-Jose Miguel Guaiquirian Aguilera|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/josemiguel.guaiquirianaguilera
-Jose Ramon Guaiquirian|||https://www.facebook.com/joseramon.guaiquirian.1
-Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian
-Luis Alberto Guaiquirian|||https://www.facebook.com/luis.alberto.guaiquirian.2025
-Manuel Guaiquirian|||https://www.facebook.com/manuel.guaiquirian.7
-Jerfeson Guaiquirian|||https://www.facebook.com/profile.php?id=61558780621279
-Diogenes Rafael Diaz Guaiquirian|||https://www.facebook.com/diogenesrafael.diazguaiquirian
-Manuel Guaiquirian|||https://www.facebook.com/manuel.guaiquirian.2025
-Wiliangel Guaiquirian Guaiquirian|||https://www.facebook.com/wiliangelguaiquirian.guaiquirian
-Jhoan Antonio Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/jhoanantonio.guaiquirian
-Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.5
-Luis Guaiquirian|||https://www.facebook.com/profile.php?id=100009479181798
-John Guaiquirian|||https://www.facebook.com/john.guaiquirian.9
-Ronald Guaiquirian|||https://www.facebook.com/ronald.guaiquirian.9
-Richadr Guaiquirian|||https://www.facebook.com/richadr.guaiquirian
-Emil Jose Mendoza Guaiquirian|||https://www.facebook.com/emiljose.mendozaguaiquirian
-Raul Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/raul.guaiquirian
-Rayner Guaiquirian|Puerto Píritu|Venezuela|https://www.facebook.com/rayner.guaiquirian
-Antony Guaiquirian|||https://www.facebook.com/profile.php?id=100088226081817
-Martin Guaiquirian|||https://www.facebook.com/profile.php?id=61590581483291
-Anderson Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=61589611735984
-Franklin Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/franklin.guaiquirian
-Alberto Guaiquirian|||https://www.facebook.com/profile.php?id=61596507629066
-Dennys GuaiQuirian|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/caliipechii.guaiiquiiriian
-Luis Francisco Guaiquirian|Caracas|Venezuela|https://www.facebook.com/luisfrancisco.guaiquirian
-Jorge Luis Guaiquirian Rondon|||https://www.facebook.com/jorgeluis.guaiquirianrondon
-Xiomara Guaiquirian|||https://www.facebook.com/xiomara.guaiquirian.3
-Pedro Guaiquirian|||https://www.facebook.com/pedro.guaiquirian.77
-Pedroluis Guaiquirian|||https://www.facebook.com/pedroluis.guaiquirian
-Samuel Guaiquirian|||https://www.facebook.com/profile.php?id=61593449896643
-Angel Guaiquirian|||https://www.facebook.com/angel.guaiquirian.10
-Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.2025
-Yenny Guaiquirian|||https://www.facebook.com/profile.php?id=61553995954155
-Alexander Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/Alexguaiqui
-Misael Dario Cico Conoto Guaiquirian|||https://www.facebook.com/misaeldariocico.conotoguaiquirian
-Eliud Guaiquirian|||https://www.facebook.com/profile.php?id=100056968135217
-Francisco Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/francisco.guaiquirian.7
-Ali Guaiquirian|Caracas|Venezuela|https://www.facebook.com/ali.guaiquirian
-Beatryz Carolina Guaiquirian Rodulfo|||https://www.facebook.com/beatryzcarolina.guaiquirianrodulfo
-José T Guaiquirian|||https://www.facebook.com/profile.php?id=100078390150986
-Jorge Guaiquirian|||https://www.facebook.com/profile.php?id=100093522710133
-Luis Guaiquirian|Panama City|Panamá|https://www.facebook.com/guaiquerz2
-Daniel Eduardo Gil Guaiquirian|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/danieleduardo.gilguaiquirian
-Raul Guaiquirian|||https://www.facebook.com/raul.guaiquirian.7
-Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.2025
-Pedro Guaiquirian|||https://www.facebook.com/pedro.guaiquirian.14
-Rafaelito Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/rafaelito.guaiquirian
-Carlos Guaiquirian|||https://www.facebook.com/carlos.guaiquirian.9
-Omar Guaiquirian|||https://www.facebook.com/omar.guaiquirian.7
-Teresa Guaiquirian|||https://www.facebook.com/profile.php?id=100086030720846
-Caryelin Guaiquirian|Barcelona|España|https://www.facebook.com/caryelin.guaiquirian
-Luis Daniel Millan Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100008183743369
-Jhon Guaiquirian|||https://www.facebook.com/jhon.guaiquirian
-Richard Guaiquirian|||https://www.facebook.com/richard.guaiquirian.3
-Miguel Mejias Guaiquirian|||https://www.facebook.com/mejiasguaiquirian
-Franz Guaiquirian|||https://www.facebook.com/profile.php?id=100071707860143
-Roibert Guaiquirian|||https://www.facebook.com/profile.php?id=61574558910088
-Yacnini Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100007348545624
-Fabiola Guaiquirian|||https://www.facebook.com/profile.php?id=100064906834609
-Elvis Guaiquirian|||https://www.facebook.com/elvis.guaiquirian
-Ofelia Guaiquirian|||https://www.facebook.com/ofelia.guaiquirian.3
-Desiree Guaiquirian|||https://www.facebook.com/desiree.guaiquirian
-Luisana Guaiquirian|||https://www.facebook.com/luisana.guaiquirian.3
-Bellanida Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100091685418138
-Jose Alfredo Cueche Guaiquirian|||https://www.facebook.com/josealfredo.cuecheguaiquirian
-Yosianny Guaiquirian|||https://www.facebook.com/yosianny.guaiquirian
-Tetesita Guaiquirian|||https://www.facebook.com/tetesita.guaiquirian
-Francisco Guaiquirian|||https://www.facebook.com/profile.php?id=61553597902338
-Dionelys Guaiquirian|||https://www.facebook.com/dionelys.guaiquirian
-Briceida Guaiquirian|||https://www.facebook.com/briceida.guaiquirian
-Edgar Enrique Suarez Guaiquirian|||https://www.facebook.com/profile.php?id=100009094274184
-Karol Guaiquirian|||https://www.facebook.com/karol.guaiquirian
-Ángel Guaiquirian (pelotero, nacido en 2003)|Puerto La Cruz|Venezuela|https://www.milb.com/player/angel-guaiquirian-692418
-William Guaiquirian|Napse||https://www.zoominfo.com/p/William-Guaiquirian/13644839958
-Edgar Enrique Rodríguez Guaiquirián|Texas|Estados Unidos|https://www.govinfo.gov/app/details/USCOURTS-txnd-3_13-cr-00037
-Alexis Guaiquirian Guaregua (fallecido en 2026)|Barcelona, Anzoátegui|Venezuela|https://puntodecorte.net/cuatro-hombres-fallecieron-en-enfrentamiento-con-el-cicpc-en-anzoategui/
-Antonio José Álvarez Guaiquirian (fallecido en 2023)|Anzoátegui|Venezuela|https://www.elnacional.com/venezuela/hallan-cadaver-de-un-cicpc-en-anzoategui-intentaron-carbonizarlo/
-Santiago Alexander Marcano Guaiquirian (fallecido en 2024)|Anzoátegui|Venezuela|https://eldiario.com/2024/06/12/encontraron-adolescente-muerto-rio-neveri-de-anzoategui/
-Luis Ramón Guaiquirian Vásquez|Autor de un libro técnico (LTech Solutions)|Portugal|https://www.ltech-solutions.pt/docs/LTech_Solutions_Libro_Reparacion_Mantenimiento_PCs.pdf
-J. Guaiquirián|Coautor de un estudio de la Fundación La Salle|Venezuela|https://www.researchgate.net/profile/Yrene_Astor/publication/261163628_Caracteristicas_oceanograficas_del_flujo_en_Boca_de_Dragon_Venezuela/links/00b495335a0611673c000000/Caracteristicas-oceanograficas-del-flujo-en-Boca-de-Dragon-Venezuela.pdf
-Arianny AG Guaiquirian|Instagram @arianny_ag||https://www.instagram.com/arianny_ag/`;
-const PEOPLE = RAW.split("\n").map(l => { const [n, p, c, u] = l.split("|"); return { n, p: p || "", c: c || "", u: /^https:\/\//.test(u || "") ? u : "" }; });
+const RAW = `Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.257975|
+Luis Gilberto Guaiquirian Rivero|||https://www.facebook.com/luisgilberto.guaiquirianrivero|
+Gabriela Guaiquirian Mejias|||https://www.facebook.com/gabriela.guaiquirianmejias|
+Francis Guaiquirian|Ciudad de México|México|https://www.facebook.com/oriana.guaiquirianab|https://www.instagram.com/francisce844/
+Atris Guaiquirian|||https://www.facebook.com/profile.php?id=61555730983331|
+Vanesa Guaiquirian|UDO Anzoátegui|Venezuela|https://www.facebook.com/vanesa.guaiquirian|https://www.instagram.com/vanesaguaiquirian/
+Jose Guaiquirian|La Guaira|Venezuela|https://www.facebook.com/jose.guaiquirian.96|https://www.instagram.com/jose.guaiquirian/
+Oriana Guaiquirian Toro (OrI'h Guaikirian)|||https://www.facebook.com/oriianah.guaikirian|
+Luis Guillermo Guaiquirian Fuentes|Universidad Marítima del Caribe|Venezuela|https://www.facebook.com/luisguillermo.guaiquirianfuentes|https://www.instagram.com/luisguaiky/
+Yecsimar A. Guaiquirian (Periodista)|Catia, Vargas|Venezuela|https://www.facebook.com/yeccsii|https://www.instagram.com/yecsimar09/
+Jhoan Guaiquirian|||https://www.facebook.com/jhoan.guaiquirian|https://www.instagram.com/jhoanguaiquirian/
+Madeline Guaiquirian|||https://www.facebook.com/madeline.guaiquirian|https://www.instagram.com/madelineguaiquirian35/
+Jose Guaiquirian|||https://www.facebook.com/profile.php?id=100078240375275|https://www.instagram.com/jose_guaiquirian/
+Roxana Guaiquirian|Sucre|Bolivia|https://www.facebook.com/roxana.guaiquirian.9|https://www.instagram.com/roxanag302/
+Yaretzi Nazaret Guaiquirian|Puerto Píritu|Venezuela|https://www.facebook.com/yaretzinazaret.guaiquirian|
+Wilmarys Guaiquirian|Cumaná|Venezuela|https://www.facebook.com/wilmarys.guaiquirian|https://www.instagram.com/wilmarysguaiquirian/
+Nazareth Guaiquirian (Mi bebe)|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/nazareth.guerra.9828|
+Roxana Guaiquirian|||https://www.facebook.com/roxana.guaiquirian|
+Ana Guaiquirian|||https://www.facebook.com/profile.php?id=61581134793447|https://www.instagram.com/ana.guaiquirian/
+Angela Guaiquirian|||https://www.facebook.com/angela.guaiquirian.31|https://www.instagram.com/angelaguaiquirian/
+Lucia Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/luciabassist|
+Sofia Guaiquirian|||https://www.facebook.com/profile.php?id=61589109975865|
+Wilmarys Guaiquirian|||https://www.facebook.com/profile.php?id=61584127474183|
+Sarahy Guaiquirian|||https://www.facebook.com/profile.php?id=61584220920702|
+Nellys Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/nellys.guaiquirian|https://www.instagram.com/nellysguaiquirian/
+José Alexander Guaiquirian Gutiérrez|||https://www.facebook.com/profile.php?id=61573777103870|
+Antonella Guaiquirian|||https://www.facebook.com/profile.php?id=61596979677888|https://www.instagram.com/antonellaguaiquirian/
+Yonnialeandro Guaiquirian|||https://www.facebook.com/profile.php?id=61597023118185|
+Yorbelis Guaiquirian|Valencia, Carabobo|Venezuela|https://www.facebook.com/profile.php?id=61555351934200|https://www.instagram.com/yorbelisguaiquirian/
+Yessika Guaiquirian|||https://www.facebook.com/yessika.guaiquirian.2025|https://www.instagram.com/yessikaguaiquirian/
+Miriannys Coralina Arreaza Guaiquirian|Barcelona|España|https://www.facebook.com/miriannyscoralina.arreazaguaiquirian|https://www.instagram.com/miriannyscoralinaarreaza/
+Milagros Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/mily.guaiquirian|
+Marisol Guaiquirian|||https://www.facebook.com/marisol.guaiquirian|https://www.instagram.com/marisolguaiquirian/
+Anyelis Guaiquirian|||https://www.facebook.com/profile.php?id=61570726386107|https://www.instagram.com/anyelisguaiquirian/
+Michelle Guaiquirián|Santiago|Chile|https://www.facebook.com/michelle.g.alcia|
+Carolina Guaiquirian|||https://www.facebook.com/profile.php?id=100076029293750|
+Petra Guaiquirian|Gandía|España|https://www.facebook.com/profile.php?id=61561237476309|https://www.instagram.com/tibitagr/
+Susana Guaiquirian|||https://www.facebook.com/profile.php?id=61584578314696|https://www.instagram.com/susanaguaiquirian/
+Marlin Guaiquirian|Puerto Píritu|Venezuela|https://www.facebook.com/marlin.guaiquirian.1|
+Aliannys Guaiquirian|||https://www.facebook.com/profile.php?id=61553631436081|
+Marjuly Guaiquirian|||https://www.facebook.com/marjuly.guaiquirian|https://www.instagram.com/marjulyguaiquirian/
+Carlos Guaiquirian|Barbero, artista||https://www.facebook.com/carlos.guaiquirian.3|https://www.instagram.com/youking2100/
+Lucia Guaiquirian|||https://www.facebook.com/lucia.guaiquirian|
+Susej Guaiquirian|Orlando, Florida|Estados Unidos|https://www.facebook.com/susej.guaiquirian.7|https://www.instagram.com/susej_guaiquirian_/
+Marvis Guaiquirian|||https://www.facebook.com/marvis.guaiquirian.9|https://www.instagram.com/marvisguaiquirian/
+Katy Guaiquirian|Real Madrid C.F.|España|https://www.facebook.com/kevinnicole.guaiquirian|
+Ysabella Guaiquirian|Cumaná|Venezuela|https://www.facebook.com/profile.php?id=61591225633063|
+Katherine Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/katherine.guaiquirian|https://www.instagram.com/guaiquiriankatherine/
+Paola Guaiquirian|Cuiabá|Brasil|https://www.facebook.com/profile.php?id=100073518459984|
+Fabiana Guaiquirian|Rio Verde, Goias|Brasil|https://www.facebook.com/fabiana.guaiquirian|https://www.instagram.com/fabianaguaiquirian/
+Vanesa Guaiquirian|||https://www.facebook.com/vanesa.guaiquirian.5|https://www.instagram.com/vanesaguaiquirian18/
+Alegna Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/alegna.guaiquirian|https://www.instagram.com/alegnaguaiquirian/
+Isamar Guaiquirian|||https://www.facebook.com/isamar.guaiquirian.7|https://www.instagram.com/isamarguaiquirian/
+Roxanna Guaiquirian|||https://www.facebook.com/roxanna.guaiquirian|
+Anny Guaiquirian|||https://www.facebook.com/anny.guaiquirian.7|https://www.instagram.com/aguaiquirian/
+Airam De Los Angeles Guaiquirian|||https://www.facebook.com/profile.php?id=61595824587143|
+Isgor Rafael Castillo Guaiquirian|Guanta, Anzoátegui|Venezuela|https://www.facebook.com/valentina.hernandez.5111182950|
+Kerly Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/kerly.guaiquirian|
+Jesus Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jesus.guaiquirian|https://www.instagram.com/guaiquirianjesus/
+Egliber Maria Guaiquirian Tavares|||https://www.facebook.com/eglibermaria.guaiquiriantavares|
+Gregoria Del Valle Guaiquirian Vasquez|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/gregoriadelvalle.guaiquirianvasquez|
+Emily Guaiquirian|Colegio Santa Teresita, Puerto La Cruz|Venezuela|https://www.facebook.com/emily.guaiquirian.5|https://www.instagram.com/emili.rachel/
+Nazareth Guaiquirian|||https://www.facebook.com/nazareth.guaiquirian|
+Rosbelis Guaiquirian (La chiki)|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/rosbelis.guaiquirian|
+Katiusca Guaiquirian|||https://www.facebook.com/katiusca.guaiquirian|
+Yenny Coromoto Martinez Guaiquirian|||https://www.facebook.com/profile.php?id=61557826563656|
+Jianngelis Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100087997789207|
+Jose Daniel Guaiquirian López|||https://www.facebook.com/josedaniel.guaiquirianlopez|https://www.instagram.com/guaiquirianlopez/
+Gladis Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/gladisjosefina.guaiquiriannatera.1|
+Yolimar Guaiquirian|||https://www.facebook.com/yolimar.guaiquirian|https://www.instagram.com/yolimarguaiquirian/
+Isamar Guaiquirian|||https://www.facebook.com/profile.php?id=61575834204422|https://www.instagram.com/isamar_guaiquirian/
+Manuel Guaiquirian|||https://www.facebook.com/manuel.guaiquirian.9|https://www.instagram.com/manuel_guaiquirian/
+Ori Guaiquirian|||https://www.facebook.com/profile.php?id=61565512920298|https://www.instagram.com/ori_guaiqui/
+Yuli Guaiquirian|||https://www.facebook.com/yuli.guaiquirian|
+Miglena Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/miglena.guaiquirian.7|
+Katherinne Guaiquirian|Barcelona|España|https://www.facebook.com/katherinne.guaiquirian|https://www.instagram.com/guaiquiriankatherinne/
+Javielis Guaiquirian|Boca del Río, Veracruz|México|https://www.facebook.com/profile.php?id=61581695847393|
+Jvg Guaiquirian|Barcelona|España|https://www.facebook.com/profile.php?id=100090188598091|
+Osmelys Guaiquirian|||https://www.facebook.com/osmelys.guaiquirian|
+Daniela Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/danieladvgm9|https://www.instagram.com/danielaguaiquirian/
+De Los Angeles Guaiquirian|Nueva York|Estados Unidos|https://www.facebook.com/profile.php?id=100084998973514|
+Yoe'e Guaiquirian (Gorda)|||https://www.facebook.com/yoee.guaiquirian|
+Miglena Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/miglena.guaiquirian|
+Daniela Guaiquirian|||https://www.facebook.com/profile.php?id=61594658046236|https://www.instagram.com/danielamillandc/
+Elvismar Guaiquirian|||https://www.facebook.com/elvismar.guaiquirian.1|https://www.instagram.com/elvismarguaiquirian/
+Sofia Guaiquirian|||https://www.facebook.com/profile.php?id=61553730012995|
+Anais Guaiquirian|Medellín, Antioquia|Colombia|https://www.facebook.com/anais.guaiquirian|
+Jotzimar Guaiquirian|||https://www.facebook.com/profile.php?id=61566448171106|
+Jose Fernando Guaiquirian|||https://www.facebook.com/josefernando.guaiquirian|https://www.instagram.com/chano_internacional/
+Guaiquirian Peña|Valera|Venezuela|https://www.facebook.com/profile.php?id=100009541245446|
+Yorbelis Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/yorbelis.guaiquirian.7|https://www.instagram.com/guaiquirianyorbelis/
+Zoralys Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/zoralys.guaiquirian.16|https://www.instagram.com/guaiquirianzoralys/
+Alondra Guaiquirian|Aragua De Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/alondra.guaiquirianboet|https://www.instagram.com/alondra_dvg/
+Guaiquirian Jennifer|||https://www.facebook.com/profile.php?id=100081222713971|https://www.instagram.com/guaiquirianjennifer/
+Byuty Guaiquirian|Santa Margalida|España|https://www.facebook.com/byuty.guaiquirian|
+Karielis Guaiquirian|Bogotá|Colombia|https://www.facebook.com/karielis.guaiquirian|https://www.instagram.com/karielisguaiquirian/
+Victoria Guaiquirian|||https://www.facebook.com/victoria.guaiquirian.7|
+Yaritza Guaiquirian|||https://www.facebook.com/yaritza.guaiquirian.14|https://www.instagram.com/yaritzaguaiquirian/
+Yorbelis Guaiquirian|||https://www.facebook.com/yorbelis.guaiquirian|
+Patricia Guaiquirian|||https://www.facebook.com/profile.php?id=100083726988998|
+Ana Karina Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/anakarina.guaiquirian.5|
+Milagros Guaiquirian|||https://www.facebook.com/profile.php?id=100008844104399|
+Maria Eugenia Villafañe Guaiquirian|||https://www.facebook.com/maria.e.guaiquirian|
+Dariannys Guaiquirian|||https://www.facebook.com/profile.php?id=61592165404431|
+Ana Gabriela Ramos Guaiquirian|||https://www.facebook.com/anagabriela.ramosguaiquirian.5|
+Marvilin Guaiquirian|||https://www.facebook.com/marvilin.guaiquirian|
+Miglena Guaiquirian|||https://www.facebook.com/miglena.guaiquirian.5|
+Guaiquirian Carlos Augusto|||https://www.facebook.com/Carlos.augusto0594|https://www.instagram.com/_carlitosgp/
+Frangelis Antonella Guaiquirian (Gelys)|Barcelona|España|https://www.facebook.com/frangelis.antonella.guaiquirian|
+Katiusca Guaiquirian|||https://www.facebook.com/profile.php?id=100075466014952|
+Shirley Guaiquirian|||https://www.facebook.com/shirley.guaiquirian.9|https://www.instagram.com/guaiquirianshirley/
+Carlos Guaiquirián|||https://www.facebook.com/carlos.guaiquirian.984615|https://www.instagram.com/carlosguaiqui0211/
+Marvin Guaiquirian|El Pilar, Anzoátegui|Venezuela|https://www.facebook.com/marvin.guaiquirian.7|
+Andreina Guaiquirian|||https://www.facebook.com/profile.php?id=61592184117876|
+Rossana Alejandra Guaiquirian Caigua|||https://www.facebook.com/rossanaalejandra.guaiquiriancaigua|
+Ricardo Alfonzo Guaiquirian Bucan|||https://www.facebook.com/profile.php?id=61553445925541|
+Yoselin Guaiquirian|||https://www.facebook.com/yoselin.guaiquirian|
+Maribel Guaiquirian|Liceo Naricual, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100009143477133|https://www.instagram.com/maribelguaiquirian/
+Marlin Katiusca Guaiquirian|||https://www.facebook.com/marlinkatiusca.guaiquirian|
+Elvismar Guaiquirian|||https://www.facebook.com/elvismar.guaiquirian|https://www.instagram.com/elvisma43/
+Juan Jose Guaiquirian Marcano|Punta de Piedras, Magdalena|Colombia|https://www.facebook.com/juanjose.guaiquirianmarcano|
+Guaiquirian Peña|||https://www.facebook.com/guaiquirian.pena|
+Delia Guaiquirian|||https://www.facebook.com/delia.guaiquirian.3|https://www.instagram.com/deliaguaiquirian/
+Del Valle Guaiquirian (Reina)|Barcelona|España|https://www.facebook.com/profile.php?id=100076727026161|
+Veruzka Guaiquirian|||https://www.facebook.com/profile.php?id=61591793069423|
+Maglena Guaiquirian|||https://www.facebook.com/orleinysmiglena.guaiquirian|
+Eduardo Jose Guaiquirian|||https://www.facebook.com/eduardo.gualquirian|
+Johan Jose Guaiquirian Macadan|||https://www.facebook.com/johanjose.guaiquirianmacadan.5|
+Juan Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/juanjose.guaiquirianmarin.3|https://www.instagram.com/juanguaiquirian/
+Carlos Guaiquirian|||https://www.facebook.com/carlos.guaiquirian.35|https://www.instagram.com/carlos.guaiquirian/
+Jacobino Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jacobino13|https://www.instagram.com/jacobinoguaiquirian/
+Luis Guaiquirián|Cumaná|Venezuela|https://www.facebook.com/guaiquirianluis|
+David Rafael Guaiquirian Dias|||https://www.facebook.com/profile.php?id=61552626502811|
+Johan Guaiquirian|||https://www.facebook.com/johan.guaiquirian|https://www.instagram.com/guaiquirianjohan/
+Carlos Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/carlos.guaiquirian.98|https://www.instagram.com/carlosguaiquirian/
+Djangel Guaiquirian (Ángel Guaiquirian)|Boa Vista, Roraima|Brasil|https://www.facebook.com/Dexter2021|https://www.instagram.com/guaiquirianangel/
+Guaiquirian Gabriel|||https://www.facebook.com/profile.php?id=61583584889981|
+Carlos Guaiquirian|Bogotá|Colombia|https://www.facebook.com/profile.php?id=100076295779437|https://www.instagram.com/guaiquiriancarlos/
+Josues Guaiquirian|Barcelona|España|https://www.facebook.com/profile.php?id=61580563933009|
+Thekayker Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/thekayker.guaiquirian|
+Acsamirr Guaiquirian Carvajal|San Mateo, Anzoátegui|Venezuela|https://www.facebook.com/acsamirr.guaiquiriancarvajal|
+Jose Guaiquirian|||https://www.facebook.com/1210J|https://www.instagram.com/guaiquirian.jose/
+Deivi Guaiquirian|||https://www.facebook.com/deivi.guaiquirian|https://www.instagram.com/guaiquiriandeivinson/
+Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.388424|https://www.instagram.com/guaiquirian12/
+Jesús Guaiquirian|||https://www.facebook.com/profile.php?id=61557456061826|https://www.instagram.com/jesus.guaiquirian/
+Augusto Luis Peña Guaiquirian|Universidad de Carabobo|Venezuela|https://www.facebook.com/profile.php?id=61578602230400|
+Guaiquirian Carolina|||https://www.facebook.com/yusbelis.merecuana|
+Jose Guaiquirian (Chechu)|||https://www.facebook.com/profile.php?id=100091220011775|https://www.instagram.com/josemiguelguaiquirian/
+Jorge Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61594992196226|https://www.instagram.com/jorge.guaiquirian/
+Guaiquirian Pedrique Mirla|||https://www.facebook.com/guaiquirianpedrique.mirla|
+Victor Guaiquirian Espinoza|Barcelona|España|https://www.facebook.com/victor.guaiquirianespinoza|https://www.instagram.com/victorguaiquirianespinoza/
+Hiraida Guaiquirian|||https://www.facebook.com/profile.php?id=61596249507279|
+Rayner Guaiquirian|Puerto La Cruz|Venezuela|https://www.facebook.com/profile.php?id=100088407581349|
+Nicolás José Coacuto Guaiquirian|||https://www.facebook.com/profile.php?id=61590443048173|
+Alberto Guaiquirian|Ciudad de México|México|https://www.facebook.com/profile.php?id=61597624491318|https://www.instagram.com/albertoguaiquirian/
+Guaiquirian Yomalys|||https://www.facebook.com/YomizW|
+Freddi Guaiquirian|||https://www.facebook.com/freddi.guaiquirian.7|https://www.instagram.com/freddiguaiquirian/
+Arnaldo Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/arnaldo.guaiquirian|
+Katherine Guaiquirian|||https://www.facebook.com/katherine.guaiquirian.1|
+Ana Guaiquirian|||https://www.facebook.com/profile.php?id=61595633871700|https://www.instagram.com/anaguaiquirian/
+Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.2024|https://www.instagram.com/jorgeguaiquirian/
+Gel Guaiquirian|||https://www.facebook.com/profile.php?id=61597217273008|
+Eddy Guaiquirian|||https://www.facebook.com/eddy.guaiquirian.2024|https://www.instagram.com/eddyguaiquirian/
+Jose Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/jose.guaiquirian.742806|
+Juan Jose Guaiquirian|Punta de Piedras, Magdalena|Colombia|https://www.facebook.com/profile.php?id=61596590005498|
+Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.894082|
+Jorge Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jorge.caguana.37|https://www.instagram.com/guaiquirian.jorge/
+Orlando Guaiquirian|||https://www.facebook.com/orlandoguaiquirian|
+Gerardo Jose (Gerardo Guaiquirian)|||https://www.facebook.com/GJGC.GerardoJose|
+Egliber Maria Guaiquirian|||https://www.facebook.com/eglibermaria.guaiquirian|https://www.instagram.com/eglibermaria/
+Pedro Luis Guaiquirian|Barcelona|España|https://www.facebook.com/pedroluis.guaiquirian.7|
+Felix Napoleón Pastrano Guaiquirian|||https://www.facebook.com/felix.napoleon.pastrano.guaiquirian|
+Janeth Guaiquirian|||https://www.facebook.com/profile.php?id=61595808131596|https://www.instagram.com/janettguaiquirian/
+Osmelys Guaiquirian|||https://www.facebook.com/profile.php?id=61591867980218|
+Omar Guaiquirian|||https://www.facebook.com/profile.php?id=61564988361031|https://www.instagram.com/omarguaiquirian2/
+Luis Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/luis.jose.herrera.239643|
+Victor Guaiquirian|||https://www.facebook.com/profile.php?id=61594513305552|https://www.instagram.com/victorguaiquirian/
+Guaiquirian Jss|Miranda · Lives in Puerto la Cruz|Venezuela|https://www.facebook.com/jesus.guaiquirian.05|
+Alejandro Guaiquirian|||https://www.facebook.com/alejandro.guaiquirian|https://www.instagram.com/alejandro.guaiquirian/
+David Rafael Guaiquirian Diaz|||https://www.facebook.com/profile.php?id=61581047043702|https://www.instagram.com/davidrafaelguaiquirian/
+Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=61591492607732|
+Katherinne Guaiquirian|||https://www.facebook.com/katherinne.guaiquirian.7|
+Luis Orlando Goacuto Guaiquirian|||https://www.facebook.com/profile.php?id=61595191618636|
+Arturo José guaiquirian|||https://www.facebook.com/arturojoseguaiquirian|
+Jesus Celestino Guaiquirian|||https://www.facebook.com/profile.php?id=100090151513740|
+Daniel Guaiquirian|||https://www.facebook.com/profile.php?id=61597084690870|https://www.instagram.com/guaiquiriandaniel/
+Daniel Guaiquirian|||https://www.facebook.com/profile.php?id=61597553870480|https://www.instagram.com/dguaiquirian05/
+Freddy Guaiquirian|||https://www.facebook.com/profile.php?id=61592981879125|
+Jesús Esteban Guaiquirian|||https://www.facebook.com/esteban.guaiquirian|https://www.instagram.com/jesusguaiquirian95/
+Susana Guaiquirian|||https://www.facebook.com/susana.guaiquirian.5|https://www.instagram.com/susanaisabelg/
+Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=61590554318844|
+Angel Guaiquirian|||https://www.facebook.com/profile.php?id=61595082930729|https://www.instagram.com/angelguaiquirian43/
+Juan Guaiquirian|||https://www.facebook.com/juan.guaiquirian.1|
+Johan Jose Guaiquirian Macadan|||https://www.facebook.com/johanjose.guaiquirianmacadan.9|
+Alexis Guaiquirian|||https://www.facebook.com/profile.php?id=61595796886615|
+Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=61594687889519|
+Jesus Guaiquirian|||https://www.facebook.com/jesus.guaiquirian.96|https://www.instagram.com/jesus_guaiquirian/
+Alexander Guaiquirian|||https://www.facebook.com/profile.php?id=61595054751029|https://www.instagram.com/guaiquirianalexander/
+Melitza Guaiquirian|Caracas|Venezuela|https://www.facebook.com/melitzabyuty.guaiquiriandequijada|https://www.instagram.com/melitzaguaiquirian/
+Susej Guaiquirian|Orlando, Florida|Estados Unidos|https://www.facebook.com/susej.guaiquirian.35|https://www.instagram.com/guaiqu/
+Marianyely Guaiquirian (Mari)|||https://www.facebook.com/marianyely.guaiquirian|
+Jose G Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61582990820811|
+Noris De Valle Guaiquirian|||https://www.facebook.com/norisdevalle.guaiquirian|
+Dairene Guaiquirian|||https://www.facebook.com/dairene.guaiquirian|https://www.instagram.com/daireneguaiquirian/
+Valentina Guaiquirian II|Caracas|Venezuela|https://www.facebook.com/valentina.guaiquirianii|
+Marii Gaby Guaiquirian (Juan Tornell)|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100008503398657|
+Ana Guaiquirian|||https://www.facebook.com/profile.php?id=61557941146793|https://www.instagram.com/anyguai22/
+Teresa Guaiquirian|||https://www.facebook.com/teresa.laya.1|
+Yurbys M Guaiquirian (Me Amo)|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/yurbys.guaiquirian|
+Alejandra Guaiquirian|||https://www.facebook.com/profile.php?id=100079394095460|https://www.instagram.com/marialex106265/
+Sofia Guaiquirián|||https://www.facebook.com/profile.php?id=61573291179358|
+Valeria Guaiquirian|Catia La Mar, Vargas|Venezuela|https://www.facebook.com/profile.php?id=61579641771526|https://www.instagram.com/valeriaguaiquirian/
+Freismar Guaiquirian|||https://www.facebook.com/profile.php?id=61553364940119|
+Milagros Guaiquirian|||https://www.facebook.com/milagros.guaiquirian.56|
+Mirian Guaiquirian|||https://www.facebook.com/profile.php?id=61580195902627|https://www.instagram.com/mirianguaiquirian/
+Asmiria Guaiquirian|Talca|Chile|https://www.facebook.com/profile.php?id=100077280435229|https://www.instagram.com/asmiriaguaiquirian/
+Oscarly Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/oscarlysvanesag|https://www.instagram.com/oscarlyguaiquirian/
+Ana Guaiquirian|||https://www.facebook.com/ana.guaiquirian|
+Nandys Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/nandys.guaiquirian|https://www.instagram.com/nandysguaiquirian/
+Alegna Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61572901757656|https://www.instagram.com/guaiquirianalegna/
+Susej Guaiquirian|||https://www.facebook.com/susej.guaiquirian|
+Mary Guaiquirian|||https://www.facebook.com/maryguaiquirian|https://www.instagram.com/maryguaiquirian/
+Ederlyn Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/ederlyn.guaiquirian|
+Valeria Guaiquirian|||https://www.facebook.com/valeria.guaiquirian|https://www.instagram.com/guaiquirianvaleria/
+Zenaida Guaiquirian|||https://www.facebook.com/zenaida.guaiquirian|https://www.instagram.com/zenaidaguaiquirian/
+Isabella Guaiquirian|||https://www.facebook.com/isabella.guaiquirian.1|
+Vilma Guaiquirian|||https://www.facebook.com/profile.php?id=61577523606431|https://www.instagram.com/guaiquirianvilma/
+Amrgv Guaiquirian|||https://www.facebook.com/alegnamrgvguaiquirian|
+Fabiola Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/fabiola.guaiquirian|https://www.instagram.com/fabigr2024/
+Andrely Guaiquirian|||https://www.facebook.com/andrely.guaiquirian|
+Yessika Guaiquirian|||https://www.facebook.com/yessika.guaiquirian|
+Dinora Guaiquirian|||https://www.facebook.com/dinora.guaiquirian.9|https://www.instagram.com/dinoraguaiqu/
+Elisa Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/elisa.guaiquirian|
+Jianngelis Guaiquirian|||https://www.facebook.com/jianngelis.guaiquirian|
+Jesús Rafael Guaiquirian Salazar|Puerto la Cruz|Venezuela|https://www.facebook.com/jonathan.guaiquiriansalazar|https://www.instagram.com/guaiquiriansalazar/
+Agar Guaiquirian|||https://www.facebook.com/profile.php?id=61580501289170|
+Zoralys Guaiquirian|||https://www.facebook.com/zoralys.guaiquirian|https://www.instagram.com/zoralysguaiquirian/
+Gaby Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=61553957566413|https://www.instagram.com/gabydianag/
+Delia Guaiquirian|||https://www.facebook.com/delia.guaiquirian|https://www.instagram.com/guaiquiriandelia/
+Oriana Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61578617026324|
+Gregoria Del Valle Guaiquirian DE Lunar|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100004898628862|
+Carolina Guaiquirian|||https://www.facebook.com/carolina.guaiquirian.1|
+Karina Guaiquirian|||https://www.facebook.com/karina.guaiquirian|https://www.instagram.com/karinaguaiquirian/
+Jhenny Guaiquirian|||https://www.facebook.com/jhenny.guaiquirian|
+Angelica Guaiquirian|||https://www.facebook.com/profile.php?id=100075650266641|
+Patricia Guaiquirian|||https://www.facebook.com/profile.php?id=100077643310787|
+Emilet Guaiquirian (Sia)|||https://www.facebook.com/emilet.guaiquirian.7|
+Erianyelly Guaiquirian|||https://www.facebook.com/erianyelly.guaiquirian|https://www.instagram.com/erianyelly/
+Mariangel Guaiquirian (GS)|||https://www.facebook.com/profile.php?id=100010886741627|https://www.instagram.com/mariangel_guaiquirian/
+Thatiana Guaiquirian|||https://www.facebook.com/thatiana.guaiquirian.3|https://www.instagram.com/thatianaguaiquirian/
+Rosbelis Guaquirian (Rosbelis Guaiquirian)|||https://www.facebook.com/rosbelis.guaquirian|
+Victoria Guaiquirian|||https://www.facebook.com/victoria.guaiquirian.5|
+Caryelin Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/caryelin.guaiquirian.7|
+Mercedes Guaiquirian|||https://www.facebook.com/mercedes.guaiquirian|https://www.instagram.com/mercedes_guaiquirian/
+Zoralys Guaiquirian|||https://www.facebook.com/zoralys.guaiquirian.7|
+Caro Guaiquirian De Merecuana|Ciudad Bolívar|Venezuela|https://www.facebook.com/profile.php?id=100074508615207|
+Johanna Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100007664352365|https://www.instagram.com/shalompri/
+Fabiana Guaiquirian Romero|||https://www.facebook.com/fabiana.guaiquirianromero|
+Jesus Guaiquirian|||https://www.facebook.com/jesus.guaiquirian.7|https://www.instagram.com/guaiquirian_jesus/
+Luis Guaiquirian|||https://www.facebook.com/guaipinluis|
+Carmen Guaiquirian|||https://www.facebook.com/carmen.guaiquirian.1|https://www.instagram.com/carmenguaiquirian/
+Carmen Guaiquirian|||https://www.facebook.com/carmen.guaiquirian|https://www.instagram.com/guaiquirian.carmen/
+Yenifer Guaiquirian|||https://www.facebook.com/profile.php?id=100088964483796|https://www.instagram.com/yeniferguaiquirian/
+Emili Guaiquirian|Puerto La Cruz|Venezuela|https://www.facebook.com/profile.php?id=100089782457488|https://www.instagram.com/emili.1106/
+Delia Guaiquirian|||https://www.facebook.com/profile.php?id=100009161625248|
+Zulimar Guaiquirian (Mis hijos)|Barcelona|España|https://www.facebook.com/zulimar.guaiquirian|
+Darwin guaiquirian|||https://www.facebook.com/darwin.guaiquirian.2025|https://www.instagram.com/darwinguaiquirian/
+Sthefani Guaiquirian (Sthefa)|Bogotá|Colombia|https://www.facebook.com/sthefani.guaiquirian|
+Luisana Guaiquirian|||https://www.facebook.com/luisana.guaiquirian.5|https://www.instagram.com/luisanaguaiquirian/
+Nancy Guaiquirian|||https://www.facebook.com/nancy.guaiquirian.1|https://www.instagram.com/nancy.guaiquirian/
+Gabriel Guaiquirian|São Paulo|Brasil|https://www.facebook.com/davier.gonzalez.537907|https://www.instagram.com/gabrielguaiquirian/
+Ortíz Guaiquirian|||https://www.facebook.com/profile.php?id=61587612896270|
+Gabriel Guaiquirian|São Paulo|Brasil|https://www.facebook.com/gabriel.maita.102|
+Johan Jose Guaiquirian|||https://www.facebook.com/johanjose.guaiquirianmacadan|https://www.instagram.com/johanjoseguaiquirian/
+Gabriel Guaiquirian|||https://www.facebook.com/gabriel.guaiquirian|
+Emily Guaiquirian|||https://www.facebook.com/memi.guaiky|
+Elvis Guaiquirian|||https://www.facebook.com/elvis.guaiquirian.3|https://www.instagram.com/elvisguaiquirian/
+Marlenis Del Carmen Guaiquirian|||https://www.facebook.com/marlenisdelcarmen.guaiquirian|
+Familia Guaiquirian|||https://www.facebook.com/familia.guaiquirian|
+Danielś Guaiquirian (Leniad)|Vagos|Portugal|https://www.facebook.com/jesus.guerraguaiquirian|
+Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.92|
+Miguel Angel Mejias Guaiquirian|Guanta, Anzoátegui|Venezuela|https://www.facebook.com/miguelangel.mejiasguaiquirian|
+Luis Enrique Guaiquirian Hernandez|Madrid|España|https://www.facebook.com/luisenrique.guaiquirianhernandez|
+Ana Guaiquirian|||https://www.facebook.com/ana.guaiquirian.2025|
+Alba Guaiquirian de Ojeda|El Tigre|Venezuela|https://www.facebook.com/aguaiquiriandeojeda|
+Ricardo Jose Guaiquirian Parra|||https://www.facebook.com/ricardojose.guaiquirianparra|
+Raul Guaiquirian|||https://www.facebook.com/raul.guaiquirian.16|
+Francisco Guaiquirian|||https://www.facebook.com/profile.php?id=61577879643910|
+Luis Guaiquirian|||https://www.facebook.com/profile.php?id=100010684092290|
+Richard Guaiquirian|||https://www.facebook.com/richard.guaiquirian.9|https://www.instagram.com/richardguaiquirian/
+Manuel Guaiquirian|||https://www.facebook.com/manuel.guaiquirian.79|https://www.instagram.com/guaiquirian.manuel/
+Omira Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/omira.guaiquirian.1|https://www.instagram.com/omy0107/
+Jesus Javier Guaiquirian Torres|||https://www.facebook.com/jesusjavier.guaiquiriantorres|
+Jose Guaiquirian|||https://www.facebook.com/profile.php?id=100073009838629|
+Jesus Cipriano Moreno Guaiquirian|||https://www.facebook.com/jesuscipriano.morenoguaiquirian|
+Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=100073784784551|
+Cesar Augusto Cedeño Guaiquirian|||https://www.facebook.com/cesaraugusto.cedenoguaiquirian.5|
+Adrian Jose Rojas Guaiquirian|||https://www.facebook.com/adrianjose.rojasguaiquirian|
+Lenny Guaiquirian|||https://www.facebook.com/lenny.guaiquirian.9|https://www.instagram.com/lennyguaiquirian/
+José Guaiquirian|||https://www.facebook.com/profile.php?id=61560738256330|
+Eduardo Guaiquirian|||https://www.facebook.com/eduardo.guaiquirian|https://www.instagram.com/eduardoguaiquirian/
+David Guaiquirian|||https://www.facebook.com/profile.php?id=61554878664645|https://www.instagram.com/davidguaiquirian/
+Maico Guaiquirian|||https://www.facebook.com/profile.php?id=100084178244767|
+Guaiquirian Mendoza Luis|||https://www.facebook.com/luis.guaiquirianmendoza|
+José Guaiquirian|||https://www.facebook.com/profile.php?id=100081774155184|
+Gregorio Guaiquirian|||https://www.facebook.com/gregorio.guaiquirian.3|https://www.instagram.com/gregorioguaiquirian/
+Jesus Rafael Guaiquirian Ramos|||https://www.facebook.com/profile.php?id=61564820470326|https://www.instagram.com/jesusrafaelguaiquirianramos/
+Laura Guaiquirian|||https://www.facebook.com/profile.php?id=61563056560916|
+Roro Guaiquirian|||https://www.facebook.com/profile.php?id=61586543832035|
+Gabriela Guaiquirian|Guanta, Anzoátegui|Venezuela|https://www.facebook.com/gabriela.guaiquirian.5|https://www.instagram.com/gabrielaguaiquirian/
+Guaiquirian T David|||https://www.facebook.com/jrabelo1|
+Emiliano Guaiquirian|Barcelona|España|https://www.facebook.com/emiliano.guaiquirian.274099|
+Tody Guaiquirian|||https://www.facebook.com/profile.php?id=61576537451322|
+Anderson Guaiquirian|Birigui|Brasil|https://www.facebook.com/anderson.guaiquirian|https://www.instagram.com/andersonjsg18/
+William Guaiquirián|Napse||https://www.facebook.com/sguaiquirian|
+Juan Guaiquirian|||https://www.facebook.com/juan.guaiquirian.5|
+Mavelis Guaiquirian|||https://www.facebook.com/mavelis.guaiquirian|
+Teresa Guaiquirian|||https://www.facebook.com/teresa.guaiquirian.2025|
+Briceida Guaiquirian|||https://www.facebook.com/briceida.guaiquirian.5|https://www.instagram.com/briceidaguaiquirian/
+Mariangel Guaiquirian|||https://www.facebook.com/mariangel.guaiquirian|https://www.instagram.com/guaiquirianmariangel/
+Gilberth Guaiquirian|||https://www.facebook.com/profile.php?id=61592329840324|
+Victor M Caballero Guaiquirian|San Félix, Bolivar|Venezuela|https://www.facebook.com/victorm.caballeroguaiquirian|
+Eliovaldo Guaiquirian|Barcelona|España|https://www.facebook.com/eliovaldo.guaiquirian.2025|https://www.instagram.com/eliovaldoguaiquirian/
+Jesús Guaiquirian|||https://www.facebook.com/profile.php?id=100085483703454|https://www.instagram.com/jesushurtado506/
+Marvin Guaiquirian|||https://www.facebook.com/marvin.guaiquirian|
+Jorge Guaiquirian Smeja|||https://www.facebook.com/george.smeja|https://www.instagram.com/georgesmeja/
+Elizabeth Guaiquirian|||https://www.facebook.com/profile.php?id=100001059783762|
+Fernando Guaiquirian|||https://www.facebook.com/profile.php?id=61593601355550|https://www.instagram.com/guaiquirianfernando/
+Virginia Guaiquirian|||https://www.facebook.com/virginia.guaiquirian|
+Beatriz Guaiquirian|||https://www.facebook.com/profile.php?id=61593825539946|https://www.instagram.com/guaiquirianbeatriz/
+Luz M GuaiquirIan|||https://www.facebook.com/luzm.guaiquirian|
+Kmlo Guaiquirian|Cumaná|Venezuela|https://www.facebook.com/kmlo.guaiquirian.1|
+Omar Guaiquirian|||https://www.facebook.com/profile.php?id=61581916775489|https://www.instagram.com/omarrafaelguaiguirianguevara/
+José Guaiquirian|Punta de Piedras, Magdalena|Colombia|https://www.facebook.com/profile.php?id=100083528937672|
+Edgar Guaiquirian|||https://www.facebook.com/edgar.guaiquirian.5|https://www.instagram.com/edgarguaiquirian/
+Verónica Maria Velasquez Guaiquirian|||https://www.facebook.com/profile.php?id=100014628038124|
+Daniel Guaiquirian|||https://www.facebook.com/daniel.guaiquirian.79|
+Katherine De Nazareth Guaiquirian Guaiquirian|||https://www.facebook.com/katherinedenazareth.guaiquirianguaiquirian|
+Manuel Guaiquirian|||https://www.facebook.com/manuel.guaiquirian|https://www.instagram.com/manuel.guaiquirian/
+Susej Guaiquirian|||https://www.facebook.com/profile.php?id=61592741558225|
+Emili Victoria Asencio Guaiquirian|||https://www.facebook.com/profile.php?id=100023234933758|
+Yacnini Guaiquirian|||https://www.facebook.com/profile.php?id=61590462547857|
+Jesus Guaiquirian|Cumanacoa, Sucre|Venezuela|https://www.facebook.com/profile.php?id=100008632571251|
+Tatiana Guadalupe Gil Guaiquirian|||https://www.facebook.com/profile.php?id=61573215232471|https://www.instagram.com/tatianaguadalupegilguaiquirian/
+Yurbys Guaiquirian|||https://www.facebook.com/yurbys.guaiquirian.1|
+Eder Guaiquirian|||https://www.facebook.com/eder.guaiquirian|https://www.instagram.com/guaiqui_eder/
+Carmen Guaiquirian|||https://www.facebook.com/profile.php?id=61578378955230|https://www.instagram.com/c.guaiquirian/
+Merdes Guaiquirian|||https://www.facebook.com/profile.php?id=1406677265|
+Karen Guaiquirian|||https://www.facebook.com/karen.guaiquirian.9|https://www.instagram.com/karenguaiquirian/
+Kathiuska Guaiquirian|||https://www.facebook.com/kathiuska.guaiquirian.1|
+Gabriela Guaiquirian|||https://www.facebook.com/gabriela.guaiquirian.9|https://www.instagram.com/guaiquiriangabriela/
+Susej Guaiquirian|||https://www.facebook.com/susej.guaiquirian.1|
+Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.37|https://www.instagram.com/maria_guaiquirian/
+Adriana Guaiquirian|||https://www.facebook.com/profile.php?id=100008845209504|
+Marvis Guaiquirian|||https://www.facebook.com/marvis.guaiquirian|https://www.instagram.com/guaiquirianmarvis/
+Teresa Guaiquirian|||https://www.facebook.com/teresa.guaiquirian|
+Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.714638|https://www.instagram.com/jorge.guaiquirian.5/
+Elizabeth Guaiquirian|||https://www.facebook.com/profile.php?id=61563477095091|
+Gladys Guaiquirian|||https://www.facebook.com/profile.php?id=61589724149919|https://www.instagram.com/gladysguaiquirian/
+Marisol Guaiquirian|||https://www.facebook.com/profile.php?id=100072427804278|https://www.instagram.com/guaiquirianmarisol/
+Tomas Guaiquirian|||https://www.facebook.com/tomas.guaiquirian.9|
+Carolina Guaiquirian|||https://www.facebook.com/profile.php?id=61586552340746|
+Andrely Guaiquirian|||https://www.facebook.com/andrely.guaiquirian.9|
+Anyely Guaiquirian|||https://www.facebook.com/anyely.guaiquirian|
+Rosa Angélica Guaiquirian|||https://www.facebook.com/profile.php?id=61594247690739|
+Lili Guaiquirian|||https://www.facebook.com/profile.php?id=61561440040765|
+Felix Pastrano Guaiquirian|||https://www.facebook.com/felix.pastranoguaiquirian|
+Yorbert Guaiquirian|||https://www.facebook.com/profile.php?id=61593654530287|
+Keiver Kleiverkarielis Guaiquirian|||https://www.facebook.com/profile.php?id=100079232001824|
+Eudys Guaiquirian|||https://www.facebook.com/profile.php?id=61593754576115|
+Alberto Guaiquirian|||https://www.facebook.com/alberto.guaiquirian.7|https://www.instagram.com/albertguaiquer/
+Yrma Guaiquirian|||https://www.facebook.com/yrma.guaiquirian|
+Omar Guaiquirian|||https://www.facebook.com/omar.guaiquirian|https://www.instagram.com/omarguaiquirian_oficial/
+Nilde Guaiquirian|||https://www.facebook.com/nilde.guaiquirian.9|https://www.instagram.com/nildeguaiquirian/
+Ronald Guaiquirian|||https://www.facebook.com/ronald.guaiquirian.31|https://www.instagram.com/ronaldguaiquirian/
+Juan Guaiquirian|||https://www.facebook.com/profile.php?id=61585530758551|
+Nievelys Andreina Ramos Guaiquirian|||https://www.facebook.com/profile.php?id=100082081647099|
+Alexis Guaiquirian|||https://www.facebook.com/profile.php?id=61551872597883|
+Juan Andres Guaiquirian|||https://www.facebook.com/profile.php?id=61572387880363|
+Leonardo Guaiquirian|||https://www.facebook.com/profile.php?id=61586537207376|https://www.instagram.com/leonardoguaiquirian/
+José Alejandro Guaiquirian|||https://www.facebook.com/profile.php?id=61563990642674|
+Rafael Guaiquirian|||https://www.facebook.com/profile.php?id=61590475931416|
+Somer Guaiquirian|||https://www.facebook.com/profile.php?id=61566455908310|
+Álvaro Guaiquirian|||https://www.facebook.com/profile.php?id=100071324167223|https://www.instagram.com/alvaroguaiquirian/
+Jesus Guaiquirian|||https://www.facebook.com/profile.php?id=61553942016991|
+Joseph Malave Guaiquirian|||https://www.facebook.com/joseph.malaveguaiquirian|
+Amdrely Guaiquirian|||https://www.facebook.com/profile.php?id=61551508711578|
+Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.1|
+Santiago Guaiquirian|||https://www.facebook.com/profile.php?id=61554944968985|
+Nelson Guaiquirian|||https://www.facebook.com/profile.php?id=100091359920471|
+Oslando Guaiquirian|||https://www.facebook.com/profile.php?id=61566026829081|
+Candida Guaiquirian|||https://www.facebook.com/profile.php?id=61552546658288|https://www.instagram.com/candidaguaiquirian/
+Manuel Guaiquirian|||https://www.facebook.com/profile.php?id=100091858196256|https://www.instagram.com/man_5725/
+Alexander Guaiquirian|||https://www.facebook.com/profile.php?id=100075487187265|https://www.instagram.com/guaiquirian.alexander/
+Jaiver Guaiquirian|||https://www.facebook.com/profile.php?id=100090875509471|https://www.instagram.com/jaiverguaiquirian/
+Angel Guaiquirian|Los Teques|Venezuela|https://www.facebook.com/Guaiquiriangel|https://www.instagram.com/guaiquiriangel/
+Gustabo Guaiquirian|Caracas|Venezuela|https://www.facebook.com/profile.php?id=61589260205268|
+Marisol Guaiquirian|||https://www.facebook.com/profile.php?id=100004486997459|
+Guaiquirian Jenyelis|||https://www.facebook.com/profile.php?id=61563837971587|
+Gmgm Guaiquirian (Baby Love)|Barcelona|España|https://www.facebook.com/gabby.guaiquirian|
+Gaby Guaiquirian|||https://www.facebook.com/gabriela.guaiquiriantorres|https://www.instagram.com/guaiquiriangaby/
+Victoria Guaiquirian|||https://www.facebook.com/profile.php?id=100089789120221|
+Yolimar Guaiquirian|||https://www.facebook.com/yolimar.guaiquirian.2025|
+Clismari Guaiquirian|||https://www.facebook.com/profile.php?id=61592514785192|
+Ubismar Guaiquirian|||https://www.facebook.com/ubii.guaiquirian|https://www.instagram.com/ubismarguaiquirian/
+Rossana Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100082000601237|https://www.instagram.com/rossanaguaiquirian/
+Marianita Vikii Guaiquirian Alvarez|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/marianitavikii.guaiquirianalvarez|
+Fabiana Guaiquirian (Esteban y Angel espinoza)|||https://www.facebook.com/profile.php?id=61559336524633|
+Lisseth Guaiquirian|||https://www.facebook.com/lisetth.guaiquirian|https://www.instagram.com/lissethlopez4/
+Zenaida Guaiquirian|||https://www.facebook.com/profile.php?id=100094728264851|
+Susana Guaiquirian|La Estrella, Antioquia|Colombia|https://www.facebook.com/susana.guaiquirian.3|
+Jorgelys Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jorgelis.guaiquirian|https://www.instagram.com/jorgelysguaiquirian7531/
+Wilmarys Guaiquirian (Guaiquirian)|||https://www.facebook.com/wilmarysdelcarmen.guaiquirianvelasquez|
+Pedro Lius Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100077709197577|
+Gladys Guaiquirian|||https://www.facebook.com/gladys.guaiquirian|https://www.instagram.com/guaiquiriangladys/
+Maigualida Guaiquirian|Punta De Mata, Monagas|Venezuela|https://www.facebook.com/maigualida.guaiquirian|
+Yaretzi Guaiquirian|Puerto Píritu|Venezuela|https://www.facebook.com/yaretzi.guaiquirian|https://www.instagram.com/yaretziguaiquirian/
+Alicia De Guaiquirian|||https://www.facebook.com/alicia.deguaiquirian|
+Marlin Katiusca Guaiquirian|||https://www.facebook.com/profile.php?id=100008950778661|
+Leidys Guaiquirian|||https://www.facebook.com/leidys.guaiquirian|
+Solecitax Cels Canache Guaiquirian (Sol Celeste Canache)|||https://www.facebook.com/sol.celeste|
+Katherinne Guaiquirian|||https://www.facebook.com/katherinne.guaiquirian.9|
+Nilsa Paola Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/profile.php?id=100001735727751|
+Yosmari Guaiquirian|Barcelona|España|https://www.facebook.com/profile.php?id=100078522120561|https://www.instagram.com/yosmariguaiquirian/
+Maritza Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100005947812334|https://www.instagram.com/maritzaguaiquirian/
+Andreina Guaiquirian Coa|Belo Horizonte|Brasil|https://www.facebook.com/andreina.guaiquiriancoa|
+Milagro Guaiquirian|||https://www.facebook.com/profile.php?id=100009332310441|https://www.instagram.com/milagro.guaiquirian/
+Susy Guaiquirian|||https://www.facebook.com/susy.guaiquirian|
+Leticia Guaiquirian|||https://www.facebook.com/leticia.guaiquirian.2025|https://www.instagram.com/leticia.guaiquirian/
+Luisa Guaiquirian (Publicidad y Ventas)|Cumaná|Venezuela|https://www.facebook.com/profile.php?id=100025362471602|https://www.instagram.com/lguaiquirian/
+Gladimar Guaiquirian|Cumanacoa, Sucre|Venezuela|https://www.facebook.com/gladimar.guaiquirian|
+Ninel Guaiquirian|||https://www.facebook.com/ninel.guaiquirian|
+Arianny AG Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/arianny.guaiquirian|https://www.instagram.com/arianny_ag/
+Yannelis Guaiquirian|Píritu, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61580520458911|
+Isamar Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/isamar.guaiquirian1|https://www.instagram.com/isamar2313gabriel/
+Brigitt Guaiquirian (Gabriela Enmanuel)|Maturín|Venezuela|https://www.facebook.com/brigitt.guaiquirian|
+María Guaiquirian|||https://www.facebook.com/profile.php?id=61595961977185|https://www.instagram.com/mariaguaiquirian/
+Alejandro Guaiquirian (Alejandro Guaiquirian)|||https://www.facebook.com/profile.php?id=61570314992599|https://www.instagram.com/jalejandro_gb/
+Yacnini Guaiquirian|Barcelona|España|https://www.facebook.com/yacnini.guaiquirian|
+Leticia Guaiquirian|||https://www.facebook.com/leticia.guaiquirian|https://www.instagram.com/letys.15/
+Leticia Del Pilar Guaiquirian|||https://www.facebook.com/leticiadelpilar.guaiquirian|
+Leticia Guaiquirian|||https://www.facebook.com/leticia.guaiquirian.7|https://www.instagram.com/leticiaguaiquirian/
+Peligra Guaiquirian (thu bonita bella)|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/guaiquirian.ashlye|
+Rosa Angelica Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/rosaangelica.guaiquirian|
+Maria Guaiquirian R|||https://www.facebook.com/maria.guaiquirianr|
+Paola Guaiquirian|||https://www.facebook.com/paola.guaiquirian|
+Yelimar Guaiquirian Barrios|||https://www.facebook.com/yelimar.guaiquirianbarrios|https://www.instagram.com/yguaiquirianshop_/
+Adelys Guaiquirian|||https://www.facebook.com/adelys.guaiquirian.79|https://www.instagram.com/adelysguaiquirian/
+Roselbis Josefina Ruviepero Guaiquirian|||https://www.facebook.com/roselbisjosefina.ruvieperoguaiquirian|
+Celenia Guaiquirian|||https://www.facebook.com/celenia.guaiquirian|https://www.instagram.com/celeniaguaiquirian/
+Milagros Guaiquirian Pericana|||https://www.facebook.com/milagros.guaiquirianpericana|
+Adelys Guaiquirian|Cumaná|Venezuela|https://www.facebook.com/adelys.guaiquirian|
+Paola Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/paola.guaiquirian.3|
+Mercedes Martinez Guaiquirian|||https://www.facebook.com/mercedes.martinezguaiquirian.16|https://www.instagram.com/gampem.ca/
+Marlenis Delcarmen Guaiquirian|||https://www.facebook.com/marlenisdelcarmen.guaiquirian.5|
+Lachiquita Guaiquirian|||https://www.facebook.com/lachiquita.guaiquirian|
+Ana Gabriela Ramos Guaiquirian|||https://www.facebook.com/anagabriela.ramosguaiquirian|
+Rosmary Guaiquirian|||https://www.facebook.com/rosmary.guaiquirian|
+Ana Teresa Guaiquirian Guacuto|||https://www.facebook.com/anateresa.guaiquirianguacuto|https://www.instagram.com/guaiquirian69/
+Alejandra Guaiquirian|||https://www.facebook.com/profile.php?id=61593784919164|
+Esther Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/esther.guaiquirian|
+Nandys Guaiquirian|||https://www.facebook.com/nandys.guaiquirian.3|
+David Jose Rangel Guaiquirian|||https://www.facebook.com/davidjose.rangelguaiquirian|
+Lenny Miguel Guaiquirian Aguilera|||https://www.facebook.com/lennymiguel.guaiquirianguilera|
+Jesús Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jesus.guaiquirian.56|
+Dannipatryk Guaiquirian|||https://www.facebook.com/dannipatryk.guaiquirian|
+Yuraima Guaiquirian|||https://www.facebook.com/profile.php?id=100083956814503|
+Asmiria Guaiquirian|Talca|Chile|https://www.facebook.com/profile.php?id=100069664965115|
+Sthefani Guaiquirian|||https://www.facebook.com/profile.php?id=100024190389614|
+Eriannys Guaiquirian Quijada|Puerto Píritu|Venezuela|https://www.facebook.com/eriannys.guaiquirianquijada|
+Eduardo Jesus Millan Guaiquirian|||https://www.facebook.com/eduardojesus.millanguaiquirian|
+Samuel Guaiquirian (Nose)|||https://www.facebook.com/profile.php?id=61582314541993|https://www.instagram.com/davids242814/
+Vivian Margarita Achiquez Guaiquirian|São Paulo|Brasil|https://www.facebook.com/vivianmargarita.achiquezguaiquirian|https://www.instagram.com/vivianmargaritaachiquez/
+Rubén Guaiquirian Casanova Guaiquirian Casanova|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/rubenguaiquiriancasanova.guaiquiriancasanova|https://www.instagram.com/rubenguaiquiriancasanova/
+Rod Guaiquirian|Barcelona, Sucre|Venezuela|https://www.facebook.com/RodGuaiquirian|https://www.instagram.com/rodguaiquirian/
+David Guaiquirian|||https://www.facebook.com/profile.php?id=61582510374392|https://www.instagram.com/guaiquiriandavid/
+Tomas Jose Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100009094294591|https://www.instagram.com/sistemasymultiserviciostj/
+Jhorby J Guaiquirian (El Guajiro)|Margarita, Miranda|Venezuela|https://www.facebook.com/jhorbyj.guaiquirian|
+Rosa Guaiquirian|||https://www.facebook.com/profile.php?id=100009195962330|https://www.instagram.com/rosaguaiquirian/
+Jhonathan Guaiquirian|||https://www.facebook.com/profile.php?id=100087186897819|https://www.instagram.com/jhonathanguaiquirian/
+Eduardo Guaiquirian|||https://www.facebook.com/profile.php?id=61578232363895|https://www.instagram.com/guaiquirianeduardo/
+Alvaro Guaiquirian (no more love)|Puerto la Cruz|Venezuela|https://www.facebook.com/A.2.G.2.N|https://www.instagram.com/guaiquirian23/
+Ramon Guaiquirian|||https://www.facebook.com/ramon.guaiquirian|
+Sebastian Guaiquirian|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100063823736173|https://www.instagram.com/sebastianguaiquirian/
+Pedro Luis Guaiquirian|||https://www.facebook.com/profile.php?id=61594329195125|
+Mari Guaiquirian|||https://www.facebook.com/mari.guaiquirian|
+Jesús Alberto Guaiquirian Alcántara|||https://www.facebook.com/jesusalberto.guaiquirianalcantara|
+Antoni Guaiquirian|Santiago|Chile|https://www.facebook.com/antoni.guaiquirian.9|https://www.instagram.com/antoniguaiquirian/
+Julia Toro de Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/julia.torodeguaiquirian|
+Jose Manuel Hernandez Guaiquirian|||https://www.facebook.com/josemanuel.hernandezguaiquirian|
+Jesus Guaiquirian|||https://www.facebook.com/jesus.guaiquirian.16|
+Luis Jose Guaiquirian|||https://www.facebook.com/luisjose.guaiquirian.9|
+Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=61565625493989|
+Raul Antonio Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/raulantonio.guaiquirian.7|
+Angel David Guaiquirian|||https://www.facebook.com/profile.php?id=61594029659942|
+Carlos Eduardo Hernández Guaiquirian|||https://www.facebook.com/carloseduardo.hernandezguaiquirian|
+Marlin Katiuska Guaiquirian|||https://www.facebook.com/marlin.katiuska.guaiquirian|https://www.instagram.com/marlinkatiuskag/
+Jesus Rafael Guaiquirian Macuare|Barcelona|España|https://www.facebook.com/jesusrafael.guaiquirianmacuare.9|
+Elvismar Guaiquirian|||https://www.facebook.com/profile.php?id=61587093175728|
+Maribel Guaiquirian|||https://www.facebook.com/maribel.guaiquirian.2025|https://www.instagram.com/guaiquirianmaribel/
+Roberto Guaiquirian|Puerto La Cruz|Venezuela|https://www.facebook.com/roberto.guaiquirian.7|https://www.instagram.com/robertoguaiquirian/
+Daniel Guaiquirian|||https://www.facebook.com/daniel.guaiquirian.18|
+Jesus Enrique Villafañe Guaiquirian|||https://www.facebook.com/jesusenrique.villafaneguaiquirian.7|
+Frangel Guaiquirian|||https://www.facebook.com/frangel.guaiquirian|
+Rafael Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/rafael.guaiquirian|
+Raul Antonio Guaiquirian|||https://www.facebook.com/raulantonio.guaiquirian|
+Valentina Guaiquirian|Caracas|Venezuela|https://www.facebook.com/profile.php?id=61594475857543|https://www.instagram.com/valentina27887/
+Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.752|
+Maria Guaiquirian|||https://www.facebook.com/profile.php?id=61595261918293|https://www.instagram.com/guaiquirianmaria/
+Yannelis Guaiquirian|||https://www.facebook.com/profile.php?id=61596248586934|
+Jose Ramon Guaiquirian|||https://www.facebook.com/joseramon.guaiquirian|https://www.instagram.com/joseguaquirian2/
+Hector Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100006626498392|https://www.instagram.com/hectorguaiquirian/
+Alexander Guaiquirian|||https://www.facebook.com/alexander.guaiquirian.56|
+Pedro Guaiquirian|||https://www.facebook.com/pedro.guaiquirian.16|https://www.instagram.com/pedroguaiquirian/
+William Guaiquirian|||https://www.facebook.com/william.guaiquirian.1|
+Chelo Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/chelo.guaiquirian|
+Ramon Vargas Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/ramon.vargasguaiquirian|https://www.instagram.com/ramonvargasguaiquirian/
+Ibrain Guaiquirian|||https://www.facebook.com/ibrain.guaiquirian|
+Jose Guaiquirian|||https://www.facebook.com/profile.php?id=100085849403649|
+Alvaro Guaiquirian|Nueva York, Magdalena|Colombia|https://www.facebook.com/alvaro.guaiquirian.54|https://www.instagram.com/alvaro.guaiquirian/
+Ines Maria Castillo Guaiquirian|||https://www.facebook.com/profile.php?id=100023929894247|
+Susan Guaiquirian|||https://www.facebook.com/susan.guaiquirian|
+Luis Carlos Guaiquirian Vasquez|||https://www.facebook.com/luiscarlos.guaiquirianvasquez|
+Daniel Guaiquirian|||https://www.facebook.com/daniel.guaiquirian.2025|
+Alvaro Guaiquirian|||https://www.facebook.com/alvaro.guaiquirian|https://www.instagram.com/guaiquiriana/
+Deivis Rafael Guaiquirian Cacharuco|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/deivis.rafael.guaiquirian.cacharuco|
+Alejandro Guaiquirian|||https://www.facebook.com/alejandro.guaiquirian.33|https://www.instagram.com/guaiquirian.alejandro/
+Angel Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/angeldavid.guaiquiriansanchez|https://www.instagram.com/angelguaiquirian/
+William Guaiquirian|||https://www.facebook.com/william.guaiquirian.7|
+Alberto Guaiquirian|||https://www.facebook.com/alberto.guaiquirian|
+Jennifer Virginia Guaiquirian|||https://www.facebook.com/jennifervirginia.guaiquirian|
+Joaquin Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/joaquin.guaiquirian|https://www.instagram.com/joaquinguaiquirian/
+Carlos Guaiquirian|El Tejero, Monagas|Venezuela|https://www.facebook.com/CarlosJ.Guaiquirian.t|
+Lorena Estela Perez Guaiquirian|Quito|Ecuador|https://www.facebook.com/lorenaestela.perezguaiquirian|
+Ali Manuel Guaiquirian Garcia|||https://www.facebook.com/profile.php?id=100009351454408|
+Jackson Guaiquirian|Ciudad Guayana|Venezuela|https://www.facebook.com/jackson.guaiquirian|https://www.instagram.com/jacksonguaiquirian/
+Yetzire Guaiquirian|||https://www.facebook.com/yetzire.guaiquirian.9|https://www.instagram.com/yetzireguaiquirian/
+Pedro Luis Guaiquirian|||https://www.facebook.com/profile.php?id=100010115328420|
+Isabel Guaiquirian|||https://www.facebook.com/isabel.guaiquirian|
+Alejandro Guaiquirian|Quito|Ecuador|https://www.facebook.com/alejandro.guaiquirian.3|https://www.instagram.com/alejandroguaiquirian/
+Arnelys Guaiquirian|||https://www.facebook.com/profile.php?id=61593974565069|
+Eduardo Guaiquirian|||https://www.facebook.com/eduardo.guaiquirian.9|https://www.instagram.com/eguaiquirian/
+Yulimar Guaiquirian|Puerto La Cruz|Venezuela|https://www.facebook.com/yulimar.guaiquirian|
+Jesus Guaiquirian|||https://www.facebook.com/jesus.guaiquirian.5|
+Brigitt Eudimar Guaiquirian Silva|||https://www.facebook.com/brigitteudimar.guaiquiriansilva|
+Cesar Guaiquirian|Barcelona|España|https://www.facebook.com/profile.php?id=61596593798677|
+Daniel Guaiquirian|||https://www.facebook.com/daniel.guaiquirian|
+Milagros Guaiquirian|||https://www.facebook.com/milagros.guaiquirian.9|
+Alvaro Guaiquirian|||https://www.facebook.com/alvaro.guaiquirian.2025|https://www.instagram.com/guaiquirianalvaro/
+Carlos Guaiquirian|||https://www.facebook.com/profile.php?id=100009762078827|
+Yesenia Guaiquirian|||https://www.facebook.com/profile.php?id=100009411603681|
+Anderson Guaiquirian|||https://www.facebook.com/anderson.guaiquirian.12|https://www.instagram.com/andersonguaiquirian/
+Gabriela Guaiquirian|||https://www.facebook.com/gabriela.guaiquirian.921|
+Maria Canas Guaiquirian|||https://www.facebook.com/maria.canasguaiquirian|
+Maria Lourdes Guaiquirian Rodriguez|||https://www.facebook.com/marialourdes.guaiquirianrodriguez|
+Kimberlin Guaiquirian|||https://www.facebook.com/kimberlin.guaiquirian|
+Danny Josefina Guaiquirian Diaz|||https://www.facebook.com/profile.php?id=100008412660075|
+Eddy Guaiquirian|||https://www.facebook.com/profile.php?id=100071867600105|https://www.instagram.com/guaiquirianeddy/
+Sorianny Guaiquirian|||https://www.facebook.com/sorianny.guaiquirian|
+Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.180|https://www.instagram.com/mari.guaiquirian/
+Yuleisy Guaiquirian|||https://www.facebook.com/yuleisy.guaiquirian.3|
+Omira Guaiquirian|||https://www.facebook.com/omira.guaiquirian|https://www.instagram.com/omy_diseno_y_confeccion/
+Zoila Guaiquirian|||https://www.facebook.com/zoila.guaiquirian|
+Jesus Rafael Guaiquirian Macuare|||https://www.facebook.com/jesusrafael.guaiquirianmacuare|
+Milagros Guaiquirian|||https://www.facebook.com/milagros.guaiquirian|
+Nicolas José Coacuto Guaiquirian|||https://www.facebook.com/profile.php?id=100092525575317|
+Yeiso Guaiquirian|||https://www.facebook.com/yeiso.guaiquirian|
+Fanyevelyn Jose Yaguaracuto Guaiquirian|||https://www.facebook.com/fanyevelynjose.yaguaracutoguaiquirian|
+Alberto Andres Guaiquirian Mujica|||https://www.facebook.com/albertoandres.guaiquirianmujica|
+Yuleisy Guaiquirian|||https://www.facebook.com/yuleisy.guaiquirian|
+Milagros Guaiquirian|||https://www.facebook.com/milagros.guaiquirian.90|
+Yuleisy Guaiquirian|||https://www.facebook.com/profile.php?id=100009105988685|
+Richard Guaiquirian|||https://www.facebook.com/profile.php?id=61554510107600|https://www.instagram.com/guaiquirianrichard/
+Pedro Jose Guaiquirian|||https://www.facebook.com/pedrojose.guaiquirian|
+Tailorjose Guaiquirian|||https://www.facebook.com/tailorjose.guaiquirian|
+Luis Sebastián Guaiquirian Coa|||https://www.facebook.com/luissebastian.guaiquiriancoa|
+Mercedes Guaiquirian|||https://www.facebook.com/profile.php?id=61554275000160|
+Yorman Guaiquirian|||https://www.facebook.com/yorman.guaiquirian.1|
+Luis Jose Coacuto Guaiquirian|||https://www.facebook.com/profile.php?id=61568214163961|
+Luis Guaiquirian|||https://www.facebook.com/profile.php?id=100070009170014|
+Sebastián Guaiquirian|||https://www.facebook.com/profile.php?id=100071692584135|https://www.instagram.com/guaiquiriansebastian/
+Rodolfo Guaiquirian|||https://www.facebook.com/rodolfo.guaiquirian.1|https://www.instagram.com/rodolfoguaiquirian/
+Alejandro Guaiquirian|||https://www.facebook.com/alejandro.guaiquirian.336|https://www.instagram.com/guaiquirianalejandro/
+Isnaldi Guaiquirian|||https://www.facebook.com/isnaldi.guaiquirian.52|
+Cruz Guaiquirian|||https://www.facebook.com/cruz.guaiquirian.7|https://www.instagram.com/cruzguaiquirian/
+Jesus Antonio Ramos Guaiquirian|||https://www.facebook.com/jesusantonio.ramosguaiquirian|
+Javier Guaiquirian|||https://www.facebook.com/javier.guaiquirian.77|https://www.instagram.com/javier_guaiquirian/
+Rafael Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/rafael.guaiquirian.1|
+Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.9|
+Ronald Guaiquirian|||https://www.facebook.com/ronald.guaiquirian.75|https://www.instagram.com/guaiquirianronald/
+Joseph Daniel Guaiquirian Macadan|||https://www.facebook.com/josephdaniel.guaiquirianmacadan|
+José Manuel Guaiquirian|||https://www.facebook.com/profile.php?id=100073175358357|https://www.instagram.com/josemanuelguaiquirian/
+Raúl Guaiquirian|||https://www.facebook.com/profile.php?id=100004374870214|
+Omar Guaiquirian (Dios es Amor)|||https://www.facebook.com/omar.keydis|https://www.instagram.com/guaiquirianomar/
+Jesús Guaiquirian|||https://www.facebook.com/jesus.guaiquirian.2025|
+Samantha Guaiquirian|||https://www.facebook.com/profile.php?id=61597689363566|
+Luisa Guaiquirian Arenas|Lima|Perú|https://www.facebook.com/luisa.guaiquirian.arenas.2025|https://www.instagram.com/luisa_guai/
+Valeria Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100076179861782|https://www.instagram.com/valriria20/
+Angela Guaiquirian|||https://www.facebook.com/profile.php?id=61581720970605|
+Yoselin Delvalle Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100021206328901|https://www.instagram.com/yoselinguaiquirian/
+Rosi Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100069626677895|
+Beba Guaiquirian|||https://www.facebook.com/profile.php?id=61583178841390|
+Luisana Guaiquirian|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100075736196164|https://www.instagram.com/luisanaguaquirian/
+Kimberly Guaiquirian|Santa Teresa del Tuy|Venezuela|https://www.facebook.com/kimberly.guaiquirian|
+Gladys Guaiquirian|||https://www.facebook.com/gladys.guaiquirian.2025|
+Glenis Guaiquirian Costul|La Guaira|Venezuela|https://www.facebook.com/glenis.costul|
+Isabella Patricia Guaiquirian (Patricia)|||https://www.facebook.com/isabella.guaiquirian.5|
+Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.1|
+Yelitza Paruta Guaiquirian|||https://www.facebook.com/yelitza.parutaguaiquirian|https://www.instagram.com/parutaguaiquirian/
+Elena Guaiquirian|Cumaná|Venezuela|https://www.facebook.com/elena.guaiquirian|https://www.instagram.com/elenaguaiquirian/
+Camila Guaiquirian|||https://www.facebook.com/camila.guaiquirian|
+Pabla Guaiquirian|Caracas|Venezuela|https://www.facebook.com/pabla.guaiquirian|https://www.instagram.com/pablaguaiquirian/
+Asmiria Guaiquirian|||https://www.facebook.com/asmiria.guaiquirian.1|
+Maria Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/maria.guaiquirian.90|
+Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.14|
+Norianny Guaiquirian|||https://www.facebook.com/norianny.guaiquirian|
+Anyelis Guaiquirian|Lima|Perú|https://www.facebook.com/anyelis.guaiquirian.3|https://www.instagram.com/guaiquiriananyelis/
+Susi Meya Guaiquirian|||https://www.facebook.com/susimeya.guaiquirian|
+Luisana Guaiquirian|||https://www.facebook.com/luisana.guaiquirian|https://www.instagram.com/guaiquirianluisana/
+Morelba Guaiquirian|||https://www.facebook.com/morelba.guaiquirian|
+Caty Guaiquirian|||https://www.facebook.com/caty.guaiquirian|
+Luisa Carolina Guaiquirian Vásquez|Boa Vista, Roraima|Brasil|https://www.facebook.com/profile.php?id=61595014990321|
+Yuleima Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/yuleina.guaiquirian|
+Claudia Guaiquirian|||https://www.facebook.com/claudia.guaiquirian|https://www.instagram.com/claudiaguaiquirian/
+Danny Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/danny.guaiquirian|https://www.instagram.com/dannyguaiquirian/
+Victoria Guaiquirian|||https://www.facebook.com/victoria.guaiquirian.71|
+Tatiana Guaiquirian|Temblador, Monagas|Venezuela|https://www.facebook.com/tatiana.guaiquirian|
+Ana Maria Guaiquirian|||https://www.facebook.com/anamaria.guaiquirian|
+Airam Guaiquirian|||https://www.facebook.com/airam.guaiquirian|https://www.instagram.com/airamguaiquirian/
+Beba Guaiquirian|||https://www.facebook.com/beba.guaiquirian|
+Asmiria Guaiquirian|||https://www.facebook.com/asmiria.guaiquirian|
+Yurisela Guaiquirian|Caracas|Venezuela|https://www.facebook.com/yurisela.guaiquirian|
+Andrely Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/andrely.guaiquirian.3|
+Andrea Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/andrea.guaiquirian.9|https://www.instagram.com/andreaguaiquirian/
+Isabel Guaiquirian|Cantaura, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100004825546049|
+Carolay Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/carolay.guaiquirian|https://www.instagram.com/carolayguaiquirian/
+Marbelis Guaiquirian|Caracas|Venezuela|https://www.facebook.com/marbelis.guaiquirian.7|https://www.instagram.com/marbelisguaiquirian/
+Del Valle Guaiquirian|||https://www.facebook.com/profile.php?id=61567687233100|
+Nycol Guaiquirian|||https://www.facebook.com/profile.php?id=61584046042179|
+Julialvis Mendoza Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/julialvism|https://www.instagram.com/julialvismendoza/
+Luisa Guaiquirian|||https://www.facebook.com/profile.php?id=100004629161167|
+Yosmari Guaiquirian|||https://www.facebook.com/yosmarig|
+Yhudanny Guaiquirian|Barcelona|España|https://www.facebook.com/yhudanny.guaiquirian|
+Yuceth Alejandra Guaiquirian Herrera|Puerto la Cruz|Venezuela|https://www.facebook.com/yucethalejandra.guaiquirianherrera|
+Geraldine Guaiquirian|||https://www.facebook.com/enidlareg.g|
+Ana Karina Guaiquirian Macayo|||https://www.facebook.com/ana.karina.guaiquirian.macayo|
+Bellanida Guaiquirian|||https://www.facebook.com/bellanida.guaiquirian|https://www.instagram.com/guaiguirian/
+Darwin Guaiquirian|||https://www.facebook.com/profile.php?id=61583413289974|https://www.instagram.com/guaiquiriandarwin/
+Nilsa Guaiquirian|Punta de Piedras, Magdalena|Colombia|https://www.facebook.com/nilsa.guaiquirian|https://www.instagram.com/nilsapgd/
+Pedro Luis Guaiquirian|||https://www.facebook.com/profile.php?id=100090980973535|
+JJ Guaiquirian|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/jj.guaiquirian|
+Clemente Jose Garcia Guaiquirian|Caracas|Venezuela|https://www.facebook.com/clementejose.garciaguaiquirian|
+Manuel Junior Guaiquirian|||https://www.facebook.com/manuel.guaiquirian.14|
+Javier Jose Guaiquirian Fermandes|||https://www.facebook.com/javierjose.guaiquirianfermandes|
+Daniel Alexander Villafañe Guaiquirian|||https://www.facebook.com/daniel.a.guaiquirian|
+Thatiana Guaiquirian|||https://www.facebook.com/thatiana.guaiquirian|
+Mariano Jose Guaiquirian|||https://www.facebook.com/mariano.joseguaiquirian|
+Elis Carrion Guaiquirian|Porlamar|Venezuela|https://www.facebook.com/carribrazil.guaiki|
+Javier Guaiquirian (Javier)|||https://www.facebook.com/javier.guaiquirian.3|https://www.instagram.com/guaijavier/
+Richard Guaiquirian|Caracas|Venezuela|https://www.facebook.com/profile.php?id=61583425551955|
+Luis Carlos Guaiquirian|Miranda · Lives in Puerto la Cruz|Venezuela|https://www.facebook.com/luiscarguaiqui|
+Richartd Guaiquirian|||https://www.facebook.com/richartd.guaiquirian|
+Jose Guaiquirian|||https://www.facebook.com/profile.php?id=100073703894294|
+Jorge Andres Guaiquirian|||https://www.facebook.com/jorgeandres.guaiquirian|https://www.instagram.com/jorgeandresguaiquirian/
+Luis José Guaiquirián|||https://www.facebook.com/luisjose.guaiquirian.31|
+Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.3|
+Carmen Guaiquirian|||https://www.facebook.com/profile.php?id=61584224255302|https://www.instagram.com/carmenadanis/
+Guillermo Guaiquirian Rivero|Puerto Píritu|Venezuela|https://www.facebook.com/guillermo.guaiquirianrivero|
+Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.90|
+Veruzka Guaiquirian|||https://www.facebook.com/veruzka.guaiquirian|
+Zulimar Guaiquirian (Hermosa😍)|||https://www.facebook.com/zulimar.guaiquirian.5|
+Richard Jesus Suarez Guaiquirian|||https://www.facebook.com/richard.j.guaiquirian|
+Renny Guaiquirian|||https://www.facebook.com/profile.php?id=100080784766192|
+Pedro José Guaiquirian|||https://www.facebook.com/profile.php?id=100069432219165|
+Francisco Javier Fernandez Guaiquirian|||https://www.facebook.com/franciscojavier.fernandezguaiquirian.37|
+Renny Guaiquirian|||https://www.facebook.com/profile.php?id=100077171588291|
+Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.9|
+Luis Guaiquirian|Caracas|Venezuela|https://www.facebook.com/luis.guaiquirian.7|
+Anderson Guaiquirian|Birigui|Brasil|https://www.facebook.com/anderson.santos.1555|
+Richard Guaiquirian|||https://www.facebook.com/richard.guaiquirian.7|
+Yoleth Del Jesus Guaiquirian|||https://www.facebook.com/yoleth.guaiquirian|https://www.instagram.com/yolethguaiquirian/
+Luis Alberto Caguana Guaiquirian|||https://www.facebook.com/profile.php?id=100011947063169|
+Jhoan Guaiquirian|||https://www.facebook.com/profile.php?id=100009282605193|https://www.instagram.com/guaiquirianjhoan/
+Williangel Jose Guaiquirian|Porlamar|Venezuela|https://www.facebook.com/williangeljose.guaiquirian|
+Raúl Guaiquirian|||https://www.facebook.com/raul.guaiquirian.9|
+Gilberto Jose Martinez Guaiquirian|||https://www.facebook.com/gilbertojose.martinezguaiquirian|
+Maria Lourdes Guaiquirian|||https://www.facebook.com/marialourdes.guaiquirian|
+Rosa Guaiquirian|||https://www.facebook.com/profile.php?id=61578270028149|
+Juan Jose Guaiquirian Marin|Punta De Las Piedras, Nueva Esparta|Venezuela|https://www.facebook.com/juanjose.guaiquirianmarin.7|https://www.instagram.com/guaiquirianmarin/
+Pedro Guaiquirian|||https://www.facebook.com/profile.php?id=100082977312300|https://www.instagram.com/guaiquirianpedro/
+Jose Gregorio Guaiquirian Salazar|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/josegregorio.guaiquiriansalazar|https://www.instagram.com/joseguaiqui/
+Raul Antonio Guaiquirian|||https://www.facebook.com/raulantonio.guaiquirian.5|
+Estefania Guaiquirian|||https://www.facebook.com/estefania.guaiquirian|https://www.instagram.com/guaiquirianestefania/
+Guaiquirian Pedrique|||https://www.facebook.com/guaiquirian.pedrique|
+Javier Guaiquirian|||https://www.facebook.com/javier.guaiquirian.7|https://www.instagram.com/javierguaiquirian/
+Jhoan Antonio Guaiquirian Gil|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100008422064282|https://www.instagram.com/jhoanantonioguaiquirian/
+Alejandro Guaiquirian|||https://www.facebook.com/profile.php?id=100074037796025|
+Gerardo Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/gerardo.guaiquirian|https://www.instagram.com/gerardojose_30/
+Luis Miguel Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/luismiguel.guaiquirian|https://www.instagram.com/luismiguelg38/
+Juan Francisco Guaiquirian Espinoza|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/juanfrancisco.guaiquirianespinoza|
+TuBeba Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/tubeba.guaiquirian|
+Wisthon Guaiquirian|||https://www.facebook.com/wisthon.guaiquirian|
+Maria Guaiquirian|||https://www.facebook.com/profile.php?id=100075632351815|
+Isnaldi Guaiquirian|||https://www.facebook.com/isnaldi.guaiquirian.3|
+Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.758|
+Harvyn Jose Cedeño Guaiquirian|El Tejero, Monagas|Venezuela|https://www.facebook.com/harvynjose.cedenoguaiquirian|
+Jose Guaiquirian Guaramaco|||https://www.facebook.com/jose.guaiquirianguaramaco|
+Beatriz Carolina Guaiquirian Rodulfo|||https://www.facebook.com/profile.php?id=100004410796529|
+Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian.2025|
+Carlos Guaiquirian|||https://www.facebook.com/CARLOSGUAIQUIRIAN|
+Daniel J Coacuto Guaiquirian|||https://www.facebook.com/danielj.coacutoguaiquirian|
+Juan Pablo Aray Guaiquirian|Maturín|Venezuela|https://www.facebook.com/profile.php?id=100078786936806|
+Isabel Maria Canas Guaiquirian|||https://www.facebook.com/isabelmaria.canasguaiquirian|
+Teresa Josefina Cueche Guaiquirian|||https://www.facebook.com/teresajosefina.cuecheguaiquirian|
+Cristian Guaiquirian|Barcelona|España|https://www.facebook.com/cristianjosue.guaiquirian|https://www.instagram.com/cristianguaiquirian/
+Yaritza Guaiquirian|||https://www.facebook.com/yaritza.guaiquirian.3|https://www.instagram.com/guaiquirianyaritza/
+Susej Guaiquirian|||https://www.facebook.com/profile.php?id=100044399690953|
+Jonathan Guaiquirian|||https://www.facebook.com/jonathan.guaiquirian|https://www.instagram.com/jonathanguaiquirian/
+Karvelis Guaiquirian|||https://www.facebook.com/karvelis.guaiquirian.5|https://www.instagram.com/karvelisgo/
+Luis Sebastián Silva Guaiquirián|||https://www.facebook.com/profile.php?id=61590388533496|https://www.instagram.com/silvaguaiquirian/
+Angel JP Guaiquirian TK|||https://www.facebook.com/angel.guaiquirian.9|https://www.instagram.com/angel.guaiquirian.9/
+Leticia Guaiquirian|||https://www.facebook.com/profile.php?id=100077773150642|https://www.instagram.com/letymarguaiqui1566/
+Luisa Beatriz Carrion Guaiquirian|||https://www.facebook.com/luisabeatriz.carrionguaiquirian|
+Maria Guaiquirian|Caracas|Venezuela|https://www.facebook.com/profile.php?id=100087532402909|
+Ysnaldi Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/ysnaldi.guaiquirian.2025|
+America Guaiquirian|||https://www.facebook.com/america.guaiquirian|
+Willmen Guaiquirian|||https://www.facebook.com/profile.php?id=61579161910747|
+Alexander Ed Guaiquirian|||https://www.facebook.com/alexandr.guaiquirian|
+Jhose Guaiquirian|||https://www.facebook.com/guaiquirian|
+Anyelis Guaiquirian|||https://www.facebook.com/profile.php?id=61571731049905|
+Erianny Guaiquirian Quijada|Puerto Píritu|Venezuela|https://www.facebook.com/profile.php?id=100009225313221|
+Moises Gabriel Guaiquirian|||https://www.facebook.com/profile.php?id=61550895543061|https://www.instagram.com/mojamensi/
+Daniel Jose Guaiquirian|||https://www.facebook.com/profile.php?id=61594426915412|
+Edith Guaiquirian|||https://www.facebook.com/profile.php?id=61565998483861|https://www.instagram.com/mariajaspe7096/
+Pedro Guaiquirian|||https://www.facebook.com/profile.php?id=100083198497270|https://www.instagram.com/guaiquirianp/
+Alejandro Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61578199350461|
+Alejandro Guaiquirian|||https://www.facebook.com/profile.php?id=61582839221187|
+Luis Salazar Guaiquirian|||https://www.facebook.com/profile.php?id=61560689566665|
+Pedro Guaiquirian|Barcelona|España|https://www.facebook.com/profile.php?id=100080621643933|https://www.instagram.com/pguaiqui77/
+Martin Guaiquirian|||https://www.facebook.com/profile.php?id=61590171728921|
+Andrés Guaiquirian|||https://www.facebook.com/profile.php?id=61590423299033|
+Pedro Guaiquirian|||https://www.facebook.com/profile.php?id=61578422708036|https://www.instagram.com/pguaiquirian52/
+Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.12|
+Jose Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/rodriguez.david.914742|
+Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.9|
+José Guaiquirian|||https://www.facebook.com/jose.guaiquirian.545|
+Yeneiris Guaiquirian|||https://www.facebook.com/yeneiris.guaiquirian|
+Javier Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/javier.guaiquirian.507|https://www.instagram.com/javierjoseguaiquirian/
+Esteban Guaiquirian|||https://www.facebook.com/esteban.guaiquirian.1|
+Rosa Guaiquirian|||https://www.facebook.com/rosa.guaiquirian|
+Javier Jose Guaiquirian|||https://www.facebook.com/profile.php?id=100011625076752|
+Luis Alberto Guaiquirian|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/luisalberto.guaiquirian.3|
+Edixon Jose Lezama Guaiquirian|||https://www.facebook.com/edixonjose.lezamaguaiquirian|https://www.instagram.com/edixonjoselezama/
+Pedro Guaiquirian|||https://www.facebook.com/pedro.guaiquirian.98|
+Alexander Guaiquirian|||https://www.facebook.com/profile.php?id=100071185402225|
+Tita Marangelli Guaiquirian|||https://www.facebook.com/profile.php?id=100004435429405|
+Luis Jose Guaiquirian|||https://www.facebook.com/luisjose.guaiquirian.50|
+Luis Pacorta Guaiquirian|||https://www.facebook.com/profile.php?id=61555198271416|
+Ashlye Guaiquirian|||https://www.facebook.com/profile.php?id=100095191581262|
+Anderson Guaiquirian|||https://www.facebook.com/anderson.guaiquirian.18|
+Yorman Guaiquirian|||https://www.facebook.com/profile.php?id=61567864081880|
+Gerardo J Guaiquirian Ch|||https://www.facebook.com/gerardoj.guaiquirianch|
+Renny Guaiquirian|Barcelona|España|https://www.facebook.com/renny.guaiquirian|
+Karielis Guaiquirian|||https://www.facebook.com/profile.php?id=100084597583904|https://www.instagram.com/guaiquiriankarielis/
+Jesus Guaiquirian|||https://www.facebook.com/profile.php?id=100010412561603|
+Alexander Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/alexander.guaiquirian.16|
+Jackson Guaiquirian|||https://www.facebook.com/profile.php?id=61569667929597|
+Ronald Guaiquirian|||https://www.facebook.com/ronald.guaiquirian.3|
+Rosana Guaiquirian|||https://www.facebook.com/profile.php?id=61575540532640|https://www.instagram.com/rossyguaiquirian/
+Esther Janeth Guaiquirian Noriega|||https://www.facebook.com/estherjaneth.guaiquiriannoriega.3|
+Maigualida Guaiquirian|||https://www.facebook.com/profile.php?id=100076844395179|
+Francisco Javier Fernandez Guaiquirian|||https://www.facebook.com/franciscojavier.fernandezguaiquirian|
+Yarselli Jose Guaiquirian|||https://www.facebook.com/yarsellijose.guaiquirian|
+Cruz Alberto Guaiquirian Bermudez|||https://www.facebook.com/cruzalberto.guaiquirianbermudez|
+Lolimar Guaiquirian|||https://www.facebook.com/profile.php?id=100091405255345|
+Lenny Guaiquirian|||https://www.facebook.com/lenny.guaiquirian.946|
+Jorge Guaiquirian|||https://www.facebook.com/profile.php?id=100089623214082|
+Jorge Luis Guaiquirian Rondón|||https://www.facebook.com/jorgeluis.guaiquirianrondon.3|
+Jesus Adrian Guaiquirian Coa|||https://www.facebook.com/jesusadrian.guaiquiriancoa|
+Erik Ramos Guaiquirian|||https://www.facebook.com/erik.ramosguaiquirian|
+Roberto Guaiquirian|||https://www.facebook.com/roberto.guaiquirian1|
+Oslando Guaiquirian|||https://www.facebook.com/profile.php?id=100074596433981|
+Pedro Guaiquirian|||https://www.facebook.com/profile.php?id=100007367868021|
+Brian Alex Guaiquirian|||https://www.facebook.com/brianalex.guaiquirian|
+Carlos Guaiquirian|||https://www.facebook.com/carlos.guaiquirian.71|
+Alejandro Guaiquirian|||https://www.facebook.com/alejandro.guaiquirian.12|
+Goak Guaiquirian|||https://www.facebook.com/goak.guaiquirian.1|
+Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.9|
+Jose Ramon Guaiquirian|||https://www.facebook.com/joseramon.guaiquirian.12|https://www.instagram.com/joseramonguaiquirian/
+Harol Guaiquirian|||https://www.facebook.com/harol.guaiquirian.3|
+Tito Guaiquirian|||https://www.facebook.com/profile.php?id=100074791206199|
+Joode Guaiquirian|||https://www.facebook.com/joode.guaiquirian.9|
+Alexander Guaiquirian|||https://www.facebook.com/alexander.guaiquirian.52|
+Roberto Guaiquirian|||https://www.facebook.com/roberto.guaiquirian.3|
+Yoselly Guaiquirian|||https://www.facebook.com/profile.php?id=61591723485722|https://www.instagram.com/yosellyguaiquirian/
+Millan Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/daniela.guaiquirian.5|
+Orly Guaiquirian (Josiel)|||https://www.facebook.com/ojgmlapoka.guaiquirian|
+Omar Guaiquirian|||https://www.facebook.com/profile.php?id=100082785307937|
+Egliber Maria Guaiquirian (EGli)|||https://www.facebook.com/eglibermaria.guaiquirian.3|
+Mercedes Guaiquirian Campos|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/mercedes.guaiquiriancampos|https://www.instagram.com/mercedesguaiquiriancampos/
+Karina Guaiquirian|||https://www.facebook.com/karina.guaiquirian.3|
+Rosa Del Valle Solorzano De Chacon (Rosa Guaiquirian)|||https://www.facebook.com/rosadelvalle.solorzanoguaiquirian|
+Omar Guaiquirian|||https://www.facebook.com/profile.php?id=61588096603943|
+Anais Guaiquirian|||https://www.facebook.com/profile.php?id=61551678517784|
+Yoxibel Guaiquirian|||https://www.facebook.com/profile.php?id=100088241945989|
+Arelis Guaiquirian|||https://www.facebook.com/arelis.guaiquirian|
+Clismari Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/clismari.guaiquirian|
+Jose Guaiquirian (Oriente)|||https://www.facebook.com/profile.php?id=61565776587173|
+Valentina Millan Guaiquirian|||https://www.facebook.com/profile.php?id=61560457390559|
+Johana Guaiquirian|Maturín|Venezuela|https://www.facebook.com/Johana.guaiquirian|https://www.instagram.com/johanaguaiquirian/
+Roxanyelis Guaiquirian|||https://www.facebook.com/profile.php?id=61577747249651|
+Barbara Guaiquirian|||https://www.facebook.com/barbara.guaiquirian|https://www.instagram.com/barbaraguaiquirian/
+Oliurka Guaiquirian|Porlamar|Venezuela|https://www.facebook.com/profile.php?id=61555729815203|
+María Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100085719966881|
+Ramona Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/ramona.guaiquirian|https://www.instagram.com/ramonaguaiquirian/
+Maria Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/maria.guaiquirian.31|
+TÆïlœr Guaiquirian|Cantaura, Anzoátegui|Venezuela|https://www.facebook.com/tailor.guaiquirian.52|
+Niliannys Guaiquirian Romero|||https://www.facebook.com/profile.php?id=61580487174533|
+Normelis De Guaiquirian Narvaez|||https://www.facebook.com/normelisnarvaez|
+Reilismal Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/ashlye.chique.1|
+Keiver Kleiver Karielis Guaiquirian|Bogotá|Colombia|https://www.facebook.com/profile.php?id=100006148665041|
+Maria Josefina Guaiquirian Millan|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/mariade.garcia.927|
+Rodmelys Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/rodmelys.guaiquirian|https://www.instagram.com/rodmelysguaiquirian2893/
+Willialbys Mercedes Guaiquirian|||https://www.facebook.com/willialbysmercedes.guaiquirian|
+Candida Guaiquirian (Candy G)|Puerto la Cruz|Venezuela|https://www.facebook.com/candyguaiquirian|https://www.instagram.com/cguaiquirian/
+Isrraelys D Guaiquirian (chubee)|Puerto la Cruz|Venezuela|https://www.facebook.com/isrraelys.rondon|
+María Luisa Guaiquirián|||https://www.facebook.com/profile.php?id=61581291206709|
+Katerin Guaiquirian|||https://www.facebook.com/katy.nazareth.1|https://www.instagram.com/kateringuaiquirian/
+Victoria Isabel Guaiquirian Vásquez|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/victoriaisabel.guaiquirianvasquez.7|
+Leticia Guaiquirian|Barcelona|España|https://www.facebook.com/leticiadelpilar.guaiquirian.7|https://www.instagram.com/guaiquirianleticia/
+Luis Gustavo Guaiquirian Rebolledo|||https://www.facebook.com/profile.php?id=100074382136787|
+Maria Bonita Camacaro Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100008093687647|
+Lili Guaiquirian|||https://www.facebook.com/profile.php?id=61577411357684|
+Nina Guaiquirian|||https://www.facebook.com/profile.php?id=100009549903527|
+Omar Jose Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/omarjose.guaiquirian|
+Ninoska Guaiquirian|||https://www.facebook.com/profile.php?id=100077245248639|https://www.instagram.com/ninoskaguaiquirian/
+Yolimar Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/yolimar.guaiquirian.1|
+Nilde Guaiquirian|||https://www.facebook.com/nilde.guaiquirian.37|https://www.instagram.com/guaiquiriannilde/
+Roxanyelis Guaiquirian|||https://www.facebook.com/roxanyelis.guaiquirian|
+Maribel Guaiquirian|A Coruña|España|https://www.facebook.com/maribel.guaiquirian|https://www.instagram.com/maribel.guaiquirian/
+Yaritza Coromoto Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/yaritza.coromoto.guaiquirian|
+Elvismar Guaiquirian|Bogotá|Colombia|https://www.facebook.com/profile.php?id=100087162567526|
+Marisol Guaiquirian|||https://www.facebook.com/marisol.guaiquirian.9|
+Emilia Guaiquirian|||https://www.facebook.com/emilia.guaiquirian|https://www.instagram.com/emiliaguaiquirian/
+Mariangel Guaiquirian|||https://www.facebook.com/mariangel.guaiquirian.7|
+Edgar Enrique Rodriguez Guaiquirian|Barcelona, Apure|Venezuela|https://www.facebook.com/edgarenrique.rodriguezguaiquirian|
+Deivi Josue Guaiquirian Sanchez|||https://www.facebook.com/deivijosue.guaiquirian|https://www.instagram.com/guaiqyria/
+Johan Guaiquirian Carreño|||https://www.facebook.com/fatspeedyangels|
+Yaritza Guaiquirian|Barcelona|España|https://www.facebook.com/yaritza.guaiquirian.1|
+Petrica Guaiquirian|Caracas|Venezuela|https://www.facebook.com/petrica.guaiquirian|
+Del Valle Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100081137229491|
+Alberto Andrés Guaiquirian Mujica|||https://www.facebook.com/aaguaiquirian|
+Emilia Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100065067693588|
+Edmanuel Guaiquirian|||https://www.facebook.com/edmanuel28|https://www.instagram.com/edmanuel_guaiquirian28/
+Matias Guaiquirian|||https://www.facebook.com/profile.php?id=1642566457|
+Julio Cesar Palis Guaiquirian|Santiago|Chile|https://www.facebook.com/juliocesar.palisguaiquirian|https://www.instagram.com/juliopalisoficial/
+Zoidelys Guaiquirian|||https://www.facebook.com/profile.php?id=61554768564922|
+Lisbeth Guaiquirian|||https://www.facebook.com/lisbeth.guaiquirian|https://www.instagram.com/lisbethguaiquirian/
+Leiner Starlin Medina Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/wuilfredojose.fuentesguaiquirian|
+Angel Guaiquirian|||https://www.facebook.com/profile.php?id=100087978340635|
+José Miguel Guaiquirian Aguilera|||https://www.facebook.com/josemiguel.guaiquirianaguilera.9|
+Alejandro Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=100012069372315|
+Denis Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=61574396875260|
+Luisito Guaiquirian|Caracas|Venezuela|https://www.facebook.com/joseluis.guaiquirianguaramaco|
+Julio Guaiquirian|||https://www.facebook.com/julio.guaiquirian|https://www.instagram.com/julioguaiquirian/
+Roberto Guaiquirian Rodriguz|||https://www.facebook.com/roberto.guaiquirianrodriguz|
+Alendro Guaiquirian|||https://www.facebook.com/profile.php?id=100073005891263|
+Luis R. Guaiquirián|Porto|Portugal|https://www.facebook.com/luisguaiquirian|
+Jose Guaiquirian|||https://www.facebook.com/profile.php?id=61592113310027|
+Jose Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/jose.guaiquirian.7|
+Carlos Guaiquirian|Puerto La Cruz|Venezuela|https://www.facebook.com/carlos.guaiquirian.716|
+Luis Alberto Guaiquirian|||https://www.facebook.com/luisalberto.guaiquirian|
+Carlos Alberto Guaiquirian|||https://www.facebook.com/carlosalberto.guaiquirian|
+Jesus Guaiquirian|||https://www.facebook.com/profile.php?id=61561382393153|
+Waikintec Guaiquirian Prato|||https://www.facebook.com/luiscarlos.guaiquirianprato.3|
+Ricardo Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/ricardo.guaiquirian.2025|https://www.instagram.com/heladoshaniel/
+Diego Alejandro Guaiquirian|||https://www.facebook.com/diegoalejandro.guaiquirian|
+Maria Valentina Guaiquirian Magallanes|||https://www.facebook.com/mariavalentina.guaiquirianmagallanes|
+Elvis Guaiquirian (Endri)|Catia La Mar, Vargas|Venezuela|https://www.facebook.com/elvis.guaiquirian.7|https://www.instagram.com/guaiquirianelvis/
+Yorbert Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/yorbert.guaiquirian|
+Nelson Jose Martínez Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/nelsonjose.martinezguaiquirian.5|https://www.instagram.com/nelsonmartiezg71g/
+Jesus Guaiquirian|Lima|Perú|https://www.facebook.com/profile.php?id=100058843466325|
+Armando Guaiquirian|||https://www.facebook.com/armando.guaiquirian|
+Deivis Guaiquirian|||https://www.facebook.com/profile.php?id=61584074065779|https://www.instagram.com/deivisguaiquirian/
+Jose Miguel Guaiquirian Aguilera|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/josemiguel.guaiquirianaguilera|
+Jose Ramon Guaiquirian|||https://www.facebook.com/joseramon.guaiquirian.1|
+Jose Guaiquirian|||https://www.facebook.com/jose.guaiquirian|
+Luis Alberto Guaiquirian|||https://www.facebook.com/luis.alberto.guaiquirian.2025|
+Manuel Guaiquirian|||https://www.facebook.com/manuel.guaiquirian.7|
+Jerfeson Guaiquirian|||https://www.facebook.com/profile.php?id=61558780621279|
+Diogenes Rafael Diaz Guaiquirian|||https://www.facebook.com/diogenesrafael.diazguaiquirian|
+Manuel Guaiquirian|||https://www.facebook.com/manuel.guaiquirian.2025|
+Wiliangel Guaiquirian Guaiquirian|||https://www.facebook.com/wiliangelguaiquirian.guaiquirian|
+Jhoan Antonio Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/jhoanantonio.guaiquirian|
+Maria Guaiquirian|||https://www.facebook.com/maria.guaiquirian.5|
+Luis Guaiquirian|||https://www.facebook.com/profile.php?id=100009479181798|
+John Guaiquirian|||https://www.facebook.com/john.guaiquirian.9|https://www.instagram.com/johnguaiquirian/
+Ronald Guaiquirian|||https://www.facebook.com/ronald.guaiquirian.9|
+Richadr Guaiquirian|||https://www.facebook.com/richadr.guaiquirian|
+Emil Jose Mendoza Guaiquirian|||https://www.facebook.com/emiljose.mendozaguaiquirian|
+Raul Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/raul.guaiquirian|
+Rayner Guaiquirian|Puerto Píritu|Venezuela|https://www.facebook.com/rayner.guaiquirian|
+Antony Guaiquirian|||https://www.facebook.com/profile.php?id=100088226081817|
+Martin Guaiquirian|||https://www.facebook.com/profile.php?id=61590581483291|
+Anderson Guaiquirian|Puerto la Cruz|Venezuela|https://www.facebook.com/profile.php?id=61589611735984|
+Franklin Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/franklin.guaiquirian|
+Alberto Guaiquirian|||https://www.facebook.com/profile.php?id=61596507629066|
+Dennys GuaiQuirian|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/caliipechii.guaiiquiiriian|https://www.instagram.com/guaiquirian90/
+Luis Francisco Guaiquirian|Caracas|Venezuela|https://www.facebook.com/luisfrancisco.guaiquirian|
+Jorge Luis Guaiquirian Rondon|||https://www.facebook.com/jorgeluis.guaiquirianrondon|
+Xiomara Guaiquirian|||https://www.facebook.com/xiomara.guaiquirian.3|
+Pedro Guaiquirian|||https://www.facebook.com/pedro.guaiquirian.77|
+Pedroluis Guaiquirian|||https://www.facebook.com/pedroluis.guaiquirian|
+Samuel Guaiquirian|||https://www.facebook.com/profile.php?id=61593449896643|
+Angel Guaiquirian|||https://www.facebook.com/angel.guaiquirian.10|
+Jorge Guaiquirian|||https://www.facebook.com/jorge.guaiquirian.2025|
+Yenny Guaiquirian|||https://www.facebook.com/profile.php?id=61553995954155|
+Alexander Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/Alexguaiqui|
+Misael Dario Cico Conoto Guaiquirian|||https://www.facebook.com/misaeldariocico.conotoguaiquirian|
+Eliud Guaiquirian|||https://www.facebook.com/profile.php?id=100056968135217|
+Francisco Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/francisco.guaiquirian.7|
+Ali Guaiquirian|Caracas|Venezuela|https://www.facebook.com/ali.guaiquirian|https://www.instagram.com/aliguaiquirian/
+Beatryz Carolina Guaiquirian Rodulfo|||https://www.facebook.com/beatryzcarolina.guaiquirianrodulfo|
+José T Guaiquirian|||https://www.facebook.com/profile.php?id=100078390150986|
+Jorge Guaiquirian|||https://www.facebook.com/profile.php?id=100093522710133|
+Luis Guaiquirian|Panama City|Panamá|https://www.facebook.com/guaiquerz2|
+Daniel Eduardo Gil Guaiquirian|Lecheria, Anzoátegui|Venezuela|https://www.facebook.com/danieleduardo.gilguaiquirian|
+Raul Guaiquirian|||https://www.facebook.com/raul.guaiquirian.7|
+Luis Guaiquirian|||https://www.facebook.com/luis.guaiquirian.2025|
+Pedro Guaiquirian|||https://www.facebook.com/pedro.guaiquirian.14|
+Rafaelito Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/rafaelito.guaiquirian|
+Carlos Guaiquirian|||https://www.facebook.com/carlos.guaiquirian.9|
+Omar Guaiquirian|||https://www.facebook.com/omar.guaiquirian.7|
+Teresa Guaiquirian|||https://www.facebook.com/profile.php?id=100086030720846|
+Caryelin Guaiquirian|Barcelona|España|https://www.facebook.com/caryelin.guaiquirian|
+Luis Daniel Millan Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100008183743369|
+Jhon Guaiquirian|||https://www.facebook.com/jhon.guaiquirian|
+Richard Guaiquirian|||https://www.facebook.com/richard.guaiquirian.3|
+Miguel Mejias Guaiquirian|||https://www.facebook.com/mejiasguaiquirian|
+Franz Guaiquirian|||https://www.facebook.com/profile.php?id=100071707860143|
+Roibert Guaiquirian|||https://www.facebook.com/profile.php?id=61574558910088|
+Yacnini Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100007348545624|
+Fabiola Guaiquirian|||https://www.facebook.com/profile.php?id=100064906834609|
+Elvis Guaiquirian|||https://www.facebook.com/elvis.guaiquirian|
+Ofelia Guaiquirian|||https://www.facebook.com/ofelia.guaiquirian.3|https://www.instagram.com/guaiquirianofelia/
+Desiree Guaiquirian|||https://www.facebook.com/desiree.guaiquirian|
+Luisana Guaiquirian|||https://www.facebook.com/luisana.guaiquirian.3|
+Bellanida Guaiquirian|Barcelona, Anzoátegui|Venezuela|https://www.facebook.com/profile.php?id=100091685418138|
+Jose Alfredo Cueche Guaiquirian|||https://www.facebook.com/josealfredo.cuecheguaiquirian|
+Yosianny Guaiquirian|||https://www.facebook.com/yosianny.guaiquirian|
+Tetesita Guaiquirian|||https://www.facebook.com/tetesita.guaiquirian|
+Francisco Guaiquirian|||https://www.facebook.com/profile.php?id=61553597902338|
+Dionelys Guaiquirian|||https://www.facebook.com/dionelys.guaiquirian|
+Briceida Guaiquirian|||https://www.facebook.com/briceida.guaiquirian|https://www.instagram.com/briceidaguaguirian/
+Edgar Enrique Suarez Guaiquirian|||https://www.facebook.com/profile.php?id=100009094274184|
+Karol Guaiquirian|||https://www.facebook.com/karol.guaiquirian|
+Ángel Guaiquirian (pelotero, nacido en 2003)|Puerto La Cruz|Venezuela|https://www.milb.com/player/angel-guaiquirian-692418|
+William Guaiquirian|Napse||https://www.zoominfo.com/p/William-Guaiquirian/13644839958|
+Edgar Enrique Rodríguez Guaiquirián|Texas|Estados Unidos|https://www.govinfo.gov/app/details/USCOURTS-txnd-3_13-cr-00037|
+Alexis Guaiquirian Guaregua (fallecido en 2026)|Barcelona, Anzoátegui|Venezuela|https://puntodecorte.net/cuatro-hombres-fallecieron-en-enfrentamiento-con-el-cicpc-en-anzoategui/|
+Antonio José Álvarez Guaiquirian (fallecido en 2023)|Anzoátegui|Venezuela|https://www.elnacional.com/venezuela/hallan-cadaver-de-un-cicpc-en-anzoategui-intentaron-carbonizarlo/|
+Santiago Alexander Marcano Guaiquirian (fallecido en 2024)|Anzoátegui|Venezuela|https://eldiario.com/2024/06/12/encontraron-adolescente-muerto-rio-neveri-de-anzoategui/|
+Luis Ramón Guaiquirian Vásquez|Autor de un libro técnico (LTech Solutions)|Portugal|https://www.ltech-solutions.pt/docs/LTech_Solutions_Libro_Reparacion_Mantenimiento_PCs.pdf|
+J. Guaiquirián|Coautor de un estudio de la Fundación La Salle|Venezuela|https://www.researchgate.net/profile/Yrene_Astor/publication/261163628_Caracteristicas_oceanograficas_del_flujo_en_Boca_de_Dragon_Venezuela/links/00b495335a0611673c000000/Caracteristicas-oceanograficas-del-flujo-en-Boca-de-Dragon-Venezuela.pdf|
+Arianny AG Guaiquirian|Instagram @arianny_ag||https://www.instagram.com/arianny_ag/|
+Guillermo Guaiquirian|||https://www.instagram.com/guillermoguaiqui/|
+Guaiquirian Gabriela|||https://www.instagram.com/gguaiquirian/|
+Francis Guaiquirian Millán|||https://www.instagram.com/francisce84/|
+ORIANAGUAIQUIRIAN|||https://www.instagram.com/orianaaguaiquirian/|
+jhoan Fernando guaiquirian|||https://www.instagram.com/jhoanfernandoguaiquirian/|
+Jhoan Guaiquirian|||https://www.instagram.com/jhoanaguilera/|
+yaretzi Nazareth Guaiquirian|||https://www.instagram.com/yaretzinazareth/|
+claudelys Nazareth guaiquirian|||https://www.instagram.com/nclaudelys/|
+Ana Paola Guaiquirian|||https://www.instagram.com/lorenguaiquirian/|
+Luisa Carolina Guaiquirian|||https://www.instagram.com/lcguaiquirian/|
+Yeneiris Carolina Guaiquirian|||https://www.instagram.com/yeneirisg/|
+carolinaguaiquirian|||https://www.instagram.com/carolinaguaiquirian/|
+Luisa Carolina Guaiquirian|||https://www.instagram.com/lguaiquirian2/|
+susanaguaiquirian|||https://www.instagram.com/gsusanai/|
+Susej Del Valle Guaiquirian|||https://www.instagram.com/guaiquiriansusejdelvalle/|
+susej del valle guaiquirian|||https://www.instagram.com/susejdelvalleguaiquirian/|
+marvis anais guaiquirian|||https://www.instagram.com/marvisanais/|
+Isamar Guaiquirian|||https://www.instagram.com/isamarguaiquian/|
+ISAMAR GUAIQUIRIAN|||https://www.instagram.com/iguaiquirian/|
+Loriannys Guaiquirian|||https://www.instagram.com/loriannysguaiquirian/|
+airam <Guaiquirian|||https://www.instagram.com/guaiquirianairam/|
+Egliber Guaiquirian|||https://www.instagram.com/egliberguaiquirian/|
+Yenny del Valle Guaiquirian Ur|||https://www.instagram.com/yennydelvalleguaiquirian/|
+oriana guaquirian|||https://www.instagram.com/origuaiquirian/|
+orianny del valle guaiquirian|||https://www.instagram.com/oriannyramirez_10/|
+Daniela Guaiqurian|||https://www.instagram.com/daniela_guaiquirian/|
+adriana patricia guaiquirian|||https://www.instagram.com/adrianapatriciaguaiq/|
+Shirley Guaiquirian|||https://www.instagram.com/chichiguaiquirian/|
+Eliza Andreina Guaiquirian|||https://www.instagram.com/elizaandreinaguaiquirian/|
+rossana guaiquirian|||https://www.instagram.com/guaiquirianrossana/|
+Ricardo Alfonzo Guaiquirian|||https://www.instagram.com/ricardo_guaiquirian/|
+Maribel Guaiquirian|||https://www.instagram.com/emaribelg/|
+maribel guaiquirian|||https://www.instagram.com/maribelgua/|
+Juan Guaiquirián Smeja|||https://www.instagram.com/smejajl/|
+juan jose guaiquirian marin|||https://www.instagram.com/juanguai08jjgm/|
+Juan Guaiquirian Smeja|||https://www.instagram.com/smjmattreino/|
+eduardoguaiquirian|||https://www.instagram.com/eduardoguaiquirian3/|
+DAVID GUAIQUIRIAN MUÑOZ|||https://www.instagram.com/davidguaiquirianmunoz/|
+Jorge David Guaiquirian|||https://www.instagram.com/guaiquirianjorgedavid/|
+David Guaiquirian|||https://www.instagram.com/david_official007/|
+deivinson guaiquirian|||https://www.instagram.com/deivinsonguaiquirian/|
+Víctor Guaiquirian|||https://www.instagram.com/guaiquirianvictor/|
+Victor Daniel Guaiquirian Centeno|||https://www.instagram.com/guaiquiriancenteno/|
+José Alberto guaiquirian|||https://www.instagram.com/josealbertoguaiquirian/|
+jesus alberto Guaiquirian pere|||https://www.instagram.com/jesusalbertoguaiquirianp/|
+Alberto Guaiquirian Mujica|||https://www.instagram.com/aaguaiquirian/|
+arnaldoguaiquirian|||https://www.instagram.com/arnaldoguaiquirian/|
+Arnaldoguaiquirian|||https://www.instagram.com/arnaldoguaiquirian5/|
+Jorge Arturo López Guaiquirian|||https://www.instagram.com/jorgearturolopezguaiquirian/|
+Angel JP Guaiquirian TK|||https://www.instagram.com/angeljpguaiquirian/|
+teresa cueche guaiquirian|||https://www.instagram.com/teresacuecheg/|
+teresaguaiquirian|||https://www.instagram.com/teresaguaiquirian34/|
+Valeria Guaiquirian|||https://www.instagram.com/vale94895/|
+Valeria Guaiquirian|||https://www.instagram.com/valeria140778/|
+mary guaiquirian|||https://www.instagram.com/guaiquirianmary/|
+vilma guaiquirian|||https://www.instagram.com/vilmaguaiquirian/|
+Fabiola Moreno Guaiquirian|||https://www.instagram.com/fabiolamoreno23/|
+andrelyguaiquirian|||https://www.instagram.com/andrely_g/|
+Dinora Borges Guaiquirian|||https://www.instagram.com/dilangiova/|
+Dinora j.guaiquirian|||https://www.instagram.com/dinoraj.guaiquirian/|
+Gabby Guaiquirian|||https://www.instagram.com/gabyguaiquirian/|
+karina gomez guaiquirian|||https://www.instagram.com/karinagomezguaiquirian/|
+erianyelly guaiquirian|||https://www.instagram.com/erianyelly2023/|
+erianyelly guaiquirian|||https://www.instagram.com/erianyelly2023jr/|
+mercedes guaiquirian campos|||https://www.instagram.com/merceguaiquirian/|
+Johanna Guaiquirian|||https://www.instagram.com/johannaguaiquirian/|
+johanna guaiquirian|||https://www.instagram.com/johannaguaiquirianmisel/|
+yenifer guaiquirian|||https://www.instagram.com/yguaiquirian/|
+yenifer guaiquirian|||https://www.instagram.com/guaiquirianyenifer/|
+yenifer guaiquirian|||https://www.instagram.com/guaiquiriany/|
+yeniferguaiquirian|||https://www.instagram.com/yeniferguaiquirian8/|
+Ramón emilio guaiquirian|||https://www.instagram.com/guaiquirianramonemilio/|
+Ramón Emilio Guaiquirian|||https://www.instagram.com/ramonemilioguaiquirian/|
+Nancy Guaiquirian|||https://www.instagram.com/nancyguaiquirian/|
+Nancy Guaiquirian|||https://www.instagram.com/nguaiquirian/|
+Nancy Guaiquirian|||https://www.instagram.com/guaiquiriann/|
+Nancy Guaiquirian|||https://www.instagram.com/guaiquiriannancy/|
+Elvis Rafael guaiquirian perez|||https://www.instagram.com/elvisrafaelguaiquirian/|
+Marlenis Guaiquirian|||https://www.instagram.com/marlenisguaiquirian/|
+Raul Jose Guaiquirian|||https://www.instagram.com/rauljoseguaiquirian/|
+franciscoguaiquirian|||https://www.instagram.com/francisco98690/|
+richar jose guaiquirian medina|||https://www.instagram.com/richardguaiquirian687/|
+omira guaiquirian|||https://www.instagram.com/omygb07/|
+Julio Cesar Guaiquirian|||https://www.instagram.com/juliocesarguaiquirian/|
+Adrian Guaiquirian|||https://www.instagram.com/guaiquirianadrian/|
+Adrián Guaiquirian|||https://www.instagram.com/adri.gqr/|
+Jesus Gregorio Guaiquirian|||https://www.instagram.com/jesusgregorioguaiquirian/|
+Jose Fernando Guaiquirian|||https://www.instagram.com/josefernandoguaiquirian/|
+Jenny Guaiquirian Millan|||https://www.instagram.com/virginiagm2692/|
+Beatriz Guaiquirian|||https://www.instagram.com/beatrizguaiquirian2/|
+Luz Marina Guaiquirian|||https://www.instagram.com/luzmarinag04/|
+Luz Marina Guaiquirian Carmona|||https://www.instagram.com/luzguaiquirianc/|
+Edgar Cotua Guaiquirian|||https://www.instagram.com/cotua_edgar/|
+Karen Alexandra Rodríguez guaiquirian|||https://www.instagram.com/karenalexandrarodriguezg/|
+gladys Josefina Guaiquirian|||https://www.instagram.com/gladys_guaiquirian/|
+Gladys Josefina Guaiquirian|||https://www.instagram.com/gladysaibelgg/|
+José Tomás Guaiquirian López|||https://www.instagram.com/josetomasguaiquirian/|
+Tomas Jose Guaiquirian Carmona|||https://www.instagram.com/tguaiquirian/|
+Tomás José Guaiquirián Hdez.|||https://www.instagram.com/tomasjguaiquirianhdez/|
+ROSA ELENA GUARACO GUAIQUIRIAN|||https://www.instagram.com/guaraco_1/|
+zoila Rosa guaiquirian CI|||https://www.instagram.com/zoilarosaguaiquirian/|
+Rosa García Guaiquirian|||https://www.instagram.com/rosagarciaguaiquirian/|
+Nilde Guaiquirian|||https://www.instagram.com/nilde.guaiquirian.35/|
+Leonardo guaiquirian|||https://www.instagram.com/loemardo340981/|
+candida guaiquirian|||https://www.instagram.com/guaiquiriancandida/|
+candida guaquirian|||https://www.instagram.com/candidaguaiquirian1/|
+Jorgelys Guaiquirian|||https://www.instagram.com/jorgelys_g10/|
+Jorgelys Guaiquirian|||https://www.instagram.com/jorgelys_delvalle/|
+jorgelys guaiquirian|||https://www.instagram.com/laguaiquiriana/|
+MilagroGuaiquirian|||https://www.instagram.com/milagroguaiquirian/|
+Luis Guaiquirian “Guaiqui”|||https://www.instagram.com/lguaiquirian_/|
+Luis Anibal Guaiquirian|||https://www.instagram.com/anibal_pinto987/|
+Celenia Del Valle Guaiquirian|||https://www.instagram.com/celeniadelvalleguaiquirian/|
+Yuraima Del Valle Guaiquirian|||https://www.instagram.com/yuraimadelvalleguaiquirian/|
+ruben guaiquirian casanova|||https://www.instagram.com/rubenguaiquirian/|
+Azael Ruben Rivas Guaiquirian|||https://www.instagram.com/azaelrivas.25/|
+Rod Guaiquirian Growth Marketer|||https://www.instagram.com/rodmarketer/|
+Rodolfo Jose Arias Guaiquirian|||https://www.instagram.com/rodolforjag/|
+Rodmy Guaiquirian|||https://www.instagram.com/guaiquirianrodmy/|
+jose ramon guaiquirian carmona|||https://www.instagram.com/josergc50/|
+sebastian guaiquirian|||https://www.instagram.com/sebastianguaiqui/|
+jesus Antonio guaiquirian cova|||https://www.instagram.com/jesusldm3/|
+Jorge Antonio Guaiquirian Ron|||https://www.instagram.com/jorgeantonioguaiquirian/|
+ANTONIO José Guaiquirian|||https://www.instagram.com/antoniojoseguaiquirian/|
+Julialvis Mendoza Guaiquirian|||https://www.instagram.com/mendozaguaiquirian/|
+Hector Guaiquirian#28⚾❤️|||https://www.instagram.com/hguaiquirian28/|
+Hector Cipriano Guaiquirian Escobar|||https://www.instagram.com/hectorguai/|
+Jennifer Mejias Guaiquirian|||https://www.instagram.com/jennifermejias/|
+Jennifer guaiquirian|||https://www.instagram.com/jenniferguaiquirian/|
+dannyguaiquirian|||https://www.instagram.com/danny15.j.guaquirian/|
+Anyelina Guaiquirian Hernández|||https://www.instagram.com/dannyismael26/|
+Zoila guaiquirian de Guzmán|||https://www.instagram.com/zoilaguaiquiriande/|
+javier guaiquirian|||https://www.instagram.com/guaiquirianjavier/|
+Yelitza Guaiquirian|||https://www.instagram.com/yeliguai/|
+Yelitza Guaiquirian|||https://www.instagram.com/yelitza_cgh/|
+Yelitza Paruta Guaiquirian|||https://www.instagram.com/yelitzaparutaguaiquirian/|
+Pabla Guaiquirian|||https://www.instagram.com/guaiquirianpabla/|
+Andrea Guaiquirian|||https://www.instagram.com/andrea6440/|
+Marbelis Guaiquirian|||https://www.instagram.com/guaiquirianmarbelis/|
+Clemente Garcia Guaiquirian|||https://www.instagram.com/garciaguaiquirian/|
+Mariano Guaiquirian|||https://www.instagram.com/marianoguaiquirian/|
+Estefanía Guaiquirian|||https://www.instagram.com/fannylavenezolana_01/|
+Cristian Guaiquirian|||https://www.instagram.com/cristianguaiquirian7/|
+Cristian Guaiquirian|||https://www.instagram.com/cristianguaiquirian1/|
+Jonathan Guaiquirian|||https://www.instagram.com/jonathan.mtbmx/|
+jonathan guaiquirian 🇻🇪|||https://www.instagram.com/gbmx_photographer/|
+karvelis guaiquirian|||https://www.instagram.com/karvelisguaiquirian/|
+David Moisés Guaiquirian barreto|||https://www.instagram.com/davidm_guaiki/|
+arianna j guaiquirian martinez|||https://www.instagram.com/martinezguaiquirian/|
+Jorge Andrés guaiquirian|||https://www.instagram.com/jorgeandresguaiqui/|
+Jorge Andres Guaiquirian|||https://www.instagram.com/guaiquirianjorgeandres/|
+Jorge Andres Guaiquirian|||https://www.instagram.com/jorgeandres.guaiquirian/|
+Jesús Esteban Guaiquirian|||https://www.instagram.com/jesteban95/|
+rosana guaiquirian|||https://www.instagram.com/rosanaguaiquirian/|
+Rosana Guaiquirian|||https://www.instagram.com/guaiquirianrosana/|
+lolimarguaiquirian|||https://www.instagram.com/lolimardvguaiquirian1972/|
+johana guaiquirian|||https://www.instagram.com/johalnm/|
+Nina del Carmen Guaiquirian|||https://www.instagram.com/ninaguaiquirian/|
+Julio Guaiquirian|||https://www.instagram.com/guaiquirianjulio/|
+Lisbeth Guaiquirian|||https://www.instagram.com/lisbethjgm/|
+Denisse P. Ruiz Guaiquirian|||https://www.instagram.com/denissep.ruizguaiquir/|
+Carmen Guaiquirian|||https://www.instagram.com/carmenadenis06/|
+Diego A Guaiquirian H|||https://www.instagram.com/dailonbaby/|
+John Guaiquirian|||https://www.instagram.com/john.guaiquirian.12/|
+john guaiquirian|||https://www.instagram.com/guaiquirianjohn/|
+Dennys GuaiQuirian|||https://www.instagram.com/dennysguaiquirian/|
+Ofelia Guaiquirian|||https://www.instagram.com/ofeliaguaiquirian/|`;
+const PEOPLE = RAW.split("\n").map(l => { const [n, p, c, u, g] = l.split("|"); return { n, p: p || "", c: c || "", u: /^https:\/\//.test(u || "") ? u : "", g: /^https:\/\/www\.instagram\.com\//.test(g || "") ? g : "" }; });
 window.__PEOPLE = PEOPLE;
 { const by = new Map(); let known = 0;
   PEOPLE.forEach(x => { if (!x.c) return; known++; const k = x.p ? (x.c === 'Venezuela' ? x.p : x.p + ' (' + x.c + ')') : x.c; const o = by.get(k) || { n:k, v:0, hot:x.c === 'Venezuela' }; o.v++; by.set(k, o); });
@@ -1247,10 +1415,10 @@ function draw(){
   const t = norm(q.value.trim()), c = sel.value;
   const rows = PEOPLE.filter(x => (!c || x.c === c) && (!t || norm(x.n + " " + x.p + " " + x.c).includes(t)));
   count.textContent = rows.length + " de " + PEOPLE.length + " personas";
-  list.innerHTML = rows.map(x => '<div class="row">' + (x.u ? '<a class="who" href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.n) + '</a><small class="src">' + (x.u.includes("facebook.com") ? "Facebook" : x.u.includes("instagram.com") ? "Instagram" : "Fuente") + ' ↗</small>' : '<b>' + esc(x.n) + '</b>') + (x.p || x.c ? '<span>' + esc([x.p, x.c].filter(Boolean).join(" · ")) + '</span>' : '') + '</div>').join("");
+  list.innerHTML = rows.map(x => '<div class="row">' + (x.u ? '<a class="who" href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.n) + '</a><small class="src">' + (x.u.includes("facebook.com") ? "Facebook" : x.u.includes("instagram.com") ? "Instagram" : "Fuente") + ' ↗</small>' : '<b>' + esc(x.n) + '</b>') + (x.g ? '<a class="ig" href="' + esc(x.g) + '" target="_blank" rel="noopener">Instagram ↗</a>' : '') + (x.p || x.c ? '<span>' + esc([x.p, x.c].filter(Boolean).join(" · ")) + '</span>' : '') + '</div>').join("");
 }
 q.addEventListener("input", draw); sel.addEventListener("change", draw); draw();
-addEventListener("claude:export", e => e.detail.setRows("#list", PEOPLE.map(x => ({ Nombre: x.n, Lugar: x.p, País: x.c, Enlace: x.u }))));
+addEventListener("claude:export", e => e.detail.setRows("#list", PEOPLE.map(x => ({ Nombre: x.n, Lugar: x.p, País: x.c, Enlace: x.u, Instagram: x.g }))));
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -1521,6 +1689,7 @@ function bpick(d){
   bsel = d; BN.classed("on", x => x === d);
   $("bcard").hidden = false; $("bnm").textContent = d.n; $("bpl").textContent = [d.p, d.c].filter(Boolean).join(" · ") || "Sin lugar público";
   const a = $("blink"); if (d.u) { a.hidden = false; a.href = d.u; a.textContent = (d.u.includes("facebook.com") ? "Ver en Facebook" : d.u.includes("instagram.com") ? "Ver en Instagram" : "Ver dónde lo encontré") + " ↗"; } else a.hidden = true;
+  const gl = $("bigl"); if (d.g) { gl.hidden = false; gl.href = d.g; gl.textContent = "Ver en Instagram ↗"; } else gl.hidden = true;
   $("badd").hidden = !(CODE && live);
   const lg = (CONTACTS.get(d.u) || {}).log || [];
   $("bct").textContent = lg.length ? lg.map(x => "✓ " + x.tipo + " por " + x.red + " el " + new Date(x.fecha + "T12:00").toLocaleDateString("es", { day:"numeric", month:"short", year:"numeric" }) + (x.user ? " (@" + x.user + ")" : "")).join("
