@@ -81,6 +81,8 @@ header p{max-width:68ch;color:#cbd5e1;margin:12px 0 0}
 #bcard{position:absolute;left:12px;bottom:12px;width:min(320px,calc(100% - 24px));background:#fff;color:#14212a;border-radius:14px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.35);display:grid;gap:6px}
 #bcard[hidden]{display:none}#bcard b{font:700 19px/1.15 Outfit,sans-serif;padding-right:36px}#bcard span{color:#4d5f68;font-size:14px}
 #bcard a{color:#111827;font-weight:600}#bclose{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:#4d5f68}
+#bct{margin:0;font-size:14px;white-space:pre-line;color:#15803d;font-weight:600}
+.bn.ct circle{stroke:#22c55e;stroke-width:4}.bn.ct text{fill:#86efac}
 #bmsg{margin:0;font-size:14px;color:#111827;min-height:1.2em}
 @media(prefers-reduced-motion:reduce){.per image,.per .bg{transition:none}}
 section{padding:40px 0;border-bottom:1px solid var(--line)}
@@ -159,7 +161,7 @@ a{color:inherit}
 <div class="stage bstage">
 <svg id="ball" aria-label="Pelota de nombres Guaiquirian por conectar"></svg>
 <div class="zoom"><button id="bzin" aria-label="Acercar">+</button><button id="bzout" aria-label="Alejar">−</button><button id="bzall" aria-label="Ver toda la pelota">⤢</button></div>
-<aside id="bcard" hidden><button id="bclose" aria-label="Cerrar">×</button><b id="bnm"></b><span id="bpl"></span><a id="blink" target="_blank" rel="noopener"></a><button class="pbtn main" id="badd" hidden>Es familia: pasar al árbol</button><p id="bmsg" role="status"></p></aside>
+<aside id="bcard" hidden><button id="bclose" aria-label="Cerrar">×</button><b id="bnm"></b><span id="bpl"></span><a id="blink" target="_blank" rel="noopener"></a><p id="bct"></p><button class="pbtn main" id="badd" hidden>Es familia: pasar al árbol</button><p id="bmsg" role="status"></p></aside>
 </div>
 </div></div>
 
@@ -1487,11 +1489,11 @@ const cnt = {}; BP.forEach(x => cnt[x.c] = (cnt[x.c] || 0) + 1);
 BP.sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || (cnt[b.c] || 0) - (cnt[a.c] || 0) || a.n.localeCompare(b.n));
 const GA = Math.PI * (3 - Math.sqrt(5)), SP = 46;
 BP.forEach((x, k) => { const r = SP * Math.sqrt(k + .5), t = k * GA; x.x = r * Math.cos(t); x.y = r * Math.sin(t); });
-$("bleg").innerHTML = Object.keys(COL).filter(c => cnt[c]).map(c => '<span><i style="background:' + COL[c] + '"></i>' + c + '</span>').join("") + '<span><i style="background:#b0c4c8"></i>Otros países</span><span><i style="background:#6d8f96"></i>Sin lugar</span>';
+$("bleg").innerHTML = Object.keys(COL).filter(c => cnt[c]).map(c => '<span><i style="background:' + COL[c] + '"></i>' + c + '</span>').join("") + '<span><i style="background:#b0c4c8"></i>Otros países</span><span><i style="background:#6d8f96"></i>Sin lugar</span><span><i style="background:transparent;box-shadow:0 0 0 3px #22c55e inset"></i>Ya contactado</span>';
 const bsvg = d3.select("#ball"), blay = bsvg.append("g");
 const bzoom = d3.zoom().scaleExtent([.12, 4]).on("zoom", e => blay.attr("transform", e.transform));
 bsvg.call(bzoom).on("dblclick.zoom", null);
-let bsel = null;
+let bsel = null, CONTACTS = new Map();
 const BN = blay.selectAll("g.bn").data(BP).join("g").attr("class", "bn").attr("transform", d => "translate(" + d.x + "," + d.y + ")")
   .attr("tabindex", 0).attr("role", "button").attr("aria-label", d => d.n)
   .on("click", (e, d) => { e.stopPropagation(); bpick(d); }).on("keydown", (e, d) => { if (e.key === "Enter") bpick(d); });
@@ -1506,7 +1508,9 @@ function ballMark(){
   const names = new Set(all().map(p => nrm(p.n))), fbs = new Set(all().map(p => p.fb).filter(Boolean));
   let n = 0;
   BN.style("display", d => { const hide = names.has(nrm(d.n)) || (d.u && fbs.has(d.u)); if (!hide) n++; return hide ? "none" : null; });
-  $("bcount").textContent = n + " personas";
+  const ct = BP.filter(d => d.u && CONTACTS.has(d.u)).length;
+  BN.classed("ct", d => !!(d.u && CONTACTS.has(d.u)));
+  $("bcount").textContent = n + " personas" + (ct ? " · " + ct + " ya contactadas" : "");
 }
 function bfit(ms){
   const box = $("ball").getBoundingClientRect(), R = SP * Math.sqrt(BP.length) + 60, k = Math.min(box.width, box.height) / (2 * R);
@@ -1517,7 +1521,10 @@ function bpick(d){
   bsel = d; BN.classed("on", x => x === d);
   $("bcard").hidden = false; $("bnm").textContent = d.n; $("bpl").textContent = [d.p, d.c].filter(Boolean).join(" · ") || "Sin lugar público";
   const a = $("blink"); if (d.u) { a.hidden = false; a.href = d.u; a.textContent = (d.u.includes("facebook.com") ? "Ver en Facebook" : d.u.includes("instagram.com") ? "Ver en Instagram" : "Ver dónde lo encontré") + " ↗"; } else a.hidden = true;
-  $("badd").hidden = !(CODE && live); $("bmsg").textContent = "";
+  $("badd").hidden = !(CODE && live);
+  const lg = (CONTACTS.get(d.u) || {}).log || [];
+  $("bct").textContent = lg.length ? lg.map(x => "✓ " + x.tipo + " por " + x.red + " el " + new Date(x.fecha + "T12:00").toLocaleDateString("es", { day:"numeric", month:"short", year:"numeric" }) + (x.user ? " (@" + x.user + ")" : "")).join("
+") : "Todavía no la contactamos."; $("bmsg").textContent = "";
   bgo(d, Math.max(1.4, d3.zoomTransform($("ball")).k));
 }
 $("bclose").onclick = () => { bsel = null; BN.classed("on", false); $("bcard").hidden = true; };
@@ -1562,6 +1569,7 @@ async function load(){
     if (!photosLoaded || rows.some(r => r.data.photo && r.data.photo.startsWith("db:") && !PHOTOS.has(r.data.photo.slice(3)))) {
       (await api("arbol_photos?select=id,data")).forEach(r => PHOTOS.set(r.id, r.data)); photosLoaded = true;
     }
+    try { CONTACTS = new Map((await api("arbol_contacts?select=k,data")).map(r => [r.k, r.data])); } catch (e) {}
     if (!rows.length) { $("live").textContent = "El árbol compartido está vacío."; return; }
     P = new Map(rows.map(r => [r.id, { id:r.id, ...r.data }]));
     live = true; liveText();
