@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if(/[?&]solo=pelota/.test(location.search))document.documentElement.classList.add("pelota");if(/[?&]solo=(arbol|pelota)/.test(location.search)){document.documentElement.classList.add("embed");document.write('<base target="_blank">');}</script>
-<style>.embed body{background:#111827}.embed header,.embed section,.embed footer,.embed .tray,.embed .treeband .note,.embed:not(.pelota) .bh,.embed:not(.pelota) .btools,.embed:not(.pelota) .bstage,.pelota .tbar,.pelota .stage:not(.bstage),.pelota .bh,.embed #bct,.embed #badd,.embed #b_code,.embed #b_new{display:none!important}.embed .treeband{padding:0 0 4px}.embed .treeband .wrap{padding:0;max-width:none}.embed #fam{height:calc(100vh - 56px)}.pelota .btools{margin:0 0 8px}.pelota #ball{height:calc(100vh - 70px)}</style>
+<style>.embed body{background:#111827}.embed header,.embed section,.embed footer,.embed .tray,.embed .treeband .note,.embed:not(.pelota) .bh,.embed:not(.pelota) .btools,.embed:not(.pelota) .bstage,.pelota .tbar,.pelota .stage:not(.bstage),.pelota .bh,.embed #bct,.embed #badd,.embed .ctleg,.embed #b_code,.embed #b_new{display:none!important}.embed .treeband{padding:0 0 4px}.embed .treeband .wrap{padding:0;max-width:none}.embed #fam{height:calc(100vh - 56px)}.pelota .btools{margin:0 0 8px}.pelota #ball{height:calc(100vh - 70px)}</style>
 <title>Árbol Guaiquirian</title>
 <meta name="claude:search" content="Árbol genealógico en construcción de una familia de apellido poco común, con un árbol familiar interactivo con fotos, zoom y edición compartida, un mapa en barras de dónde vive hoy la gente con ese apellido, una línea de noticias y documentos con el apellido, y un directorio buscable de las personas encontradas en internet. Parecido a una investigación de un solo apellido (one-name study) o a un tablero de genealogía.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,7 +171,7 @@ a{color:inherit}
 <p class="note" style="color:#cbd5e1">Toca a una persona para resaltar su línea. Para editar, entra con el código de la familia. Arrastra para moverte, pellizca o usa la rueda para acercar. El botón bajo cada familia oculta o muestra a sus hijos.</p>
 <h2 class="bh">Guaiquirian por conectar <small id="bcount"></small></h2>
 <p class="note" style="color:#cbd5e1;margin:0 0 10px">Personas con el apellido que todavía no están en el árbol. Toca un nombre para ver dónde lo encontré.</p>
-<div class="btools"><input id="bq" type="search" placeholder="Buscar en la pelota" aria-label="Buscar un nombre en la pelota"><span class="bleg" id="bleg"></span></div>
+<div class="btools"><input id="bq" type="search" placeholder="Busca un nombre" aria-label="Buscar un nombre en la pelota"><span class="bleg" id="bleg"></span></div>
 <div class="stage bstage">
 <svg id="ball" aria-label="Pelota de nombres Guaiquirian por conectar"></svg>
 <div class="zoom"><button id="bzin" aria-label="Acercar">+</button><button id="bzout" aria-label="Alejar">−</button><button id="bzall" aria-label="Ver toda la pelota">⤢</button></div>
@@ -1664,7 +1664,7 @@ const cnt = {}; BP.forEach(x => cnt[x.c] = (cnt[x.c] || 0) + 1);
 BP.sort((a, b) => (b.c ? 1 : 0) - (a.c ? 1 : 0) || (cnt[b.c] || 0) - (cnt[a.c] || 0) || a.n.localeCompare(b.n));
 const GA = Math.PI * (3 - Math.sqrt(5)), SP = 46;
 BP.forEach((x, k) => { const r = SP * Math.sqrt(k + .5), t = k * GA; x.x = r * Math.cos(t); x.y = r * Math.sin(t); });
-$("bleg").innerHTML = Object.keys(COL).filter(c => cnt[c]).map(c => '<span><i style="background:' + COL[c] + '"></i>' + c + '</span>').join("") + '<span><i style="background:#b0c4c8"></i>Otros países</span><span><i style="background:#6d8f96"></i>Sin lugar</span><span><i style="background:transparent;box-shadow:0 0 0 3px #22c55e inset"></i>Ya contactado</span>';
+$("bleg").innerHTML = Object.keys(COL).filter(c => cnt[c]).map(c => '<span><i style="background:' + COL[c] + '"></i>' + c + '</span>').join("") + '<span><i style="background:#b0c4c8"></i>Otros países</span><span><i style="background:#6d8f96"></i>Sin lugar</span><span class="ctleg"><i style="background:transparent;box-shadow:0 0 0 3px #22c55e inset"></i>Ya contactado</span>';
 const bsvg = d3.select("#ball"), blay = bsvg.append("g");
 const bzoom = d3.zoom().scaleExtent([.12, 4]).on("zoom", e => blay.attr("transform", e.transform));
 bsvg.call(bzoom).on("dblclick.zoom", null);
