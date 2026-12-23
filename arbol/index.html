@@ -38,7 +38,7 @@ header p{max-width:68ch;color:#cbd5e1;margin:12px 0 0}
 .per .ring{fill:none;stroke:#fff;stroke-width:3}
 .per.pend .ring{stroke:#94a3b8;stroke-dasharray:5 5;stroke-width:2.5}
 .per.hyp .ring{stroke:#f29a5c;stroke-dasharray:5 5}
-.per.me .ring{stroke:#f59e0b;stroke-width:5}
+.per.me .ring{}
 .per.sel .ring{stroke:#fde68a;stroke-width:5}
 .per.rip image{filter:grayscale(1)}
 .per.rip .ring{stroke:#a8a29e}
@@ -142,7 +142,7 @@ a{color:inherit}
 <div class="tbar"><span id="live">Cargando el árbol…</span><button id="b_code">Editar (familia)</button><button id="b_new" hidden>+ Agregar persona por ubicar</button></div>
 <div class="stage">
 <svg id="fam" aria-label="Árbol familiar Guaiquirian"></svg>
-<div class="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zme" aria-label="Centrar en Luis">◎</button><button id="zall" aria-label="Ver todo el árbol">⤢</button></div>
+<div class="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zme" aria-label="Centrar">◎</button><button id="zall" aria-label="Ver todo el árbol">⤢</button></div>
 <aside id="pan" hidden>
 <button id="pclose" aria-label="Cerrar">×</button>
 <div id="pph"></div><h3 id="pnm"></h3><p id="prl"></p><p id="pnote"></p><a id="pig" hidden></a><a id="pfb" hidden target="_blank" rel="noopener"></a>
@@ -153,6 +153,7 @@ a{color:inherit}
 <label style="flex:1">Estado<select id="f_k"><option value="ok">Confirmado</option><option value="pend">Por confirmar</option><option value="hyp">Hipótesis</option></select></label>
 <label style="flex:1">Sexo<select id="f_g"><option value="">Sin dato</option><option value="m">Hombre</option><option value="f">Mujer</option></select></label>
 </div>
+<label>País donde vive<input id="f_c" autocomplete="off" placeholder="Venezuela, Canadá…"></label>
 <label class="chk"><input id="f_rip" type="checkbox"> Ya falleció</label>
 <label>Instagram<input id="f_ig" autocomplete="off" placeholder="usuario sin @"></label>
 <label>¿Dónde va en el árbol?<select id="f_place"></select></label>
@@ -167,7 +168,7 @@ a{color:inherit}
 <div class="tray" id="tray"></div>
 <p class="note" style="color:#cbd5e1">Toca a una persona para ver quién es y editarla. Arrastra para moverte, pellizca o usa la rueda para acercar. El botón bajo cada familia oculta o muestra a sus hijos.</p>
 <h2 class="bh">Guaiquirian por conectar <small id="bcount"></small></h2>
-<p class="note" style="color:#cbd5e1;margin:0 0 10px">Todas las personas con el apellido que encontré y que todavía no están en el árbol. Dime quién es quién y las voy conectando. Toca un nombre para ver dónde lo encontré.</p>
+<p class="note" style="color:#cbd5e1;margin:0 0 10px">Personas con el apellido que todavía no están en el árbol. Toca un nombre para ver dónde lo encontré.</p>
 <div class="btools"><input id="bq" type="search" placeholder="Buscar en la pelota" aria-label="Buscar un nombre en la pelota"><span class="bleg" id="bleg"></span></div>
 <div class="stage bstage">
 <svg id="ball" aria-label="Pelota de nombres Guaiquirian por conectar"></svg>
@@ -209,14 +210,6 @@ a{color:inherit}
 </ol>
 </div></section>
 
-<section><div class="wrap">
-<h2>Qué falta</h2>
-<ol>
-<li>Nombres de tus padres, abuelos y bisabuelos, y de dónde eran. Con eso se llena el árbol de arriba.</li>
-<li>Instagram y TikTok: en este Chrome no hay sesión iniciada en Instagram, así que esa búsqueda queda pendiente.</li>
-<li>FamilySearch: buscar el apellido en bautizos y matrimonios de Anzoátegui y Nueva Esparta.</li>
-</ol>
-</div></section>
 
 <script>
 {
@@ -1486,6 +1479,8 @@ const sx = (g, m, f) => g === "f" ? f : g === "m" ? m : m + "/a";
 
 /* how each person is related to Luis */
 function chain(p){ const c = []; let x = p; while (x && c.length < 12) { c.push(x.id); x = P.get(x.parent); } return c; }
+/* neutral label: country, or what is still unknown */
+function where(p){ if (p.c) return p.c; if (p.loose) return "dónde va: por ubicar"; return p.k === "hyp" ? "hipótesis" : p.k === "pend" ? "por confirmar" : ""; }
 function relation(p){
   if (!p) return "";
   const me = all().find(x => x.me); if (!me) return "";
@@ -1580,7 +1575,7 @@ function person(g, p, x, lineage){
   const t = pg.append("text").attr("class", "nm").attr("y", R + 18);
   t.append("tspan").attr("x", 0).text(l1.join(" "));
   if (l2.length) t.append("tspan").attr("x", 0).attr("dy", 16).text(l2.join(" ").slice(0, 22));
-  pg.append("text").attr("class", "rl").attr("y", R + (l2.length ? 50 : 34)).text(relation(p));
+  pg.append("text").attr("class", "rl").attr("y", R + (l2.length ? 50 : 34)).text(where(p));
 }
 function loose(){
   const L = all().filter(p => p.loose);
@@ -1623,14 +1618,14 @@ function panel(){
   const p = sel, pan = $("pan"); pan.hidden = false;
   $("pph").replaceChildren(); const u = photoUrl(p);
   if (u) { const im = document.createElement("img"); im.src = u; im.alt = p.n; $("pph").appendChild(im); }
-  $("pnm").textContent = p.n; $("prl").textContent = relation(p) + (p.rip ? (relation(p) ? " · " : "") + "† Ya falleció" : "");
+  $("pnm").textContent = p.n; $("prl").textContent = [p.c ? "Vive en " + p.c : "", p.rip ? "† Ya falleció" : ""].filter(Boolean).join(" · ");
   $("pnote").textContent = p.s || "";
   const a = $("pig"); if (p.ig && /^[A-Za-z0-9._]+$/.test(p.ig)) { a.hidden = false; a.href = "https://www.instagram.com/" + p.ig + "/"; a.textContent = "@" + p.ig + " en Instagram"; } else a.hidden = true;
   const fbl = $("pfb"); if (p.fb && /^https:\/\/www\.facebook\.com\//.test(p.fb)) { fbl.hidden = false; fbl.href = p.fb; fbl.textContent = "Ver en Facebook ↗"; } else fbl.hidden = true;
   const canEdit = !!CODE && live;
   $("pform").hidden = !canEdit; $("pro").hidden = canEdit;
   if (canEdit) {
-    $("f_n").value = p.n; $("f_s").value = p.s || ""; $("f_k").value = p.k || "pend"; $("f_g").value = p.g || ""; $("f_ig").value = p.ig || ""; $("f_rip").checked = !!p.rip;
+    $("f_n").value = p.n; $("f_s").value = p.s || ""; $("f_k").value = p.k || "pend"; $("f_g").value = p.g || ""; $("f_ig").value = p.ig || ""; $("f_rip").checked = !!p.rip; $("f_c").value = p.c || "";
     $("f_photo").parentElement.hidden = false;
     $("b_sp").hidden = true;
     $("b_sib").hidden = !p.parent;
@@ -1654,7 +1649,7 @@ async function save(id, data){
 const clean = o => Object.fromEntries(Object.entries(o).filter(([k, v]) => v !== undefined && v !== "" && v !== false && k !== "id"));
 $("pform").addEventListener("submit", async e => {
   e.preventDefault(); if (!sel) return;
-  const d = { ...sel, n:$("f_n").value.trim() || sel.n, s:$("f_s").value.trim(), k:$("f_k").value, g:$("f_g").value, ig:$("f_ig").value.trim().replace(/^@/, ""), rip:$("f_rip").checked };
+  const d = { ...sel, n:$("f_n").value.trim() || sel.n, s:$("f_s").value.trim(), k:$("f_k").value, g:$("f_g").value, ig:$("f_ig").value.trim().replace(/^@/, ""), rip:$("f_rip").checked, c:$("f_c").value.trim() };
   if (sel.loose && $("f_place").value) { d.parent = $("f_place").value; d.loose = false; }
   const f = $("f_photo").files[0];
   if (f) { try { msg("Subiendo foto…"); const pid = sel.id + "_" + Date.now().toString(36), du = await shrink(f); await rpc("arbol_photo", { p_code:CODE, p_id:pid, p_data:du }); PHOTOS.set(pid, du); d.photo = "db:" + pid; } catch (err) { msg("La foto no se pudo subir."); return; } }
