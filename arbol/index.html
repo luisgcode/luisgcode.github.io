@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if(/[?&]solo=pelota/.test(location.search))document.documentElement.classList.add("pelota");if(/[?&]solo=(arbol|pelota)/.test(location.search)){document.documentElement.classList.add("embed");document.write('<base target="_blank">');}</script>
-<style>.embed body{background:#111827}.embed header,.embed section,.embed footer,.embed .tray,.embed .treeband .note,.embed:not(.pelota) .bh,.embed:not(.pelota) .btools,.embed:not(.pelota) .bstage,.pelota .tbar,.pelota .stage:not(.bstage),.pelota .bh,.embed #bct,.embed #badd,.embed .ctleg,.embed #b_code,.embed #b_new{display:none!important}.embed .treeband{padding:0 0 4px}.embed .treeband .wrap{padding:0;max-width:none}.embed #fam{height:calc(100vh - 56px)}.pelota .btools{margin:0 0 8px}.pelota #ball{height:calc(100vh - 70px)}</style>
+<style>.embed body{background:#111827}.embed header,.embed section,.embed footer,.embed .tray,.embed .treeband .note,.embed:not(.pelota) .bh,.embed:not(.pelota) .btools,.embed:not(.pelota) .bstage,.pelota .tbar,.pelota .stage:not(.bstage),.pelota .bh,.embed #pro,.embed #bct,.embed #badd,.embed .ctleg,.embed #b_code,.embed #b_new{display:none!important}.embed .treeband{padding:0 0 4px}.embed .treeband .wrap{padding:0;max-width:none}.embed #fam{height:calc(100vh - 56px)}.pelota .btools{margin:0 0 8px}.pelota #ball{height:calc(100vh - 70px)}</style>
 <title>Árbol Guaiquirian</title>
 <meta name="claude:search" content="Árbol genealógico en construcción de una familia de apellido poco común, con un árbol familiar interactivo con fotos, zoom y edición compartida, un mapa en barras de dónde vive hoy la gente con ese apellido, una línea de noticias y documentos con el apellido, y un directorio buscable de las personas encontradas en internet. Parecido a una investigación de un solo apellido (one-name study) o a un tablero de genealogía.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,7 +61,7 @@ header p{max-width:68ch;color:#cbd5e1;margin:12px 0 0}
 .zoom button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111827;font:700 20px Outfit,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 #pan{position:absolute;left:12px;top:12px;bottom:12px;width:min(340px,calc(100% - 24px));background:#fff;color:#14212a;border-radius:14px;padding:16px;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 #pan[hidden]{display:none}
-#pph img{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px}
+#pph img{width:min(240px,100%);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px}
 #pnm{font:700 22px/1.1 Outfit,sans-serif;text-align:center;margin:0}
 #prl{text-align:center;color:#d97706;font-weight:600;margin:4px 0}
 #pnote{text-align:center;color:#4d5f68;font-size:14px;margin:0 0 6px}
@@ -147,7 +147,7 @@ a{color:inherit}
 <div class="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zme" aria-label="Centrar">◎</button><button id="zall" aria-label="Ver todo el árbol">⤢</button></div>
 <aside id="pan" hidden>
 <button id="pclose" aria-label="Cerrar">×</button>
-<div id="pph"></div><h3 id="pnm"></h3><p id="prl"></p><p id="pnote"></p><a id="pig" hidden></a><a id="pfb" hidden target="_blank" rel="noopener"></a>
+<div id="pph"></div><h3 id="pnm"></h3><p id="prl"></p><p id="pnote"></p><a id="pig" hidden target="_blank" rel="noopener"></a><a id="pfb" hidden target="_blank" rel="noopener"></a>
 <form id="pform" hidden>
 <label>Nombre<input id="f_n" autocomplete="off"></label>
 <label>Nota (lugar, fechas, quién es)<input id="f_s" autocomplete="off"></label>
@@ -168,7 +168,7 @@ a{color:inherit}
 </aside>
 </div>
 <div class="tray" id="tray"></div>
-<p class="note" style="color:#cbd5e1">Toca a una persona para resaltar su línea. Para editar, entra con el código de la familia. Arrastra para moverte, pellizca o usa la rueda para acercar. El botón bajo cada familia oculta o muestra a sus hijos.</p>
+<p class="note" style="color:#cbd5e1">Toca a una persona para ver su foto y dónde la encontramos. Arrastra para moverte, pellizca o usa la rueda para acercar. El botón bajo cada familia oculta o muestra a sus hijos.</p>
 <h2 class="bh">Guaiquirian por conectar <small id="bcount"></small></h2>
 <p class="note" style="color:#cbd5e1;margin:0 0 10px">Personas con el apellido que todavía no están en el árbol. Toca un nombre para ver dónde lo encontré.</p>
 <div class="btools"><input id="bq" type="search" placeholder="Busca un nombre" aria-label="Buscar un nombre en la pelota"><span class="bleg" id="bleg"></span></div>
@@ -1599,14 +1599,13 @@ function select(id){
   focusOn(sel); panel();
 }
 function panel(){
-  if (!CODE || document.documentElement.classList.contains("embed")) { $("pan").hidden = true; return; } /* the card only opens for editing */
   const p = sel, pan = $("pan"); pan.hidden = false;
   $("pph").replaceChildren(); const u = photoUrl(p);
   if (u) { const im = document.createElement("img"); im.src = u; im.alt = p.n; $("pph").appendChild(im); }
   $("pnm").textContent = p.n; $("prl").textContent = [p.c ? "Vive en " + p.c : "", p.rip ? "† Ya falleció" : ""].filter(Boolean).join(" · ");
   $("pnote").textContent = p.s || "";
-  const a = $("pig"); if (p.ig && /^[A-Za-z0-9._]+$/.test(p.ig)) { a.hidden = false; a.href = "https://www.instagram.com/" + p.ig + "/"; a.textContent = "@" + p.ig + " en Instagram"; } else a.hidden = true;
-  const fbl = $("pfb"); if (p.fb && /^https:\/\/www\.facebook\.com\//.test(p.fb)) { fbl.hidden = false; fbl.href = p.fb; fbl.textContent = "Ver en Facebook ↗"; } else fbl.hidden = true;
+  const a = $("pig"); if (p.ig && /^[A-Za-z0-9._]+$/.test(p.ig)) { a.hidden = false; a.href = "https://www.instagram.com/" + p.ig + "/"; a.textContent = "Lo encontramos en Instagram: @" + p.ig + " ↗"; } else a.hidden = true;
+  const fbl = $("pfb"); if (p.fb && /^https:\/\/www\.facebook\.com\//.test(p.fb)) { fbl.hidden = false; fbl.href = p.fb; fbl.textContent = "Lo encontramos en Facebook ↗"; } else fbl.hidden = true;
   const canEdit = !!CODE && live;
   $("pform").hidden = !canEdit; $("pro").hidden = canEdit;
   if (canEdit) {
