@@ -43,6 +43,8 @@ header p{max-width:68ch;color:#cbd5e1;margin:12px 0 0}
 .per.rip image{filter:grayscale(1)}
 .per.rip .ring{stroke:#a8a29e}
 .per.rip .bg{fill:#3f3f46}
+.flag>circle{fill:#fff}
+.per.rip .flag image{filter:none}
 .ripb circle{fill:#0b1220;stroke:#e7e5e4;stroke-width:1.5}
 .ripb text{fill:#e7e5e4;font:700 14px Outfit,sans-serif;text-anchor:middle}
 .chk{display:flex;gap:8px;align-items:center;font-weight:600}
@@ -1448,23 +1450,23 @@ addEventListener("claude:export", e => e.detail.setRows("#list", PEOPLE.map(x =>
    person they married into the family), ig instagram handle, photo (asset id), ord (order among
    siblings), root (top of the tree), me (Luis), loose (family not yet placed). */
 const SEED = [
-  {"id":"bis_p","n":"Bisabuelo Guaiquirian","s":"por confirmar","k":"pend","g":"m","root":true},
-  {"id":"abuelo","n":"Abuelo Guaiquirian","s":"por confirmar","k":"pend","g":"m","parent":"bis_p"},
-  {"id":"papa","n":"Papá de Luis","s":"nombre por confirmar","k":"pend","g":"m","parent":"abuelo","ord":1},
-  {"id":"luis","n":"Luis Guaiquirian","s":"","k":"ok","g":"m","parent":"papa","ord":1,"me":true},
-  {"id":"astri","n":"Astri Guaiquirian","s":"","k":"ok","g":"f","parent":"papa","ord":2},
-  {"id":"juan","n":"Juan Guaiquirian","s":"","k":"ok","g":"m","parent":"abuelo","ord":2,"ig":"juanguaiquirian","photo":"fotos/juan.jpg"},
-  {"id":"edwin","n":"Edwin Guaiquirian Rivera","s":"vive en Madrid","k":"ok","g":"m","parent":"juan","ord":1,"ig":"edwingrivera","photo":"fotos/edwin.jpg"},
-  {"id":"leo","n":"Leo Guaiquirian Rivera","s":"periodista de moda y autor","k":"ok","g":"m","parent":"juan","ord":2,"ig":"lifeofleo","photo":"fotos/leo.jpg"},
-  {"id":"tio1","n":"Papá de Guillermo","s":"Guaiquirian · nombre por confirmar","k":"pend","g":"m","parent":"abuelo","ord":3},
-  {"id":"guillermo","n":"Luis Guillermo Guaiquirian Fuentes","s":"","k":"ok","g":"m","parent":"tio1","ord":1,"ig":"guillermoguaiqui","photo":"fotos/guillermo.jpg"},
-  {"id":"madeline","n":"Madeline Guaiquirian","s":"","k":"ok","g":"f","parent":"tio1","ord":2,"ig":"madelineguaiquirian35","photo":"fotos/madeline.jpg"},
-  {"id":"tio2","n":"Papá de Gabriela","s":"Guaiquirian · nombre por confirmar","k":"pend","g":"m","parent":"abuelo","ord":4},
-  {"id":"gabriela","n":"Gabriela Guaiquirian Mejías","s":"","k":"ok","g":"f","parent":"tio2","ord":1,"ig":"gabriela_guaiquirian","photo":"fotos/gabriela.jpg"},
-  {"id":"tia_g","n":"Tía Guaiquirian","s":"hipótesis: mamá de Jennifer y Miguel Ángel","k":"hyp","g":"f","parent":"abuelo","ord":5},
-  {"id":"jennifer","n":"Jennifer Mejías Guaiquirian","s":"","k":"ok","g":"f","parent":"tia_g","ord":1,"ig":"jennifermejias","photo":"fotos/jennifer.jpg"},
-  {"id":"miguel","n":"Miguel Ángel Mejías Guaiquirian","s":"vive en Guanta, Anzoátegui","k":"ok","g":"m","parent":"tia_g","ord":2,"ig":"miguelmejias1281","photo":"fotos/miguel.jpg"},
-  {"id":"rod","n":"Rod Guaiquirian","s":"familia, falta saber dónde va","k":"ok","g":"m","loose":true,"ig":"rodguaiquirian","photo":"fotos/rod.jpg"}
+  {"id":"abuelo","g":"m","k":"pend","n":"Guaiquirian","s":"nombre por confirmar","parent":"bis_p"},
+  {"id":"astri","c":"Venezuela","g":"f","k":"ok","n":"Astri Guaiquirian","s":"","ord":2,"photo":"fotos/astri.jpg","parent":"papa"},
+  {"id":"bis_p","g":"m","k":"pend","n":"Guaiquirian","s":"nombre por confirmar","root":true},
+  {"id":"edwin","c":"España","g":"m","k":"ok","n":"Edwin Guaiquirian Rivera","s":"vive en Madrid","ig":"edwingrivera","ord":1,"photo":"fotos/edwin.jpg","parent":"juan"},
+  {"id":"gabriela","c":"Venezuela","g":"f","k":"ok","n":"Gabriela Guaiquirian Mejías","s":"","ig":"gabriela_guaiquirian","ord":1,"photo":"fotos/gabriela.jpg","parent":"tio2"},
+  {"id":"guillermo","c":"Venezuela","g":"m","k":"ok","n":"Luis Guillermo Guaiquirian Fuentes","s":"","ig":"guillermoguaiqui","ord":1,"photo":"fotos/guillermo.jpg","parent":"tio1"},
+  {"id":"jennifer","g":"f","k":"ok","n":"Jennifer Mejías Guaiquirian","s":"","ig":"jennifermejias","ord":1,"photo":"fotos/jennifer.jpg","parent":"tia_g"},
+  {"id":"juan","g":"m","k":"ok","n":"Juan Guaiquirian","s":"","ig":"juanguaiquirian","ord":2,"photo":"fotos/juan.jpg","parent":"abuelo"},
+  {"id":"leo","c":"Estados Unidos","g":"m","k":"ok","n":"Leo Guaiquirian Rivera","s":"periodista de moda y autor","ig":"lifeofleo","ord":2,"photo":"fotos/leo.jpg","parent":"juan"},
+  {"id":"luis","c":"Canadá","g":"m","k":"ok","n":"Luis Guaiquirian","s":"","me":true,"ord":1,"photo":"fotos/luis.jpg","parent":"papa"},
+  {"id":"madeline","c":"Venezuela","g":"f","k":"ok","n":"Madeline Guaiquirian","s":"","ig":"madelineguaiquirian35","ord":2,"photo":"fotos/madeline.jpg","parent":"tio1"},
+  {"id":"miguel","c":"Venezuela","g":"m","k":"ok","n":"Miguel Ángel Mejías Guaiquirian","s":"vive en Guanta, Anzoátegui","ig":"miguelmejias1281","ord":2,"photo":"fotos/miguel.jpg","parent":"tia_g"},
+  {"id":"papa","g":"m","k":"ok","n":"Luis Guaiquirian (Toco)","s":"","ord":1,"rip":true,"photo":"fotos/toco.jpg","parent":"abuelo"},
+  {"id":"rod","g":"m","k":"ok","n":"Rod Guaiquirian","s":"familia, falta saber dónde va","ig":"rodguaiquirian","loose":true,"photo":"fotos/rod.jpg"},
+  {"id":"tia_g","g":"f","k":"hyp","n":"Guaiquirian","s":"hipótesis: mamá de Jennifer y Miguel Ángel","ord":5,"parent":"abuelo"},
+  {"id":"tio1","g":"m","k":"pend","n":"Guaiquirian","s":"nombre por confirmar","ord":3,"parent":"abuelo"},
+  {"id":"tio2","g":"m","k":"pend","n":"Guaiquirian","s":"nombre por confirmar","ord":4,"parent":"abuelo"}
 ];
 let P = new Map(SEED.map(p => [p.id, p]));
 let live = false, sel = null, collapsed = new Set();
@@ -1477,30 +1479,11 @@ const kidsOf = id => all().filter(p => p.parent === id).sort((a, b) => (a.ord ||
 const spouseOf = id => undefined;
 const sx = (g, m, f) => g === "f" ? f : g === "m" ? m : m + "/a";
 
-/* how each person is related to Luis */
 function chain(p){ const c = []; let x = p; while (x && c.length < 12) { c.push(x.id); x = P.get(x.parent); } return c; }
 /* neutral label: country, or what is still unknown */
+const FLAGS = { venezuela:"ve", canada:"ca", espana:"es", "estados unidos":"us", colombia:"co", chile:"cl", peru:"pe", mexico:"mx", argentina:"ar", brasil:"br", portugal:"pt", ecuador:"ec", panama:"pa", italia:"it", francia:"fr", alemania:"de", "reino unido":"gb", "republica dominicana":"do", "puerto rico":"pr", aruba:"aw", curazao:"cw", "trinidad y tobago":"tt" };
+const flagOf = c => FLAGS[(c || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()];
 function where(p){ if (p.c) return p.c; if (p.loose) return "dónde va: por ubicar"; return p.k === "hyp" ? "hipótesis" : p.k === "pend" ? "por confirmar" : ""; }
-function relation(p){
-  if (!p) return "";
-  const me = all().find(x => x.me); if (!me) return "";
-  if (p.spouse) {
-    const s = P.get(p.spouse), r = relation(s);
-    if (s && s.me) return "tu pareja";
-    const map = { "papá":"mamá", "mamá":"papá", "abuelo":"abuela", "abuela":"abuelo", "bisabuelo":"bisabuela", "bisabuela":"bisabuelo", "tío":"tía política", "tía":"tío político" };
-    return map[r] || (s ? "pareja de " + s.n.split(" ")[0] : "");
-  }
-  if (p.loose) return "familia por ubicar";
-  const a = chain(me), b = chain(p); let i = -1, j = -1;
-  for (let x = 0; x < a.length; x++) { const y = b.indexOf(a[x]); if (y >= 0) { i = x; j = y; break; } }
-  if (i < 0) return "familia";
-  const g = p.g, T = {
-    "0,0":"tú", "1,0":sx(g,"papá","mamá"), "2,0":sx(g,"abuelo","abuela"), "3,0":sx(g,"bisabuelo","bisabuela"), "4,0":sx(g,"tatarabuelo","tatarabuela"),
-    "0,1":sx(g,"hijo","hija"), "0,2":sx(g,"nieto","nieta"), "1,1":sx(g,"hermano","hermana"), "1,2":sx(g,"sobrino","sobrina"), "1,3":sx(g,"sobrino nieto","sobrina nieta"),
-    "2,1":sx(g,"tío","tía"), "2,2":sx(g,"primo","prima"), "2,3":sx(g,"hijo de tu primo","hija de tu primo"), "3,1":sx(g,"tío abuelo","tía abuela"),
-    "3,2":sx(g,"primo de tu papá","prima de tu papá"), "3,3":sx(g,"primo segundo","prima segunda"), "4,1":sx(g,"tío bisabuelo","tía bisabuela") };
-  return T[i + "," + j] || "pariente";
-}
 
 /* ---------- drawing with d3: zoom, pan, animated changes ---------- */
 const svg = d3.select("#fam"), layer = svg.append("g"), gLinks = layer.append("g"), gNodes = layer.append("g");
@@ -1569,6 +1552,7 @@ function person(g, p, x, lineage){
   if (u) pg.append("image").attr("href", u).attr("x", -R).attr("y", -R).attr("width", 2 * R).attr("height", 2 * R).attr("clip-path", "url(#" + clip + ")").attr("preserveAspectRatio", "xMidYMid slice");
   else pg.append("text").attr("class", "ini").attr("dy", 7).text(p.n.split(" ").filter(w => /^[A-ZÁÉÍÓÚÑ]/.test(w)).slice(0, 2).map(w => w[0]).join("") || "?");
   pg.append("circle").attr("class", "ring").attr("r", R);
+  const fl = flagOf(p.c); if (fl) { const fg = pg.append("g").attr("class", "flag").attr("transform", "translate(" + (R * 0.74) + "," + (R * 0.74) + ")"), fc = "f_" + p.id.replace(/[^A-Za-z0-9_-]/g, ""); fg.append("clipPath").attr("id", fc).append("circle").attr("r", 11); fg.append("circle").attr("r", 12.5); fg.append("image").attr("href", "https://flagcdn.com/w40/" + fl + ".png").attr("x", -16).attr("y", -11).attr("width", 32).attr("height", 22).attr("clip-path", "url(#" + fc + ")").attr("preserveAspectRatio", "xMidYMid slice"); fg.append("title").text(p.c); }
   if (p.rip) { const rb = pg.append("g").attr("class", "ripb").attr("transform", "translate(" + (R * 0.74) + "," + (-R * 0.74) + ")"); rb.append("circle").attr("r", 11); rb.append("text").attr("dy", 5).text("†"); rb.append("title").text("Ya falleció"); }
   const words = p.n.split(" "), l1 = [], l2 = [];
   words.forEach(w => ((l1.join(" ") + " " + w).trim().length <= 16 && !l2.length ? l1 : l2).push(w));
@@ -1726,7 +1710,7 @@ $("badd").onclick = async () => {
   const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())).slice(0, 12);
   const data = clean({ n:d.n.replace(/\s*\(.*?\)\s*/g, " ").trim(), s:"falta saber dónde va" + (d.p || d.c ? " · " + [d.p, d.c].filter(Boolean).join(", ") : ""), k:"pend", g:"", loose:true, fb:d.u && d.u.startsWith("https://www.facebook.com/") ? d.u : undefined });
   if (await save(id, data)) { $("bmsg").textContent = "Listo: está en Familia por ubicar, arriba del árbol."; ballMark(); }
-  else $("bmsg").textContent = "No se pudo. Pídele a Luis acceso de colaborador.";
+  else $("bmsg").textContent = "No se pudo guardar. Falta acceso de colaborador.";
 };
 $("bq").addEventListener("input", () => {
   const t = nrm($("bq").value);
