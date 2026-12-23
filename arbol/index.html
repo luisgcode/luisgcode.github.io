@@ -166,7 +166,7 @@ a{color:inherit}
 </aside>
 </div>
 <div class="tray" id="tray"></div>
-<p class="note" style="color:#cbd5e1">Toca a una persona para ver quién es y editarla. Arrastra para moverte, pellizca o usa la rueda para acercar. El botón bajo cada familia oculta o muestra a sus hijos.</p>
+<p class="note" style="color:#cbd5e1">Toca a una persona para resaltar su línea. Para editar, entra con el código de la familia. Arrastra para moverte, pellizca o usa la rueda para acercar. El botón bajo cada familia oculta o muestra a sus hijos.</p>
 <h2 class="bh">Guaiquirian por conectar <small id="bcount"></small></h2>
 <p class="note" style="color:#cbd5e1;margin:0 0 10px">Personas con el apellido que todavía no están en el árbol. Toca un nombre para ver dónde lo encontré.</p>
 <div class="btools"><input id="bq" type="search" placeholder="Buscar en la pelota" aria-label="Buscar un nombre en la pelota"><span class="bleg" id="bleg"></span></div>
@@ -1615,6 +1615,7 @@ function select(id){
   focusOn(sel); panel();
 }
 function panel(){
+  if (!CODE || document.documentElement.classList.contains("embed")) { $("pan").hidden = true; return; } /* the card only opens for editing */
   const p = sel, pan = $("pan"); pan.hidden = false;
   $("pph").replaceChildren(); const u = photoUrl(p);
   if (u) { const im = document.createElement("img"); im.src = u; im.alt = p.n; $("pph").appendChild(im); }
