@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if(/[?&]solo=pelota/.test(location.search))document.documentElement.classList.add("pelota");if(/[?&]solo=(arbol|pelota)/.test(location.search)){document.documentElement.classList.add("embed");document.write('<base target="_blank">');}</script>
-<style>.embed body{background:#111827}.embed header,.embed section,.embed footer,.embed .tray,.embed .treeband .note,.embed:not(.pelota) .bh,.embed:not(.pelota) .btools,.embed:not(.pelota) .bstage,.pelota .tbar,.pelota .stage:not(.bstage),.pelota .bh,.embed #pro,.embed #pform,.embed #bct,.embed #badd,.embed .ctleg,.embed #b_code,.embed #b_new{display:none!important}.embed .treeband{padding:0 0 4px}.embed .treeband .wrap{padding:0;max-width:none}.embed #fam{height:calc(100vh - 56px)}.pelota .btools{margin:0 0 8px}.pelota #ball{height:calc(100vh - 70px)}</style>
+<style>.embed body{background:#111827}.embed header,.embed section,.embed footer,.embed .tray,.embed .treeband .note,.embed:not(.pelota) .bh,.embed:not(.pelota) .btools,.embed:not(.pelota) .bstage,.pelota .tbar,.pelota .stage:not(.bstage),.pelota .bh,.embed #pro,.embed #pform,.embed #pnm,.embed #prl,.embed #pnote,.embed #bct,.embed #badd,.embed .ctleg,.embed #b_code,.embed #b_new{display:none!important}.embed .treeband{padding:0 0 4px}.embed .treeband .wrap{padding:0;max-width:none}.embed #fam{height:calc(100vh - 56px)}.pelota .btools{margin:0 0 8px}.pelota #ball{height:calc(100vh - 70px)}</style>
 <title>Árbol Guaiquirian</title>
 <meta name="claude:search" content="Árbol genealógico en construcción de una familia de apellido poco común, con un árbol familiar interactivo con fotos, zoom y edición compartida, un mapa en barras de dónde vive hoy la gente con ese apellido, una línea de noticias y documentos con el apellido, y un directorio buscable de las personas encontradas en internet. Parecido a una investigación de un solo apellido (one-name study) o a un tablero de genealogía.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,12 +61,12 @@ header p{max-width:68ch;color:#cbd5e1;margin:12px 0 0}
 .zoom button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111827;font:700 20px Outfit,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 #pan{position:absolute;left:12px;top:12px;bottom:12px;width:min(340px,calc(100% - 24px));background:#fff;color:#14212a;border-radius:14px;padding:16px;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 #pan[hidden]{display:none}
-#pph img{width:min(240px,100%);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;margin:0 auto 10px}
+#pph img{width:100%;height:auto;aspect-ratio:1;border-radius:12px;object-fit:cover;display:block;margin:0 auto 10px}
 #pnm{font:700 22px/1.1 Outfit,sans-serif;text-align:center;margin:0}
 #prl{text-align:center;color:#d97706;font-weight:600;margin:4px 0}
 #pnote{text-align:center;color:#4d5f68;font-size:14px;margin:0 0 6px}
 #pfb{display:block;text-align:center;color:#111827;font-weight:600;font-size:14px;margin-bottom:8px}
-#pig{display:block;text-align:center;color:#111827;font-weight:600;font-size:14px;margin-bottom:8px}
+#pig{display:block;text-align:center;color:#111827;font-weight:600;font-size:15px;margin:4px 0 8px}
 #pclose{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:#4d5f68}
 #pform{display:grid;gap:8px;margin-top:8px}
 #pform label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#4d5f68}
@@ -1608,6 +1608,7 @@ function panel(){
   const fbl = $("pfb"); if (p.fb && /^https:\/\/www\.facebook\.com\//.test(p.fb)) { fbl.hidden = false; fbl.href = p.fb; fbl.textContent = "Lo encontramos en Facebook ↗"; } else fbl.hidden = true;
   const canEdit = !!CODE && live;
   $("pform").hidden = !canEdit; $("pro").hidden = canEdit;
+  $("pnm").hidden = $("prl").hidden = $("pnote").hidden = !canEdit;
   if (canEdit) {
     $("f_n").value = p.n; $("f_s").value = p.s || ""; $("f_k").value = p.k || "pend"; $("f_g").value = p.g || ""; $("f_ig").value = p.ig || ""; $("f_rip").checked = !!p.rip; $("f_c").value = p.c || "";
     $("f_photo").parentElement.hidden = false;
