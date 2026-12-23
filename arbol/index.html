@@ -1454,7 +1454,7 @@ addEventListener("claude:export", e => e.detail.setRows("#list", PEOPLE.map(x =>
    person they married into the family), ig instagram handle, photo (asset id), ord (order among
    siblings), root (top of the tree), me (Luis), loose (family not yet placed). */
 const SEED = [
-  {"id":"abuelo","g":"m","k":"pend","n":"Guaiquirian","s":"nombre por confirmar","parent":"bis_p"},
+  {"id":"abuelo","g":"f","k":"ok","n":"Petra Guaiquirian","s":"","rip":true,"parent":"bis_p"},
   {"id":"astri","c":"Venezuela","g":"f","k":"ok","n":"Astri Guaiquirian","s":"","ord":2,"photo":"fotos/astri.jpg","parent":"papa"},
   {"id":"bis_p","g":"m","k":"pend","n":"Guaiquirian","s":"nombre por confirmar","root":true},
   {"id":"edwin","c":"España","g":"m","k":"ok","n":"Edwin Guaiquirian Rivera","s":"vive en Madrid","ig":"edwingrivera","ord":1,"photo":"fotos/edwin.jpg","parent":"juan"},
@@ -1464,13 +1464,16 @@ const SEED = [
   {"id":"juan","c":"Venezuela","g":"m","k":"ok","n":"Juan Guaiquirian","s":"","ig":"juanguaiquirian","ord":2,"photo":"fotos/juan.jpg","parent":"abuelo"},
   {"id":"leo","c":"Estados Unidos","g":"m","k":"ok","n":"Leo Guaiquirian Rivera","s":"periodista de moda y autor","ig":"lifeofleo","ord":2,"photo":"fotos/leo-2.jpg","parent":"juan"},
   {"id":"luis","c":"Canadá","g":"m","k":"ok","n":"Luis Guaiquirian","s":"","me":true,"ord":1,"photo":"fotos/luis.jpg","parent":"papa"},
+  {"id":"luis_fdo","g":"m","k":"ok","n":"Luis Fernando Guaiquirian","s":"","ord":1,"parent":"tia_p"},
   {"id":"madeline","c":"Venezuela","g":"f","k":"ok","n":"Madeline Guaiquirian","s":"","ig":"madelineguaiquirian35","ord":2,"photo":"fotos/madeline.jpg","parent":"tio1"},
+  {"id":"maria_fda","g":"f","k":"ok","n":"María Fernanda Guaiquirian","s":"","ord":2,"parent":"tia_p"},
   {"id":"miguel","c":"Venezuela","g":"m","k":"ok","n":"Miguel Ángel Mejías Guaiquirian","s":"vive en Guanta, Anzoátegui","ig":"miguelmejias1281","ord":2,"photo":"fotos/miguel.jpg","parent":"tia_g"},
   {"id":"papa","g":"m","k":"ok","n":"Luis Guaiquirian (Toco)","s":"","ord":1,"rip":true,"photo":"fotos/toco.jpg","parent":"abuelo"},
   {"id":"rod","g":"m","k":"ok","n":"Rod Guaiquirian","s":"familia, falta saber dónde va","ig":"rodguaiquirian","loose":true,"photo":"fotos/rod.jpg"},
-  {"id":"tia_g","g":"f","k":"hyp","n":"Guaiquirian","s":"hipótesis: mamá de Jennifer y Miguel Ángel","ord":5,"parent":"abuelo"},
-  {"id":"tio1","g":"m","k":"pend","n":"Guaiquirian","s":"nombre por confirmar","ord":3,"parent":"abuelo"},
-  {"id":"tio2","g":"m","k":"pend","n":"Guaiquirian","s":"nombre por confirmar","ord":4,"parent":"abuelo"}
+  {"id":"tia_g","g":"f","k":"hyp","n":"Guaiquirian","s":"hipótesis: mamá de Jennifer y Miguel Ángel","ord":6,"parent":"abuelo"},
+  {"id":"tia_p","c":"Venezuela","g":"f","k":"ok","n":"Petra Guaiquirian","s":"","ord":3,"parent":"abuelo"},
+  {"id":"tio1","g":"m","k":"pend","n":"Guaiquirian","s":"nombre por confirmar","ord":4,"parent":"abuelo"},
+  {"id":"tio2","g":"m","k":"pend","n":"Guaiquirian","s":"nombre por confirmar","ord":5,"parent":"abuelo"}
 ];
 let P = new Map(SEED.map(p => [p.id, p]));
 let live = false, sel = null, collapsed = new Set();
