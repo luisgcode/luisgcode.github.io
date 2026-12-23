@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(/[?&]solo=arbol/.test(location.search)){document.documentElement.classList.add("embed");document.write('<base target="_blank">');}</script>
+<style>.embed body{background:#111827}.embed header,.embed section,.embed footer,.embed .tray,.embed .treeband .note,.embed .bh,.embed .btools,.embed .bstage,.embed #b_code,.embed #b_new{display:none!important}.embed .treeband{padding:0 0 4px}.embed .treeband .wrap{padding:0;max-width:none}.embed #fam{height:calc(100vh - 56px)}</style>
 <title>Árbol Guaiquirian</title>
 <meta name="claude:search" content="Árbol genealógico en construcción de una familia de apellido poco común, con un árbol familiar interactivo con fotos, zoom y edición compartida, un mapa en barras de dónde vive hoy la gente con ese apellido, una línea de noticias y documentos con el apellido, y un directorio buscable de las personas encontradas en internet. Parecido a una investigación de un solo apellido (one-name study) o a un tablero de genealogía.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,12 +175,6 @@ a{color:inherit}
 </div></section>
 
 <section><div class="wrap">
-<h2>Pistas fuertes</h2>
-<p class="lead">Por aquí conviene empezar a preguntar en la familia.</p>
-<div class="cards" id="leads"></div>
-</div></section>
-
-<section><div class="wrap">
 <h2>Noticias y documentos</h2>
 <p class="lead">Todo lo que aparece en internet con el apellido: prensa, documentos, registros y archivos. Del más reciente al más antiguo.</p>
 <div class="tools" id="ntabs"></div>
@@ -220,32 +216,12 @@ a{color:inherit}
 
 
 
-const LEADS = [
-  ["Luis Gilberto Guaiquirian Rivero", "Tiene 1 amigo en común contigo en Facebook.", ""],
-  ["Gabriela Guaiquirian Mejías", "Confirmada: es tu prima (Instagram @gabriela_guaiquirian). En Facebook tiene 1 amigo en común contigo. Su segundo apellido, Mejías, sería el de su mamá.", "https://www.instagram.com/gabriela_guaiquirian/"],
-  ["Madeline Guaiquirian", "Confirmada: es tu prima, hermana de Guillermo (Instagram @madelineguaiquirian35).", "https://www.instagram.com/madelineguaiquirian35/"],
-  ["Luis Guillermo Guaiquirian Fuentes", "Confirmado: es tu primo (Instagram @guillermoguaiqui). Universidad Marítima del Caribe. Su papá sería hermano del tuyo: pregúntale por el abuelo.", "https://www.instagram.com/guillermoguaiqui/"],
-  ["Jennifer y Miguel Ángel Mejías Guaiquirian", "Familia confirmada, parentesco por ubicar. Llevan Guaiquirian de segundo apellido: su mamá es Guaiquirian, quizás una tía tuya. Su papá es Mejías, igual que la mamá de Gabriela: puede que dos hermanos Mejías se casaran con dos hermanos Guaiquirian. Miguel Ángel vive en Guanta, Anzoátegui.", "https://www.instagram.com/jennifermejias/"],
-  ["Juan Guaiquirian", "Confirmado: tu tío, hermano de tu papá (Instagram @juanguaiquirian). Papá de Edwin (@edwingrivera, Madrid) y Leo (@lifeofleo, periodista de moda y autor).", "https://www.instagram.com/juanguaiquirian/"],
-  ["Rod Guaiquirian", "Familia confirmada, parentesco por ubicar (Instagram @rodguaiquirian).", "https://www.instagram.com/rodguaiquirian/"],
-  ["Oriana Guaiquirian Toro", "Usa la variante \"Guaikirian\", como tu hermana.", ""],
-  ["Gregoria del Valle Guaiquirian Vásquez", "Barcelona, Anzoátegui. Nombre completo con los dos apellidos: buena para cruzar con registros.", ""],
-  ["Ángel Guaiquirian", "Pelotero nacido en 2003 en Puerto La Cruz. Firmó con los Tampa Bay Rays en 2019.", "https://www.milb.com/player/angel-guaiquirian-692418"],
-  ["Edgar Enrique Rodríguez Guaiquirián", "Texas, EE. UU. Guaiquirián como segundo apellido (rama materna). Aparece en registros públicos de tribunales federales, 2013 a 2018.", "https://www.govinfo.gov/app/details/USCOURTS-txnd-3_13-cr-00037"],
-  ["William Guaiquirian", "Perfil laboral: soporte de aplicaciones en Napse.", "https://www.zoominfo.com/p/William-Guaiquirian/13644839958"]
-];
-document.getElementById("leads").innerHTML = LEADS.map(([n, d, u]) =>
-  '<div class="card"><b>' + n + '</b><span>' + d + '</span>' + (u ? '<br><a href="' + u + '">Ver fuente</a>' : '') + '</div>').join("");
 
 /* news and documents: date, type, title, detail, [label, url]... */
 const NEWS = [
-  ["Oct 2026", "Prensa", "Cuatro hombres mueren en un enfrentamiento con el Cicpc en Barcelona", "Entre ellos, Alexis Guaiquirian Guaregua. Sector 18 de Octubre, Barcelona, Anzoátegui. La policía los señaló de robar vehículos.", ["Punto de Corte", "https://puntodecorte.net/cuatro-hombres-fallecieron-en-enfrentamiento-con-el-cicpc-en-anzoategui/"], ["La Prensa de Monagas", "https://laprensademonagas.com/cuatro-hombres-senalados-de-robar-vehiculos-mueren-en-un-enfrentamiento-en-anzoategui/"]],
   ["2025", "Documento", "Entrenador(a) en un campeonato juvenil femenino de béisbol", "Lista oficial de la Federación Venezolana de Béisbol con una persona de apellido Guaiquirian en el cuerpo técnico.", ["PDF de la federación", "https://static.wbsc.org/uploads/federations/103/documents/6098dbdb-99c1-53ba-d6b0-7509cbcfaaf3.pdf"]],
-  ["Jun 2024", "Prensa", "Hallan sin vida a un niño de 11 años en el río Neverí", "Santiago Alexander Marcano Guaiquirian, Anzoátegui. Tres jóvenes quedaron detenidos por el caso.", ["El Diario", "https://eldiario.com/2024/06/12/encontraron-adolescente-muerto-rio-neveri-de-anzoategui/"], ["Noticia al Día", "https://noticialdia.com/al-dia/tres-detenidos-por-la-muerte-del-adolescente-que-aparecio-en-el-tanque-de-planta-potabilizadora-en-anzoategui/"]],
-  ["Ago 2023", "Prensa", "Hallan muerto a un detective del Cicpc en Anzoátegui", "Antonio José Álvarez Guaiquirian, 36 años, detective asignado a Interpol.", ["El Nacional", "https://www.elnacional.com/venezuela/hallan-cadaver-de-un-cicpc-en-anzoategui-intentaron-carbonizarlo/"]],
   ["2019 a 2023", "Deporte", "Ángel David Guaiquirian, pitcher de los Tampa Bay Rays", "Nacido en 2003 en Puerto La Cruz. Firmó en julio de 2019 y fue liberado en diciembre de 2023.", ["MiLB", "https://www.milb.com/player/angel-guaiquirian-692418"], ["Video", "https://www.youtube.com/watch?v=1XXQHseznbk"]],
   ["2016", "Documento", "Lista de graduandos de la Universidad de Oriente, núcleo Anzoátegui", "Aparece una persona de apellido Guaiquirian entre los graduados de noviembre de 2016.", ["PDF de la UDO", "http://ccaanz.udo.edu.ve/DocumentosInformativos/listadoGrado/Noviembre2016.pdf"]],
-  ["2013 a 2018", "Registro", "Casos de Edgar Enrique Rodríguez Guaiquirián en tribunales de Texas", "Guaiquirián como segundo apellido (rama materna). Expedientes del distrito norte de Texas y del Quinto Circuito.", ["govinfo", "https://www.govinfo.gov/app/details/USCOURTS-txnd-3_13-cr-00037"]],
   ["2008", "Documento", "Estudio científico sobre las corrientes de Boca de Dragón", "J. Guaiquirián figura como coautor. Lo publicó la Fundación La Salle, que tiene su estación marina en Punta de Piedras, Margarita, donde también vive gente con el apellido.", ["PDF", "https://www.researchgate.net/profile/Yrene_Astor/publication/261163628_Caracteristicas_oceanograficas_del_flujo_en_Boca_de_Dragon_Venezuela/links/00b495335a0611673c000000/Caracteristicas-oceanograficas-del-flujo-en-Boca-de-Dragon-Venezuela.pdf"]],
   ["Sin fecha", "Documento", "Libro de reparación y mantenimiento de computadoras", "Autor y profesor: Luis Ramón Guaiquirian Vásquez (LTech Solutions, Portugal).", ["PDF", "https://www.ltech-solutions.pt/docs/LTech_Solutions_Libro_Reparacion_Mantenimiento_PCs.pdf"]],
   ["Sin fecha", "Documento", "Delegado del estado Guárico en la Federación Venezolana de Béisbol", "Una persona de apellido Guaiquirian aparece como delegado de Guárico.", ["PDF de la federación", "https://static.wbsc.org/uploads/federations/103/documents/11369587-b16e-8774-7abb-21995d858479.pdf"]],
@@ -1223,7 +1199,6 @@ Edgar Enrique Suarez Guaiquirian|||https://www.facebook.com/profile.php?id=10000
 Karol Guaiquirian|||https://www.facebook.com/karol.guaiquirian|||
 Ángel Guaiquirian (pelotero, nacido en 2003)|Puerto La Cruz|Venezuela|https://www.milb.com/player/angel-guaiquirian-692418|||
 William Guaiquirian|Napse||https://www.zoominfo.com/p/William-Guaiquirian/13644839958|||
-Edgar Enrique Rodríguez Guaiquirián|Texas|Estados Unidos|https://www.govinfo.gov/app/details/USCOURTS-txnd-3_13-cr-00037|||
 Alexis Guaiquirian Guaregua (fallecido en 2026)|Barcelona, Anzoátegui|Venezuela|https://puntodecorte.net/cuatro-hombres-fallecieron-en-enfrentamiento-con-el-cicpc-en-anzoategui/|||
 Antonio José Álvarez Guaiquirian (fallecido en 2023)|Anzoátegui|Venezuela|https://www.elnacional.com/venezuela/hallan-cadaver-de-un-cicpc-en-anzoategui-intentaron-carbonizarlo/|||
 Santiago Alexander Marcano Guaiquirian (fallecido en 2024)|Anzoátegui|Venezuela|https://eldiario.com/2024/06/12/encontraron-adolescente-muerto-rio-neveri-de-anzoategui/|||
