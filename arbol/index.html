@@ -1604,8 +1604,8 @@ function panel(){
   if (u) { const im = document.createElement("img"); im.src = u; im.alt = p.n; $("pph").appendChild(im); }
   $("pnm").textContent = p.n; $("prl").textContent = [p.c ? "Vive en " + p.c : "", p.rip ? "† Ya falleció" : ""].filter(Boolean).join(" · ");
   $("pnote").textContent = p.s || "";
-  const a = $("pig"); if (p.ig && /^[A-Za-z0-9._]+$/.test(p.ig)) { a.hidden = false; a.href = "https://www.instagram.com/" + p.ig + "/"; a.textContent = "Lo encontramos en Instagram: @" + p.ig + " ↗"; } else a.hidden = true;
-  const fbl = $("pfb"); if (p.fb && /^https:\/\/www\.facebook\.com\//.test(p.fb)) { fbl.hidden = false; fbl.href = p.fb; fbl.textContent = "Lo encontramos en Facebook ↗"; } else fbl.hidden = true;
+  const a = $("pig"); if (p.ig && /^[A-Za-z0-9._]+$/.test(p.ig)) { a.hidden = false; a.href = "https://www.instagram.com/" + p.ig + "/"; a.textContent = "Instagram @" + p.ig + " ↗"; } else a.hidden = true;
+  const fbl = $("pfb"); if (p.fb && /^https:\/\/www\.facebook\.com\//.test(p.fb)) { fbl.hidden = false; fbl.href = p.fb; fbl.textContent = "Facebook ↗"; } else fbl.hidden = true;
   const canEdit = !!CODE && live;
   $("pform").hidden = !canEdit; $("pro").hidden = canEdit;
   $("pnm").hidden = $("prl").hidden = $("pnote").hidden = !canEdit;
