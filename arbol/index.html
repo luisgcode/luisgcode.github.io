@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>if(/[?&]solo=arbol/.test(location.search)){document.documentElement.classList.add("embed");document.write('<base target="_blank">');}</script>
-<style>.embed body{background:#111827}.embed header,.embed section,.embed footer,.embed .tray,.embed .treeband .note,.embed .bh,.embed .btools,.embed .bstage,.embed #b_code,.embed #b_new{display:none!important}.embed .treeband{padding:0 0 4px}.embed .treeband .wrap{padding:0;max-width:none}.embed #fam{height:calc(100vh - 56px)}</style>
+<script>if(/[?&]solo=pelota/.test(location.search))document.documentElement.classList.add("pelota");if(/[?&]solo=(arbol|pelota)/.test(location.search)){document.documentElement.classList.add("embed");document.write('<base target="_blank">');}</script>
+<style>.embed body{background:#111827}.embed header,.embed section,.embed footer,.embed .tray,.embed .treeband .note,.embed:not(.pelota) .bh,.embed:not(.pelota) .btools,.embed:not(.pelota) .bstage,.pelota .tbar,.pelota .stage:not(.bstage),.pelota .bh,.embed #bct,.embed #badd,.embed #b_code,.embed #b_new{display:none!important}.embed .treeband{padding:0 0 4px}.embed .treeband .wrap{padding:0;max-width:none}.embed #fam{height:calc(100vh - 56px)}.pelota .btools{margin:0 0 8px}.pelota #ball{height:calc(100vh - 70px)}</style>
 <title>Árbol Guaiquirian</title>
 <meta name="claude:search" content="Árbol genealógico en construcción de una familia de apellido poco común, con un árbol familiar interactivo con fotos, zoom y edición compartida, un mapa en barras de dónde vive hoy la gente con ese apellido, una línea de noticias y documentos con el apellido, y un directorio buscable de las personas encontradas en internet. Parecido a una investigación de un solo apellido (one-name study) o a un tablero de genealogía.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1746,7 +1746,7 @@ async function load(){
     if (!photosLoaded || rows.some(r => r.data.photo && r.data.photo.startsWith("db:") && !PHOTOS.has(r.data.photo.slice(3)))) {
       (await api("arbol_photos?select=id,data")).forEach(r => PHOTOS.set(r.id, r.data)); photosLoaded = true;
     }
-    try { CONTACTS = new Map((await api("arbol_contacts?select=k,data")).map(r => [r.k, r.data])); } catch (e) {}
+    if (!document.documentElement.classList.contains("embed")) try { CONTACTS = new Map((await api("arbol_contacts?select=k,data")).map(r => [r.k, r.data])); } catch (e) {}
     if (!rows.length) { $("live").textContent = "El árbol compartido está vacío."; return; }
     P = new Map(rows.map(r => [r.id, { id:r.id, ...r.data }]));
     live = true; liveText();
