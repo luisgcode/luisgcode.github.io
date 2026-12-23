@@ -62,6 +62,10 @@ header p{max-width:68ch;color:#cbd5e1;margin:12px 0 0}
 #pan{position:absolute;left:12px;top:12px;bottom:12px;width:min(340px,calc(100% - 24px));background:#fff;color:#14212a;border-radius:14px;padding:16px;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 #pan[hidden]{display:none}
 #pph img{width:100%;height:auto;aspect-ratio:1;border-radius:12px;object-fit:cover;display:block;margin:0 auto 10px}
+#pan.view{bottom:auto;width:min(260px,calc(100% - 24px));padding:8px;overflow:visible}
+#pan.view #pph img{margin:0}
+#pan.view #pig,#pan.view #pfb{margin:8px 0 2px}
+#pan.view #pclose{right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);font-size:22px;line-height:1;color:#111827}
 #pnm{font:700 22px/1.1 Outfit,sans-serif;text-align:center;margin:0}
 #prl{text-align:center;color:#d97706;font-weight:600;margin:4px 0}
 #pnote{text-align:center;color:#4d5f68;font-size:14px;margin:0 0 6px}
@@ -1606,9 +1610,10 @@ function panel(){
   $("pnote").textContent = p.s || "";
   const a = $("pig"); if (p.ig && /^[A-Za-z0-9._]+$/.test(p.ig)) { a.hidden = false; a.href = "https://www.instagram.com/" + p.ig + "/"; a.textContent = "Instagram @" + p.ig + " ↗"; } else a.hidden = true;
   const fbl = $("pfb"); if (p.fb && /^https:\/\/www\.facebook\.com\//.test(p.fb)) { fbl.hidden = false; fbl.href = p.fb; fbl.textContent = "Facebook ↗"; } else fbl.hidden = true;
-  const canEdit = !!CODE && live;
+  const canEdit = !!CODE && live && !document.documentElement.classList.contains("embed");
   $("pform").hidden = !canEdit; $("pro").hidden = canEdit;
   $("pnm").hidden = $("prl").hidden = $("pnote").hidden = !canEdit;
+  pan.classList.toggle("view", !canEdit);
   if (canEdit) {
     $("f_n").value = p.n; $("f_s").value = p.s || ""; $("f_k").value = p.k || "pend"; $("f_g").value = p.g || ""; $("f_ig").value = p.ig || ""; $("f_rip").checked = !!p.rip; $("f_c").value = p.c || "";
     $("f_photo").parentElement.hidden = false;
