@@ -168,13 +168,16 @@ function api(path, opt){
   opt.headers = Object.assign({ apikey:SUPABASE_KEY, Authorization:"Bearer " + SUPABASE_KEY, "Content-Type":"application/json" }, opt.headers || {});
   return fetch(SUPABASE_URL + "/rest/v1/" + path, opt).then(function(r){ if (!r.ok) throw new Error(r.status); return r.text().then(function(t){ return t ? JSON.parse(t) : null; }); });
 }
+var LSEQ = 0, LDONE = 0;   /* a slow answer never overwrites a newer one */
 function load(){
   if (!LIVE) {
     VOTES = JSON.parse(localStorage.getItem("e24_votes") || "[]");
     REVEALED = localStorage.getItem("e24_reveal") === "1";
     return Promise.resolve();
   }
+  var seq = ++LSEQ;
   return Promise.all([api("e24_votes?select=*"), api("e24_state?key=in.(reveal,stage,timer)&select=key,value")]).then(function(r){
+    if (seq < LDONE) return; LDONE = seq;
     var st = {}; (r[1] || []).forEach(function(x){ st[x.key] = x.value; });
     VOTES = r[0] || []; REVEALED = st.reveal === true; STAGE = st.stage && P(st.stage) ? st.stage : ""; TIMER = st.timer && (st.timer.end || st.timer.paused) ? st.timer : null;
   });
@@ -215,6 +218,9 @@ function resetAll(){
 }
 function myVote(pid){ return VOTES.filter(function(v){ return v.voter === ME && v.presenter === pid; })[0]; }
 
+/* open the vote of whoever is on stage, unless it is me or already voted */
+function jump(){ if (STAGE && STAGE !== ME && STAGE !== CUR && !myVote(STAGE)) { CUR = STAGE; DRAFT = {}; } }
+
 /* ---------- screens ---------- */
 function A(id, c){ if (PHOTOS[id]) return '<img class="av' + (c ? " " + c : "") + '" src="' + PHOTOS[id] + '" alt="">'; return window.AV ? AV.tag(id, c) : ""; }
 function header(){
@@ -247,12 +253,12 @@ function screenVote(){
   if (ME === HOST) h += '<div class="card"><h2>Centro de Mando</h2><p class="sub" style="margin:0 0 12px">Cuando lleguen los informes de las ' + PLAYERS.length + ' teorías, desclasifica la verdad en todos los teléfonos.</p><p class="tally">Informes recibidos: ' + VOTES.length + ' de ' + (PLAYERS.length * (PLAYERS.length - 1)) + '</p>' + (VOTES.length >= PLAYERS.length * (PLAYERS.length - 1) ? '<button class="danger" id="reveal">Desclasificar la verdad</button>' : '<p class="tally">El botón para desclasificar aparece cuando lleguen los ' + (PLAYERS.length * (PLAYERS.length - 1)) + ' informes.</p>') + '</div>';
   h += modeNote();
   $app.innerHTML = h;
-  document.getElementById("chgMe").onclick = function(){ localStorage.removeItem("e24_me"); ME = ""; CUR = null; render(); };
+  document.getElementById("chgMe").onclick = function(){ localStorage.removeItem("e24_me"); ME = ""; CUR = null; DRAFT = {}; render(); };
   $app.querySelectorAll("[data-p]").forEach(function(b){ b.onclick = function(){
-    CUR = b.dataset.p; var v = myVote(CUR); DRAFT = {}; if (v) CATS.forEach(function(c){ DRAFT[c.k] = v[c.k]; }); render();
+    if (CUR !== b.dataset.p) { CUR = b.dataset.p; DRAFT = {}; } render();
   }; });
   $app.querySelectorAll("[data-c]").forEach(function(b){ b.onclick = function(){ DRAFT[b.dataset.c] = +b.dataset.n; render(); var nb = $app.querySelector('[data-c="' + b.dataset.c + '"][data-n="' + b.dataset.n + '"]'); if (nb) nb.classList.add("pop"); }; });
-  $app.querySelectorAll("[data-stage]").forEach(function(b){ b.onclick = function(){ var id = b.dataset.stage; if (id === STAGE) return; setTimer(null).then(function(){ return setStage(id); }).then(function(){ if (id && id !== ME && !myVote(id)) { CUR = id; DRAFT = {}; } render(); toast(id ? "En escena: " + P(id).name : "Pantalla de espera"); }).catch(function(){ toast("Interferencia en la señal. Intenta de nuevo"); }); }; });
+  $app.querySelectorAll("[data-stage]").forEach(function(b){ b.onclick = function(){ var id = b.dataset.stage; if (id === STAGE) return; setTimer(null).then(function(){ return setStage(id); }).then(function(){ jump(); render(); toast(id ? "En escena: " + P(id).name : "Pantalla de espera"); }).catch(function(){ toast("Interferencia en la señal. Intenta de nuevo"); }); }; });
   var ts = document.getElementById("tStart"); if (ts) ts.onclick = function(){ setTimer({ end: Date.now() + TALK_MIN * 60000, who: STAGE }).then(function(){ render(); toast("Reloj en marcha: " + TALK_MIN + " minutos"); }).catch(function(){ toast("Interferencia en la señal. Intenta de nuevo"); }); };
   var tp = document.getElementById("tStop"); if (tp) tp.onclick = function(){ setTimer(null).then(render); };
   var tz = document.getElementById("tPause"); if (tz) tz.onclick = function(){ setTimer({ paused:true, left: Math.max(0, TIMER.end - Date.now()), who: STAGE }).then(render); };
@@ -275,26 +281,29 @@ function scores(){
     return { p:p, total:total, n:vs.length, cat:cat };
   }).sort(function(a, b){ return b.total - a.total; });
 }
-var REVEAL_T = null;
+var REVEAL_T = null, ON_REVEAL = false;   /* ON_REVEAL: the results are what this phone is showing */
 function screenReveal(){
   if (REVEAL_T) return;
   var S = scores(), steps = [];
   steps.push('<div class="reveal"><div class="stamp">DESCLASIFICADO</div><h1>La verdad revelada</h1><div class="big" id="cd">3</div></div>');
   $app.innerHTML = steps[0];
   var k = 3, cd = document.getElementById("cd");
-  REVEAL_T = setInterval(function(){
+  var tm = REVEAL_T = setInterval(function(){
+    if (REVEAL_T !== tm) { clearInterval(tm); return; }
     k--; if (k > 0) { cd.textContent = k; return; }
-    clearInterval(REVEAL_T);
-    var list = S.slice(0, 3).reverse(),   /* podium only: 3rd, then 2nd, then the winner */ html = '<div class="reveal"><div class="stamp">DESCLASIFICADO</div><h1>La verdad revelada</h1></div><div id="places"></div><div id="awards"></div>';
+    clearInterval(tm);
+    S.forEach(function(s){ s.place = 1 + S.filter(function(o){ return o.total > s.total; }).length; });   /* same points = same place */
+    var list = S.filter(function(s){ return s.place <= 3; }).reverse(),   /* podium only: 3rd, then 2nd, then the winner */ html = '<div class="reveal"><div class="stamp">DESCLASIFICADO</div><h1>La verdad revelada</h1></div><div id="places"></div><div id="awards"></div>';
     $app.innerHTML = html;
     var box = document.getElementById("places"), i = 0;
     var next = function(){
+      if (REVEAL_T !== tm) return;
       if (i >= list.length) { showAwards(S); return; }
-      var s = list[i], place = list.length - i, win = place === 1;
+      var s = list[i], place = s.place, win = place === 1, tie = S.filter(function(o){ return o.total === s.total; }).length > 1;
       var d = document.createElement("div"); d.className = "place" + (win ? " win" : "");
-      d.innerHTML = '<div class="n">' + (win ? "★ VERDAD OFICIAL 2026" : "EXPEDIENTE #" + place) + '</div><div class="name ia">' + A(s.p.id, "lg") + esc(s.p.name) + '</div>' + (s.p.theory ? '<div class="th">' + esc(s.p.theory) + '</div>' : "") + '<div class="pts">' + s.total + ' pts</div>';
+      d.innerHTML = '<div class="n">' + (win ? "★ VERDAD OFICIAL 2026" : "EXPEDIENTE #" + place) + (tie ? " · EMPATE" : "") + '</div><div class="name ia">' + A(s.p.id, "lg") + esc(s.p.name) + '</div>' + (s.p.theory ? '<div class="th">' + esc(s.p.theory) + '</div>' : "") + '<div class="pts">' + s.total + ' pts</div>';
       box.insertBefore(d, box.firstChild);
-      if (win) { var hat = document.createElement("div"); hat.className = "hat"; hat.style.textAlign = "center"; hat.textContent = "🛸"; box.insertBefore(hat, box.firstChild); }
+      if (win && i === list.length - 1) { var hat = document.createElement("div"); hat.className = "hat"; hat.style.textAlign = "center"; hat.textContent = "🛸"; box.insertBefore(hat, box.firstChild); }
       i++; setTimeout(next, win ? 1200 : 2600);
     };
     setTimeout(next, 600);
@@ -303,8 +312,8 @@ function screenReveal(){
 function showAwards(S){
   var names = { c1:"Creyente supremo", c2:"Mejor evidencia filtrada", c3:"Mejor puesta en escena", c4:"Nos hizo dudar de todo", c5:"Inquebrantable ante escépticos" };
   var h = '<div class="card" style="margin-top:18px"><h2>Condecoraciones secretas</h2>' + CATS.map(function(c){
-    var best = S.slice().sort(function(a, b){ return b.cat[c.k] - a.cat[c.k]; })[0];
-    return '<div class="award"><span>' + names[c.k] + '</span><b class="ia">' + A(best.p.id, "sm") + esc(best.p.name) + '</b></div>';
+    var top = Math.max.apply(null, S.map(function(s){ return s.cat[c.k]; })), best = S.filter(function(s){ return s.cat[c.k] === top; });
+    return '<div class="award"><span>' + names[c.k] + '</span><b class="ia" style="flex-wrap:wrap;justify-content:flex-end">' + best.map(function(s){ return '<span class="ia">' + A(s.p.id, "sm") + esc(s.p.name) + '</span>'; }).join("") + '</b></div>';
   }).join("") + '</div>';
   /* the files are declassified: who gave what to whom, to start the arguments */
   h += '<div class="card"><div class="stamp">ARCHIVO DESCLASIFICADO</div><h2>Los archivos filtrados: ¿quién votó qué?</h2>' + S.map(function(sc){
@@ -331,7 +340,7 @@ function confirmSend(){
       if (navigator.vibrate) navigator.vibrate([30, 40, 80]);
       setTimeout(abduct, 900);
       setTimeout(function(){ ov.classList.add("out"); }, 1700);
-      setTimeout(function(){ ov.remove(); DRAFT = {}; render(); }, 2100);
+      setTimeout(function(){ ov.remove(); DRAFT = {}; jump(); render(); }, 2100);
     }).catch(function(){ go.disabled = false; go.textContent = "Transmitir"; toast("Interferencia en la señal. Intenta de nuevo"); });
   };
 }
@@ -342,13 +351,14 @@ function modeNote(){ return LIVE ? "" : '<p class="mode">Modo prueba: los votos 
 function render(){
   if (!ME || !P(ME)) return screenPickMe();
   if (WELCOME) return screenWelcome();
+  ON_REVEAL = REVEALED;
   if (REVEALED) return screenReveal();
   REVEAL_T = null;
   screenVote();
 }
 function screenWelcome(){
   $app.innerHTML = header() + '<div class="card hello"><div class="stamp">IDENTIDAD CONFIRMADA</div>' + A(ME, "hero") + '<div class="hname">Agente ' + esc(P(ME).name) + '</div><p class="sub">Credencial verificada. Tu gorro de aluminio está listo.</p><button class="primary" id="go">Entrar a la base</button></div>';
-  document.getElementById("go").onclick = function(){ WELCOME = false; render(); };
+  document.getElementById("go").onclick = function(){ WELCOME = false; jump(); render(); };
 }
 /* ---------- the animated sky ---------- */
 var SKY = document.getElementById("sky");
@@ -387,8 +397,9 @@ function abduct(){
   laser(); setTimeout(laser, 200);
 }
 /* everyone's phone checks every few seconds whether the director revealed the results */
-load().then(render).catch(function(){ $app.innerHTML = header() + '<p class="sub">No hay conexión con la base de votos. Revisa el internet y recarga.</p>'; });
-setInterval(function(){ var was = REVEALED, n = VOTES.length, ws = STAGE, wt = JSON.stringify(TIMER); load().then(function(){ if (REVEALED !== was) { REVEAL_T = null; render(); }
+var READY = false;
+load().then(function(){ READY = true; if (ME && !WELCOME) jump(); render(); }).catch(function(){ $app.innerHTML = header() + '<p class="sub">No hay conexión con la base de votos. Revisa el internet y recarga.</p>'; });
+setInterval(function(){ var n = VOTES.length, ws = STAGE, wt = JSON.stringify(TIMER); load().then(function(){ if (!READY) { READY = true; if (ME && !WELCOME) jump(); render(); } else if (ME && !WELCOME && REVEALED !== ON_REVEAL) { REVEAL_T = null; render(); }
     else if (STAGE !== ws && !REVEALED && ME && !WELCOME && !document.querySelector(".ov")) { if (STAGE && STAGE !== ME && !myVote(STAGE) && !Object.keys(DRAFT).length) { CUR = STAGE; DRAFT = {}; } render(); } else if (!REVEALED && ME === HOST && (VOTES.length !== n || JSON.stringify(TIMER) !== wt) && !document.querySelector(".ov") && !Object.keys(DRAFT).length) render(); }).catch(function(){}); }, 4000);
 </script>
 </body>

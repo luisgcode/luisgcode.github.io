@@ -176,7 +176,7 @@ function tick(){
     TIMER = st.timer && (st.timer.end || st.timer.paused) ? st.timer : null;
     var want = st.reveal === true ? "#reveal" : (st.stage && P(st.stage) ? st.stage : "");
     if (want !== SHOWN) { SHOWN = want; if (want === "#reveal") screenReveal(); else if (want) screenFile(want); else screenWait(); }
-    if (want && want[0] !== "#") return api("e24_votes?presenter=eq." + want + "&select=voter").then(function(v){ showVoters(want, v); });
+    if (want && want[0] !== "#") return api("e24_votes?presenter=eq." + want + "&select=voter").then(function(v){ if (want === SHOWN) showVoters(want, v); });
   }).catch(function(){});
 }
 setInterval(tick, 2000);
